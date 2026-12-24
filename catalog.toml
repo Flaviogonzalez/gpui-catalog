@@ -1,0 +1,92 @@
+# Contenido del catálogo. Cada ítem se llama `tipo/nombre`; el tipo es libre y sólo agrupa.
+#
+# files     rutas dentro del catálogo; en el proyecto quedan igual, dentro de `src/ui`
+# requires  otros ítems que se instalan antes
+# crates    dependencias de Cargo
+# init      línea que se suma a `ui::init`, con la ruta desde `src/ui`
+
+["crates/gpui"]
+description = "GPUI."
+crates.gpui = { version = "0.3.0" }
+
+["crates/gpui_platform"]
+description = "Ventanas y sistema operativo para GPUI."
+crates.gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
+
+["crates/unicode-bidi"]
+description = "Dirección de escritura de cada carácter."
+crates.unicode-bidi = { version = "0.3" }
+
+["crates/unicode-segmentation"]
+description = "Límites de letras y palabras."
+crates.unicode-segmentation = { version = "1" }
+
+["headless/a11y_disabled"]
+description = "Estado deshabilitado para lectores de pantalla."
+files = ["headless/a11y_disabled.rs"]
+requires = ["crates/gpui"]
+
+["headless/style"]
+description = "Estilos por estado y refinamiento de estilos."
+files = ["headless/style.rs"]
+requires = ["crates/gpui"]
+
+["headless/focus"]
+description = "Retención del foco y avance con Tab."
+files = ["headless/focus.rs"]
+requires = ["crates/gpui"]
+init = "headless::focus::init(cx);"
+
+["headless/button"]
+description = "Botón sin estilos: clic, teclado, foco y accesibilidad."
+files = ["headless/button.rs"]
+requires = ["headless/a11y_disabled", "headless/style"]
+
+["headless/dialog"]
+description = "Diálogo modal sin estilos: foco, Escape y clic afuera."
+files = ["headless/dialog.rs"]
+requires = ["headless/focus", "headless/style"]
+init = "headless::dialog::init(cx);"
+
+["headless/input"]
+description = "Edición de texto de una línea, sin estilos."
+files = ["headless/input.rs", "headless/text_boundary.rs", "headless/undo_history.rs"]
+requires = ["headless/a11y_disabled", "crates/unicode-bidi", "crates/unicode-segmentation"]
+init = "headless::input::init(cx);"
+
+["styles/tokens"]
+description = "Tokens del tema: colores, radios, espacios, tipografía y sombras."
+files = ["styles/tokens.rs"]
+requires = ["crates/gpui"]
+
+["styles/root"]
+description = "Primera vista de cada ventana: estilo de texto base y Tab."
+files = ["styles/root.rs"]
+requires = ["crates/gpui_platform", "headless/focus", "styles/tokens", "themes/light"]
+init = "styles::root::init(cx);"
+
+["themes/light"]
+description = "Tema claro."
+files = ["themes/light.rs"]
+requires = ["styles/tokens"]
+init = "themes::light::light().set(cx);"
+
+["themes/dark"]
+description = "Tema oscuro. Se activa con `ui::themes::dark::dark().set(cx)`."
+files = ["themes/dark.rs"]
+requires = ["styles/tokens"]
+
+["components/button"]
+description = "Botón con variantes y tamaños."
+files = ["components/button.rs"]
+requires = ["headless/button", "styles/root"]
+
+["components/dialog"]
+description = "Diálogo modal con encabezado, cuerpo y pie."
+files = ["components/dialog.rs"]
+requires = ["headless/dialog", "styles/root"]
+
+["components/input"]
+description = "Campo de texto con estados de foco, error y deshabilitado."
+files = ["components/input.rs"]
+requires = ["headless/input", "headless/style", "styles/root"]
