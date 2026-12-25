@@ -3,6 +3,7 @@ use gpui::{App, ClickEvent, ElementId, SharedString, StyleRefinement, Window, pr
 use crate::ui::{
     headless::{link, styled::StyledExt as _},
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -65,10 +66,10 @@ impl RenderOnce for Link {
             .border_color(gpui::transparent_black())
             .rounded(theme.radius.sm)
             .underline()
-            .text_color(theme.colors.foreground)
+            .text_foreground(cx)
             .cursor_pointer()
-            .hover(|style| style.text_color(theme.colors.muted_foreground))
-            .focus_visible(|style| style.border_color(theme.colors.ring))
+            .hover(|style| style.text_muted_foreground(cx))
+            .focus_visible(|style| style.border_ring(cx))
             .styles(|styles| styles.disabled(|style| style.opacity(0.5).cursor_not_allowed()))
             .children(self.children)
             .refine_style(&self.style)

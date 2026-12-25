@@ -7,6 +7,7 @@ use gpui::{
 use crate::ui::{
     headless::{radio::Radio, radio_group, styled::StyledExt as _},
     styles::{
+        colors::ColorStyled as _,
         part::{styled, text_of},
         tokens::Theme,
     },
@@ -100,7 +101,7 @@ impl RenderOnce for RadioGroup {
                             .border_color(gpui::transparent_black())
                             .rounded(theme.radius.md)
                             .cursor_pointer()
-                            .focus_visible(|style| style.border_color(colors.ring))
+                            .focus_visible(|style| style.border_ring(cx))
                             .styles(|styles| {
                                 styles.disabled(|style| style.opacity(0.5).cursor_not_allowed())
                             })
@@ -123,7 +124,7 @@ impl RenderOnce for RadioGroup {
                                             div()
                                                 .size(px(8.))
                                                 .rounded(theme.radius.full)
-                                                .bg(colors.primary),
+                                                .bg_primary(cx),
                                         )
                                     }),
                             )

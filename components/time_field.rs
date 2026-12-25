@@ -2,7 +2,7 @@ use gpui::{App, ElementId, Entity, Focusable as _, StyleRefinement, Window, prel
 
 use crate::ui::{
     headless::{styled::StyledExt as _, time_field},
-    styles::{part::styled, surface::field, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, surface::field, tokens::Theme},
 };
 
 pub use crate::ui::headless::time_field::{
@@ -46,7 +46,7 @@ styled!(TimeField);
 impl RenderOnce for TimeField {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let focused = self.state.focus_handle(cx).is_focused(window);
-        field(Theme::read(cx), focused, self.invalid, self.disabled)
+        field(cx, focused, self.invalid, self.disabled)
             .w(px(120.))
             .child(
                 time_field::TimeField::new(self.id, &self.state)
@@ -60,8 +60,7 @@ impl RenderOnce for TimeField {
                             .px(px(3.))
                             .rounded(theme.radius.sm)
                             .when(state.is_selected(), |this| {
-                                this.bg(theme.colors.primary)
-                                    .text_color(theme.colors.primary_foreground)
+                                this.bg_primary(cx).text_primary_foreground(cx)
                             })
                             .into_any_element()
                     }),

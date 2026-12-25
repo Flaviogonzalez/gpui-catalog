@@ -15,6 +15,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::styled,
         surface::{field, popup},
         tokens::Theme,
@@ -143,7 +144,6 @@ impl RenderOnce for DatePicker {
         });
         let State { open, focus, .. } = state.read(cx);
         let (open, focus) = (*open && !self.disabled, focus.clone());
-        let theme = Theme::read(cx);
         let date = self.state.read(cx).date();
         let shown = match date {
             Date::Range(Some(_), None) => date.format(&self.format),
@@ -156,7 +156,7 @@ impl RenderOnce for DatePicker {
             None => label,
         };
         let focused = open || focus.is_focused(window);
-        let trigger = field(theme, focused, self.invalid, self.disabled)
+        let trigger = field(cx, focused, self.invalid, self.disabled)
             .justify_between()
             .gap_2()
             .when(!self.disabled, |this| this.cursor_pointer())
@@ -164,12 +164,10 @@ impl RenderOnce for DatePicker {
                 div()
                     .min_w_0()
                     .truncate()
-                    .when(shown.is_none(), |this| {
-                        this.text_color(theme.colors.muted_foreground)
-                    })
+                    .when(shown.is_none(), |this| this.text_muted_foreground(cx))
                     .child(shown.unwrap_or(self.placeholder)),
             )
-            .child(Icon::new(IconName::Calendar).text_color(theme.colors.muted_foreground))
+            .child(Icon::new(IconName::Calendar).text_muted_foreground(cx))
             .refine_style(&self.style)
             .when(!self.disabled, |this| {
                 let state = state.clone();
@@ -182,7 +180,7 @@ impl RenderOnce for DatePicker {
         let anchored = if open {
             let state = state.clone();
             anchored.content(
-                popup(theme)
+                popup(cx)
                     .id("date-popup")
                     .p_3()
                     .on_mouse_down_out(move |_, window, cx| {

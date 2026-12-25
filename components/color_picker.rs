@@ -12,6 +12,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::styled,
         surface::{field, popup},
         tokens::Theme,
@@ -95,7 +96,7 @@ impl RenderOnce for ColorPicker {
             }
         };
 
-        let trigger = field(theme, focus.is_focused(window), false, self.disabled)
+        let trigger = field(cx, focus.is_focused(window), false, self.disabled)
             .gap_2()
             .when(!self.disabled, |this| this.cursor_pointer())
             .child(
@@ -104,14 +105,12 @@ impl RenderOnce for ColorPicker {
                     .flex_none()
                     .rounded(theme.radius.sm)
                     .border_1()
-                    .border_color(colors.border)
+                    .border_border(cx)
                     .when_some(value, |this, value| this.bg(value)),
             )
             .child(match value {
                 Some(value) => div().child(hex(value)),
-                None => div()
-                    .text_color(colors.muted_foreground)
-                    .child(self.placeholder),
+                None => div().text_muted_foreground(cx).child(self.placeholder),
             })
             .refine_style(&self.style)
             .when(!self.disabled, |this| {
@@ -142,7 +141,7 @@ impl RenderOnce for ColorPicker {
             });
             let set_open = set_open.clone();
             anchored.content(
-                popup(theme)
+                popup(cx)
                     .id("color-popup")
                     .w(px(280.))
                     .p_4()
@@ -159,7 +158,7 @@ impl RenderOnce for ColorPicker {
                     }))
                     .child({
                         let focused = hex_input.focus_handle(cx).is_focused(window);
-                        field(theme, focused, false, false).child(Input::new(&hex_input))
+                        field(cx, focused, false, false).child(Input::new(&hex_input))
                     }),
             )
         } else {

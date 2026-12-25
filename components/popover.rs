@@ -78,7 +78,7 @@ impl RenderOnce for Popover {
         let (content, style) = (self.content, self.style);
         let base = self.base.content(move |state, window, cx| {
             let content = content.map(|content| content(state, window, cx));
-            popup(Theme::read(cx))
+            popup(cx)
                 .w(px(280.))
                 .p_4()
                 .children(content)

@@ -5,7 +5,7 @@ use crate::ui::{
         avatar::{self, AvatarFallback, AvatarImage},
         styled::StyledExt as _,
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 /// Imagen de una persona, o sus iniciales si no tiene.
@@ -49,8 +49,8 @@ impl RenderOnce for Avatar {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .bg(theme.colors.muted)
-                    .text_color(theme.colors.muted_foreground)
+                    .bg_muted(cx)
+                    .text_muted_foreground(cx)
                     .text_size(theme.typography.xs.size)
                     .font_weight(FontWeight::MEDIUM)
                     .child(initials(&self.name)),

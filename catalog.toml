@@ -851,10 +851,20 @@ description = "Conversión entre un valor y su posición."
 files = ["headless/value_mapping.rs"]
 requires = ["crates/gpui"]
 
+["styles/colors"]
+description = "Colores del tema como métodos de estilo: `.bg_primary(cx)`."
+files = ["styles/colors.rs"]
+requires = ["styles/tokens"]
+
+["styles/palette"]
+description = "Paleta de Tailwind: `red_500()` y `.bg_red_500()`."
+files = ["styles/palette.rs"]
+requires = ["crates/gpui"]
+
 ["styles/part"]
 description = "Macros para partes con estilos e hijos."
 files = ["styles/part.rs"]
-requires = ["headless/styled", "styles/tokens"]
+requires = ["headless/styled"]
 
 ["styles/root"]
 description = "Primera vista de cada ventana, con el fondo y el texto del tema."
@@ -865,7 +875,7 @@ init = "styles::root::init(cx);"
 ["styles/surface"]
 description = "Marco de los campos y superficie de lo que flota."
 files = ["styles/surface.rs"]
-requires = ["styles/tokens"]
+requires = ["styles/colors", "styles/tokens"]
 
 ["styles/tokens"]
 description = "Tema de la aplicación."
@@ -886,37 +896,37 @@ init = "themes::light::light().set(cx);"
 ["components/accordion"]
 description = "Secciones que se abren y se cierran."
 files = ["components/accordion.rs"]
-requires = ["components/icon", "headless/accordion", "headless/motion"]
+requires = ["components/icon", "headless/accordion", "headless/motion", "styles/colors"]
 
 ["components/alert_dialog"]
 description = "Diálogo que pide confirmar o cancelar."
 files = ["components/alert_dialog.rs"]
-requires = ["components/button", "components/dialog", "headless/alert_dialog"]
+requires = ["components/button", "components/dialog", "headless/alert_dialog", "styles/colors"]
 
 ["components/avatar"]
 description = "Imagen de una persona o sus iniciales."
 files = ["components/avatar.rs"]
-requires = ["headless/avatar", "styles/part", "styles/root"]
+requires = ["headless/avatar", "styles/colors", "styles/part", "styles/root"]
 
 ["components/button"]
 description = "Botón con variantes y tamaños."
 files = ["components/button.rs"]
-requires = ["headless/button", "styles/part", "styles/root"]
+requires = ["headless/button", "styles/colors", "styles/part", "styles/root"]
 
 ["components/calendar"]
 description = "Calendario de fechas y rangos."
 files = ["components/calendar.rs"]
-requires = ["components/icon", "headless/calendar", "crates/jiff"]
+requires = ["components/icon", "headless/calendar", "crates/jiff", "styles/colors"]
 
 ["components/chart"]
 description = "Gráficos de barras, líneas, área y torta."
 files = ["components/chart.rs"]
-requires = ["headless/plot", "styles/part", "styles/root", "styles/surface"]
+requires = ["headless/plot", "styles/colors", "styles/part", "styles/root", "styles/surface"]
 
 ["components/checkbox"]
 description = "Casilla con texto."
 files = ["components/checkbox.rs"]
-requires = ["components/icon", "headless/checkbox"]
+requires = ["components/icon", "headless/checkbox", "styles/colors"]
 
 ["components/collapsible"]
 description = "Contenido que se muestra o se oculta."
@@ -926,7 +936,13 @@ requires = ["headless/collapsible", "styles/part", "styles/root"]
 ["components/color_picker"]
 description = "Campo para elegir un color."
 files = ["components/color_picker.rs"]
-requires = ["components/slider", "headless/color_picker", "headless/popup", "styles/surface"]
+requires = [
+    "components/slider",
+    "headless/color_picker",
+    "headless/popup",
+    "styles/colors",
+    "styles/surface",
+]
 
 ["components/combobox"]
 description = "Lista desplegable con búsqueda."
@@ -937,24 +953,43 @@ requires = [
     "headless/element_ext",
     "headless/popup",
     "headless/text_input",
+    "styles/colors",
     "styles/surface",
 ]
 
 ["components/date_picker"]
 description = "Campo para elegir una fecha o un rango."
 files = ["components/date_picker.rs"]
-requires = ["components/calendar", "headless/date_picker", "headless/popup", "styles/surface"]
+requires = [
+    "components/calendar",
+    "headless/date_picker",
+    "headless/popup",
+    "styles/colors",
+    "styles/surface",
+]
 init = "components::date_picker::init(cx);"
 
 ["components/dialog"]
 description = "Diálogo modal con encabezado, cuerpo y pie."
 files = ["components/dialog.rs"]
-requires = ["headless/dialog", "headless/modal_focus", "styles/part", "styles/root"]
+requires = [
+    "headless/dialog",
+    "headless/modal_focus",
+    "styles/colors",
+    "styles/part",
+    "styles/root",
+]
 
 ["components/dock"]
 description = "Paneles que se dividen, se agrupan en pestañas y se arrastran."
 files = ["components/dock.rs"]
-requires = ["components/button", "components/icon", "components/resizable", "headless/dock"]
+requires = [
+    "components/button",
+    "components/icon",
+    "components/resizable",
+    "headless/dock",
+    "styles/colors",
+]
 
 ["components/editor"]
 description = "Editor de código con números de línea."
@@ -964,7 +999,7 @@ requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
 ["components/grid_layout"]
 description = "Grilla con elementos que se mueven y cambian de tamaño."
 files = ["components/grid_layout.rs"]
-requires = ["headless/grid_layout", "styles/part", "styles/root"]
+requires = ["headless/grid_layout", "styles/colors", "styles/part", "styles/root"]
 
 ["components/hover_card"]
 description = "Tarjeta que aparece al pasar el mouse."
@@ -984,12 +1019,12 @@ requires = ["headless/text_input", "styles/part", "styles/root", "styles/surface
 ["components/link"]
 description = "Enlace."
 files = ["components/link.rs"]
-requires = ["headless/link", "styles/part", "styles/root"]
+requires = ["headless/link", "styles/colors", "styles/part", "styles/root"]
 
 ["components/markdown"]
 description = "Texto con formato, desde Markdown o HTML."
 files = ["components/markdown.rs"]
-requires = ["headless/text", "styles/part", "styles/root"]
+requires = ["headless/text", "styles/colors", "styles/part", "styles/root"]
 
 ["components/nav_stack"]
 description = "Pila de vistas con transición."
@@ -1004,12 +1039,12 @@ requires = ["components/icon", "headless/input", "styles/surface"]
 ["components/option_list"]
 description = "Opciones y filas de las listas desplegables."
 files = ["components/option_list.rs"]
-requires = ["components/icon"]
+requires = ["components/icon", "styles/colors"]
 
 ["components/otp_input"]
 description = "Código de un solo uso."
 files = ["components/otp_input.rs"]
-requires = ["headless/otp_input", "styles/part", "styles/root"]
+requires = ["headless/otp_input", "styles/colors", "styles/part", "styles/root"]
 
 ["components/pagination"]
 description = "Páginas con anterior y siguiente."
@@ -1024,7 +1059,7 @@ requires = ["headless/popover", "styles/part", "styles/root", "styles/surface"]
 ["components/progress"]
 description = "Barra de progreso."
 files = ["components/progress.rs"]
-requires = ["headless/motion", "headless/progress", "styles/part", "styles/root"]
+requires = ["headless/motion", "headless/progress", "styles/colors", "styles/part", "styles/root"]
 
 ["components/questionnaire"]
 description = "Preguntas de a una, con progreso y validación."
@@ -1034,13 +1069,14 @@ requires = [
     "components/icon",
     "components/progress",
     "headless/questionnaire",
+    "styles/colors",
     "styles/surface",
 ]
 
 ["components/radio_group"]
 description = "Opciones excluyentes."
 files = ["components/radio_group.rs"]
-requires = ["headless/radio", "styles/part", "styles/root"]
+requires = ["headless/radio", "styles/colors", "styles/part", "styles/root"]
 
 ["components/resizable"]
 description = "Paneles con divisores que se arrastran."
@@ -1055,7 +1091,13 @@ requires = ["headless/scrollbar", "styles/part", "styles/root"]
 ["components/select"]
 description = "Lista desplegable."
 files = ["components/select.rs"]
-requires = ["components/option_list", "headless/element_ext", "headless/popup", "styles/surface"]
+requires = [
+    "components/option_list",
+    "headless/element_ext",
+    "headless/popup",
+    "styles/colors",
+    "styles/surface",
+]
 
 ["components/selectable_text"]
 description = "Texto que se puede seleccionar y copiar."
@@ -1065,27 +1107,27 @@ requires = ["headless/selectable_text", "styles/part", "styles/root"]
 ["components/sheet"]
 description = "Panel lateral modal."
 files = ["components/sheet.rs"]
-requires = ["components/dialog", "headless/motion", "headless/sheet"]
+requires = ["components/dialog", "headless/motion", "headless/sheet", "styles/colors"]
 
 ["components/slider"]
 description = "Deslizador de un valor o un rango."
 files = ["components/slider.rs"]
-requires = ["headless/slider", "styles/part", "styles/root"]
+requires = ["headless/slider", "styles/colors", "styles/part", "styles/root"]
 
 ["components/switch"]
 description = "Interruptor con texto."
 files = ["components/switch.rs"]
-requires = ["headless/motion", "headless/switch", "styles/part", "styles/root"]
+requires = ["headless/motion", "headless/switch", "styles/colors", "styles/part", "styles/root"]
 
 ["components/table"]
 description = "Tabla."
 files = ["components/table.rs"]
-requires = ["headless/table", "styles/part", "styles/root"]
+requires = ["headless/table", "styles/colors", "styles/part", "styles/root"]
 
 ["components/tabs"]
 description = "Pestañas."
 files = ["components/tabs.rs"]
-requires = ["headless/tabs", "styles/part", "styles/root"]
+requires = ["headless/tabs", "styles/colors", "styles/part", "styles/root"]
 
 ["components/textarea"]
 description = "Campo de texto de varias líneas."
@@ -1095,33 +1137,45 @@ requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
 ["components/time_field"]
 description = "Campo de hora."
 files = ["components/time_field.rs"]
-requires = ["headless/time_field", "styles/part", "styles/root", "styles/surface"]
+requires = ["headless/time_field", "styles/colors", "styles/part", "styles/root", "styles/surface"]
 
 ["components/toast"]
 description = "Avisos con acción, apilados en una esquina."
 files = ["components/toast.rs"]
-requires = ["components/button", "components/icon", "headless/popup", "headless/toast"]
+requires = [
+    "components/button",
+    "components/icon",
+    "headless/popup",
+    "headless/toast",
+    "styles/colors",
+]
 init = "components::toast::init(cx);"
 
 ["components/toggle"]
 description = "Botón que queda apretado, solo o en grupo."
 files = ["components/toggle.rs"]
-requires = ["headless/toggle", "headless/toggle_group", "styles/part", "styles/root"]
+requires = [
+    "headless/toggle",
+    "headless/toggle_group",
+    "styles/colors",
+    "styles/part",
+    "styles/root",
+]
 
 ["components/toolbar"]
 description = "Barra de controles."
 files = ["components/toolbar.rs"]
-requires = ["headless/toolbar", "styles/part", "styles/root"]
+requires = ["headless/toolbar", "styles/colors", "styles/part", "styles/root"]
 
 ["components/tooltip"]
 description = "Texto de ayuda al pasar el mouse."
 files = ["components/tooltip.rs"]
-requires = ["headless/tooltip", "styles/root", "styles/surface"]
+requires = ["headless/tooltip", "styles/colors", "styles/root", "styles/surface"]
 
 ["components/tree"]
 description = "Árbol con carpetas."
 files = ["components/tree.rs"]
-requires = ["components/icon", "headless/tree"]
+requires = ["components/icon", "headless/tree", "styles/colors"]
 
 ["components/virtual_list"]
 description = "Lista larga con barra de desplazamiento."

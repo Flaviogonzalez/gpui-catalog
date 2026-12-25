@@ -29,7 +29,7 @@ impl RenderOnce for Editor {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let focused = self.state.focus_handle(cx).is_focused(window);
         let theme = Theme::read(cx);
-        field(theme, focused, false, false)
+        field(cx, focused, false, false)
             .h(px(240.))
             .p_0()
             .items_start()

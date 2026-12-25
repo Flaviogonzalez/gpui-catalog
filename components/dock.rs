@@ -18,7 +18,7 @@ use crate::ui::{
         },
         resizable::ResizeHandleContext,
     },
-    styles::tokens::Theme,
+    styles::{colors::ColorStyled as _, tokens::Theme},
 };
 
 pub use crate::ui::headless::dock::{
@@ -59,7 +59,7 @@ impl Render for NoPreview {
 
 impl DockAreaRenderer for DockSkin {
     fn frame(&self, _: &mut Window, cx: &mut App) -> Stateful<Div> {
-        div().id("dock-area").bg(Theme::read(cx).colors.background)
+        div().id("dock-area").bg_background(cx)
     }
 
     fn render_split_handle(
@@ -121,7 +121,7 @@ impl DockAreaRenderer for DockSkin {
             .relative()
             .flex()
             .size_full()
-            .border_color(colors.border)
+            .border_border(cx)
             .map(|this| match placement {
                 DockPlacement::Left => this.border_r_1(),
                 DockPlacement::Right => this.border_l_1(),
@@ -149,9 +149,9 @@ impl Render for DragPreview {
             .py_1()
             .rounded(theme.radius.md)
             .border_1()
-            .border_color(theme.colors.border)
-            .bg(theme.colors.surface)
-            .text_color(theme.colors.surface_foreground)
+            .border_border(cx)
+            .bg_surface(cx)
+            .text_surface_foreground(cx)
             .font_family(theme.typography.sans.clone())
             .text_size(theme.typography.sm.size)
             .child(self.0.clone())
@@ -161,7 +161,6 @@ impl Render for DragPreview {
 impl DockSkin {
     fn tab(&self, group: &Rc<TabGroupContext>, index: usize, cx: &App) -> Stateful<Div> {
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let panel = &group.panels()[index];
         let id = panel.panel_id(cx);
         let title = (self.title)(&**panel, cx);
@@ -173,7 +172,7 @@ impl DockSkin {
             div()
                 .id("close")
                 .rounded(theme.radius.sm)
-                .hover(|style| style.bg(colors.accent))
+                .hover(|style| style.bg_accent(cx))
                 .child(Icon::new(IconName::Close).size(px(14.)))
                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                 .on_click(move |_, window, cx| {
@@ -194,12 +193,10 @@ impl DockSkin {
             .gap_2()
             .px_3()
             .border_r_1()
-            .border_color(colors.border)
+            .border_border(cx)
             .cursor_pointer()
-            .text_color(colors.muted_foreground)
-            .when(selected, |this| {
-                this.bg(colors.background).text_color(colors.foreground)
-            })
+            .text_muted_foreground(cx)
+            .when(selected, |this| this.bg_background(cx).text_foreground(cx))
             .child(title.clone())
             .children(close)
             .on_click({
@@ -208,7 +205,7 @@ impl DockSkin {
             })
             .when(group.is_droppable(), |this| {
                 let group = group.clone();
-                this.drag_over::<DragPanel>(move |style, _, _, _| style.bg(colors.accent))
+                this.drag_over::<DragPanel>(|style, _, _, cx| style.bg_accent(cx))
                     .on_drop(move |drag: &DragPanel, window, cx| {
                         group.drop_panel(drag.clone(), Some(index), true, window, cx);
                     })
@@ -226,7 +223,6 @@ impl DockSkin {
 impl TabGroupRenderer for DockSkin {
     fn render_tab_bar(&self, group: &TabGroupContext, _: &mut Window, cx: &mut App) -> AnyElement {
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let group = Rc::new(group.clone());
         let tabs: Vec<_> = (0..group.panels().len())
             .filter(|index| group.panels()[*index].visible(cx))
@@ -259,8 +255,8 @@ impl TabGroupRenderer for DockSkin {
             .h(px(34.))
             .w_full()
             .border_b_1()
-            .border_color(colors.border)
-            .bg(colors.muted)
+            .border_border(cx)
+            .bg_muted(cx)
             .text_size(theme.typography.sm.size)
             .children(tabs)
             .child(
@@ -270,7 +266,7 @@ impl TabGroupRenderer for DockSkin {
                     .h_full()
                     .when(group.is_droppable(), |this| {
                         let group = group.clone();
-                        this.drag_over::<DragPanel>(move |style, _, _, _| style.bg(colors.accent))
+                        this.drag_over::<DragPanel>(|style, _, _, cx| style.bg_accent(cx))
                             .on_drop(move |drag: &DragPanel, window, cx| {
                                 group.drop_panel(drag.clone(), Some(end), true, window, cx);
                             })
@@ -297,7 +293,7 @@ impl TabGroupRenderer for DockSkin {
                 .h(to.size().height)
                 .bg(colors.ring.opacity(0.2))
                 .border_1()
-                .border_color(colors.ring)
+                .border_ring(cx)
                 .into_any_element(),
         )
     }

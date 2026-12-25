@@ -17,7 +17,7 @@ use crate::ui::{
         toast::ToastTransitionStatus,
         toast::{self, ToastManager, ToastMotion, ToastOptions, ToastStack, ToastStackState},
     },
-    styles::tokens::Theme,
+    styles::{colors::ColorStyled as _, tokens::Theme},
 };
 
 const TICK: Duration = Duration::from_millis(50);
@@ -184,8 +184,8 @@ impl ToastLayer {
             } else {
                 colors.border
             })
-            .bg(colors.surface)
-            .text_color(colors.surface_foreground)
+            .bg_surface(cx)
+            .text_surface_foreground(cx)
             .shadow(theme.shadow.lg.clone())
             .when(status == ToastTransitionStatus::Ending, |this| {
                 this.opacity(0.)
@@ -208,9 +208,10 @@ impl ToastLayer {
                                     .child(toast.title.clone()),
                             )
                             .children(
-                                toast.description.clone().map(|text| {
-                                    div().text_color(colors.muted_foreground).child(text)
-                                }),
+                                toast
+                                    .description
+                                    .clone()
+                                    .map(|text| div().text_muted_foreground(cx).child(text)),
                             ),
                     )
                     .children(action)

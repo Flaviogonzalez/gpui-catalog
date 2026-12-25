@@ -1,4 +1,5 @@
 //! El comportamiento de cada componente, con teclado y mouse simulados.
+mod colors;
 mod data;
 mod fields;
 mod input_dialog;

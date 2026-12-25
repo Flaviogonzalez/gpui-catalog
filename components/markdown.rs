@@ -7,7 +7,7 @@ use crate::ui::{
         styled::StyledExt as _,
         text::{TextView, TextViewStyle},
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 /// Texto con formato, que se puede seleccionar y copiar.
@@ -67,7 +67,7 @@ impl RenderOnce for Markdown {
                 StyleRefinement::default()
                     .p_3()
                     .rounded(theme.radius.md)
-                    .bg(colors.muted)
+                    .bg_muted(cx)
                     .font_family(theme.typography.mono.clone()),
             );
         div()

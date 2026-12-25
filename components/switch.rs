@@ -9,6 +9,7 @@ use crate::ui::{
         switch::{self, SwitchThumb, SwitchTrack},
     },
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -88,7 +89,7 @@ impl RenderOnce for Switch {
             .border_color(gpui::transparent_black())
             .rounded(theme.radius.md)
             .cursor_pointer()
-            .focus_visible(|style| style.border_color(colors.ring))
+            .focus_visible(|style| style.border_ring(cx))
             .styles(|styles| styles.disabled(|style| style.opacity(0.5).cursor_not_allowed()))
             .child(
                 SwitchTrack::new((self.id, "track"))
@@ -108,7 +109,7 @@ impl RenderOnce for Switch {
                             .size(px(14.))
                             .ml(px(14.) * position)
                             .rounded(theme.radius.full)
-                            .bg(colors.background),
+                            .bg_background(cx),
                     ),
             )
             .children(self.children)

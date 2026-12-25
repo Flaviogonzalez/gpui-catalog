@@ -49,7 +49,7 @@ impl RenderOnce for Input {
             });
         });
         let focused = self.state.focus_handle(cx).is_focused(window);
-        field(Theme::read(cx), focused, self.invalid, self.disabled)
+        field(cx, focused, self.invalid, self.disabled)
             .child(self.state)
             .refine_style(&self.style)
     }

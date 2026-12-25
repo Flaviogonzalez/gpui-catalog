@@ -14,6 +14,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled},
         tokens::Theme,
     },
@@ -106,8 +107,8 @@ impl RenderOnce for Sheet {
             .flex_col()
             .gap_4()
             .p_6()
-            .bg(theme.colors.surface)
-            .text_color(theme.colors.surface_foreground)
+            .bg_surface(cx)
+            .text_surface_foreground(cx)
             .border_color(border)
             .shadow(theme.shadow.lg.clone())
             .map(|this| match self.side {

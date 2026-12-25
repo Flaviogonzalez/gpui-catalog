@@ -62,7 +62,7 @@ impl RenderOnce for NumberInput {
                 .styles(|styles| styles.disabled(|style| style.opacity(0.4)))
                 .child(Icon::new(icon))
         };
-        field(theme, focused, self.invalid, self.disabled)
+        field(cx, focused, self.invalid, self.disabled)
             .px_1()
             .child(
                 number_input::NumberInput::new(&self.state)

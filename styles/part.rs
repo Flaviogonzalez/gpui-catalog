@@ -46,7 +46,7 @@ macro_rules! parent {
 
 /// Una parte de un componente: un `div` con estilos del tema, que admite más estilos e hijos.
 macro_rules! part {
-    ($(#[$meta:meta])* $name:ident, |$base:ident, $theme:ident| $build:expr) => {
+    ($(#[$meta:meta])* $name:ident, |$base:ident, $cx:ident| $build:expr) => {
         $(#[$meta])*
         #[derive(gpui::IntoElement, Default)]
         pub struct $name {
@@ -66,7 +66,7 @@ macro_rules! part {
         impl gpui::RenderOnce for $name {
             fn render(self, _: &mut gpui::Window, cx: &mut gpui::App) -> impl gpui::IntoElement {
                 use $crate::ui::headless::styled::StyledExt as _;
-                let $theme = $crate::ui::styles::tokens::Theme::read(cx);
+                let $cx: &gpui::App = cx;
                 let $base = gpui::div();
                 $build.refine_style(&self.style).children(self.children)
             }

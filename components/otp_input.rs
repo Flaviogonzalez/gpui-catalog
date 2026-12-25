@@ -4,7 +4,7 @@ use gpui::{
 
 use crate::ui::{
     headless::{otp_input, styled::StyledExt as _},
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::otp_input::{OtpEvent, OtpState};
@@ -75,7 +75,7 @@ impl RenderOnce for OtpInput {
                 })
                 .children(typed.map(|typed| if masked { '•' } else { typed }.to_string()))
                 .when(typed.is_none() && current && cursor, |this| {
-                    this.child(div().w_px().h(px(16.)).bg(colors.foreground))
+                    this.child(div().w_px().h(px(16.)).bg_foreground(cx))
                 })
         });
         otp_input::OtpInput::new(&self.state)

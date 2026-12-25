@@ -14,6 +14,13 @@ Requiere el Rust estable más reciente, porque GPUI lo sigue de cerca.
 
 `cargo run -p gallery` abre la galería, y su [código](gallery/src/main.rs) sirve de ejemplo.
 
+## Colores
+
+- `styles/colors` agrega los colores del tema a la cadena de estilos: `.bg_primary(cx)`, `.text_muted_foreground(cx)`, `.border_ring(cx)`. Piden `cx` porque el valor sale del tema activo.
+- `styles/palette` agrega la paleta de Tailwind, igual en todos los temas: `.bg_red_500()`, `.text_slate_700()`, `.border_white()`. `red_500()` devuelve el color.
+
+Los métodos vienen de los traits `ColorStyled` y `PaletteStyled`. Cada color es una línea de esos archivos. Un token nuevo se declara también en `ColorTokens`, de `headless/theme_tokens.rs`, y en cada tema.
+
 ## Agregar un ítem
 
 1. Crear el archivo en la carpeta de su tipo.
@@ -31,4 +38,4 @@ Requiere el Rust estable más reciente, porque GPUI lo sigue de cerca.
 
 ## Origen y licencia
 
-Apache-2.0. El comportamiento y los tokens están copiados y recortados de [gpui-base](https://github.com/longbridge/gpui-kit) (Apache-2.0) y del ejemplo de input de GPUI (Apache-2.0). `headless/modal_focus.rs` viene de [gpuicn](https://github.com/karyalabs/gpuicn) ([MIT](licenses/gpuicn-MIT)). Cada archivo copiado indica su procedencia.
+Apache-2.0. El comportamiento y los tokens están copiados y recortados de [gpui-base](https://github.com/longbridge/gpui-kit) (Apache-2.0) y del ejemplo de input de GPUI (Apache-2.0). La paleta y los colores de `success`, `warning` e `info` son de gpui-component, del repositorio de gpui-base (Apache-2.0). `headless/modal_focus.rs` viene de [gpuicn](https://github.com/karyalabs/gpuicn) ([MIT](licenses/gpuicn-MIT)). Cada archivo copiado indica su procedencia.

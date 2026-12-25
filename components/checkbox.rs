@@ -9,6 +9,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -80,7 +81,6 @@ parent!(Checkbox);
 impl RenderOnce for Checkbox {
     fn render(mut self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let icon = match self.state {
             CheckboxState::Unchecked => None,
             CheckboxState::Checked => Some(IconName::Check),
@@ -99,7 +99,7 @@ impl RenderOnce for Checkbox {
             .border_color(gpui::transparent_black())
             .rounded(theme.radius.md)
             .cursor_pointer()
-            .focus_visible(|style| style.border_color(colors.ring))
+            .focus_visible(|style| style.border_ring(cx))
             .styles(|styles| styles.disabled(|style| style.opacity(0.5).cursor_not_allowed()))
             .child(
                 CheckboxIndicator::new()
@@ -111,11 +111,11 @@ impl RenderOnce for Checkbox {
                     .justify_center()
                     .border_1()
                     .rounded(theme.radius.sm)
-                    .border_color(colors.muted_foreground)
+                    .border_muted_foreground(cx)
                     .when(icon.is_some(), |this| {
-                        this.bg(colors.primary)
-                            .border_color(colors.primary)
-                            .text_color(colors.primary_foreground)
+                        this.bg_primary(cx)
+                            .border_primary(cx)
+                            .text_primary_foreground(cx)
                     })
                     .children(icon.map(|icon| Icon::new(icon).size(px(12.)))),
             )
