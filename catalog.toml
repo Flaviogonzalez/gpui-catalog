@@ -13,57 +13,869 @@ crates.gpui = { version = "0.3.0" }
 description = "Ventanas y sistema operativo para GPUI."
 crates.gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
 
+["crates/aho-corasick"]
+description = "Búsqueda de varios textos a la vez."
+crates.aho-corasick = { version = "1.1.3" }
+
+["crates/anyhow"]
+description = "Errores con contexto."
+crates.anyhow = { version = "1" }
+
+["crates/ashpd"]
+description = "Preferencias del escritorio en Linux."
+crates.ashpd = { version = "0.14", features = ["async-io", "settings"], default-features = false, target = 'cfg(target_os = "linux")' }
+
+["crates/data-url"]
+description = "Direcciones `data:`."
+crates.data-url = { version = "0.3" }
+
+["crates/futures"]
+description = "Canales y tareas asíncronas."
+crates.futures = { version = "0.3" }
+
+["crates/gpui_sum_tree"]
+description = "Árbol balanceado para textos largos."
+crates.gpui_sum_tree = { version = "=0.3.0" }
+
+["crates/html5ever"]
+description = "Lectura de HTML."
+crates.html5ever = { version = "0.27" }
+
+["crates/itertools"]
+description = "Más operaciones para iteradores."
+crates.itertools = { version = "0.14.0" }
+
+["crates/jiff"]
+description = "Fechas y horas."
+crates.jiff = { version = "1.0" }
+
+["crates/lsp-types"]
+description = "Tipos del protocolo de lenguajes."
+crates.lsp-types = { version = "0.97.0", features = ["proposed"] }
+
+["crates/markdown"]
+description = "Lectura de Markdown."
+crates.markdown = { version = "1.0.0", features = ["serde"] }
+
+["crates/markup5ever_rcdom"]
+description = "Árbol de HTML en memoria."
+crates.markup5ever_rcdom = { version = "0.3.0" }
+
+["crates/num-traits"]
+description = "Operaciones comunes entre números."
+crates.num-traits = { version = "0.2" }
+
+["crates/objc2"]
+description = "Llamadas a macOS."
+crates.objc2 = { version = "0.6", target = 'cfg(target_os = "macos")' }
+
+["crates/objc2-app-kit"]
+description = "AppKit en macOS."
+crates.objc2-app-kit = { version = "0.3", features = ["NSAccessibility", "NSEvent", "NSView", "NSWindow", "NSWorkspace"], target = 'cfg(target_os = "macos")' }
+
+["crates/objc2-foundation"]
+description = "Foundation en macOS."
+crates.objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSString"], target = 'cfg(target_os = "macos")' }
+
+["crates/raw-window-handle"]
+description = "Ventana nativa."
+crates.raw-window-handle = { version = "0.6.2", target = 'cfg(target_os = "macos")' }
+
+["crates/regex"]
+description = "Expresiones regulares."
+crates.regex = { version = "1" }
+
+["crates/ropey"]
+description = "Textos largos editables."
+crates.ropey = { version = "=2.0.0-beta.1", features = ["metric_chars", "metric_lines_lf", "metric_utf16"] }
+
+["crates/rustc-hash"]
+description = "Hash rápido."
+crates.rustc-hash = { version = "2" }
+
+["crates/serde"]
+description = "Conversión de datos."
+crates.serde = { version = "1.0.219", features = ["derive"] }
+
+["crates/serde_json"]
+description = "JSON."
+crates.serde_json = { version = "1" }
+
+["crates/smallvec"]
+description = "Listas cortas sin memoria dinámica."
+crates.smallvec = { version = "1" }
+
+["crates/smol"]
+description = "Canales y tareas asíncronas."
+crates.smol = { version = "2" }
+
+["crates/sys-locale"]
+description = "Idioma del sistema."
+crates.sys-locale = { version = "0.3" }
+
+["crates/tracing"]
+description = "Registro de eventos."
+crates.tracing = { version = "0.1.41" }
+
 ["crates/unicode-bidi"]
 description = "Dirección de escritura de cada carácter."
-crates.unicode-bidi = { version = "0.3" }
+crates.unicode-bidi = { version = "0.3.18" }
+
+["crates/unicode-linebreak"]
+description = "Cortes de línea."
+crates.unicode-linebreak = { version = "0.1.5" }
 
 ["crates/unicode-segmentation"]
 description = "Límites de letras y palabras."
-crates.unicode-segmentation = { version = "1" }
+crates.unicode-segmentation = { version = "1.12.0" }
+
+["crates/web-time"]
+description = "Reloj."
+crates.web-time = { version = "1" }
+
+["crates/windows"]
+description = "Llamadas a Windows."
+crates.windows = { version = "0.62", features = ["Wdk", "Wdk_System", "Wdk_System_SystemServices", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"], target = 'cfg(target_os = "windows")' }
+
+["headless/a11y_cache"]
+description = "Vistas en caché que respetan a los lectores de pantalla."
+files = ["headless/a11y_cache.rs"]
+requires = ["crates/gpui"]
 
 ["headless/a11y_disabled"]
 description = "Estado deshabilitado para lectores de pantalla."
 files = ["headless/a11y_disabled.rs"]
+requires = ["headless/reveal_focus"]
+
+["headless/accordion"]
+description = "Secciones que se abren y se cierran, sin estilos."
+files = ["headless/accordion.rs"]
+requires = ["headless/a11y_disabled", "headless/actions", "headless/styled", "crates/smallvec"]
+
+["headless/actions"]
+description = "Acciones comunes: confirmar, cancelar y moverse por una lista."
+files = ["headless/actions.rs"]
+requires = ["crates/gpui", "crates/serde"]
+
+["headless/alert_dialog"]
+description = "Diálogo que pide una respuesta, sin estilos."
+files = ["headless/alert_dialog.rs"]
+requires = ["headless/dialog", "crates/smallvec"]
+
+["headless/animation"]
+description = "Curvas de animación."
+files = ["headless/animation.rs"]
+requires = ["crates/gpui", "crates/smallvec"]
+
+["headless/async_util"]
+description = "Canales para tareas en segundo plano."
+files = ["headless/async_util.rs"]
+requires = ["crates/gpui", "crates/smol"]
+
+["headless/auto_scroll"]
+description = "Desplazamiento al arrastrar cerca de un borde."
+files = ["headless/auto_scroll.rs"]
 requires = ["crates/gpui"]
 
-["headless/style"]
-description = "Estilos por estado y refinamiento de estilos."
-files = ["headless/style.rs"]
-requires = ["crates/gpui"]
+["headless/avatar"]
+description = "Imagen con reemplazo, sin estilos."
+files = ["headless/avatar.rs"]
+requires = ["headless/styled", "crates/smallvec"]
 
-["headless/focus"]
-description = "Retención del foco y avance con Tab."
-files = ["headless/focus.rs"]
+["headless/beyond_window"]
+description = "Superficies que pueden salir de la ventana."
+files = ["headless/beyond_window.rs"]
 requires = ["crates/gpui"]
-init = "headless::focus::init(cx);"
 
 ["headless/button"]
 description = "Botón sin estilos: clic, teclado, foco y accesibilidad."
 files = ["headless/button.rs"]
-requires = ["headless/a11y_disabled", "headless/style"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/component_traits",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/calendar"]
+description = "Calendario de fechas y rangos, sin estilos."
+files = ["headless/calendar.rs"]
+requires = ["headless/a11y_disabled", "headless/layout_direction", "headless/styled", "crates/jiff"]
+
+["headless/checkbox"]
+description = "Casilla sin estilos, con estado intermedio."
+files = ["headless/checkbox.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/collapsible"]
+description = "Contenido que se muestra o se oculta, sin estilos."
+files = ["headless/collapsible.rs"]
+requires = ["headless/motion"]
+
+["headless/color_picker"]
+description = "Selección de un color, sin estilos."
+files = ["headless/color_picker.rs"]
+requires = ["headless/input", "headless/slider", "crates/regex", "crates/smallvec"]
+init = "headless::color_picker::init(cx);"
+
+["headless/combobox"]
+description = "Lista con búsqueda, sin estilos."
+files = ["headless/combobox.rs"]
+requires = ["headless/select"]
+init = "headless::combobox::init(cx);"
+
+["headless/component_traits"]
+description = "Traits de selección, plegado y apertura."
+files = ["headless/component_traits.rs"]
+requires = ["crates/gpui"]
+
+["headless/date_picker"]
+description = "Campo que abre un calendario, sin estilos."
+files = ["headless/date_picker.rs"]
+requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
 
 ["headless/dialog"]
 description = "Diálogo modal sin estilos: foco, Escape y clic afuera."
 files = ["headless/dialog.rs"]
-requires = ["headless/focus", "headless/style"]
+requires = ["headless/button", "headless/focus_trap", "headless/popup", "crates/smallvec"]
 init = "headless::dialog::init(cx);"
 
-["headless/input"]
-description = "Edición de texto de una línea, sin estilos."
-files = ["headless/input.rs", "headless/text_boundary.rs", "headless/undo_history.rs"]
-requires = ["headless/a11y_disabled", "crates/unicode-bidi", "crates/unicode-segmentation"]
-init = "headless::input::init(cx);"
+["headless/dock"]
+description = "Paneles que se dividen, se agrupan en pestañas y se arrastran, sin estilos."
+files = [
+    "headless/dock/active.rs",
+    "headless/dock/dock_area.rs",
+    "headless/dock/dock_placement.rs",
+    "headless/dock/drag.rs",
+    "headless/dock/layout/builder.rs",
+    "headless/dock/layout/edit.rs",
+    "headless/dock/layout/mod.rs",
+    "headless/dock/layout/node.rs",
+    "headless/dock/layout/normalize.rs",
+    "headless/dock/layout/tree.rs",
+    "headless/dock/mod.rs",
+    "headless/dock/panel.rs",
+    "headless/dock/registry.rs",
+    "headless/dock/state.rs",
+    "headless/dock/state_convert.rs",
+    "headless/dock/tab_group.rs",
+]
+requires = [
+    "headless/layout_direction",
+    "headless/resizable",
+    "crates/anyhow",
+    "crates/serde",
+    "crates/serde_json",
+    "crates/smallvec",
+    "crates/tracing",
+]
 
-["styles/tokens"]
-description = "Tokens del tema: colores, radios, espacios, tipografía y sombras."
-files = ["styles/tokens.rs"]
+["headless/element_ext"]
+description = "Medidas de un elemento al dibujarse."
+files = ["headless/element_ext.rs"]
 requires = ["crates/gpui"]
 
+["headless/event"]
+description = "Eventos de mouse y desplazamiento."
+files = ["headless/event.rs"]
+requires = ["crates/gpui"]
+
+["headless/focus_trap"]
+description = "Retención del foco."
+files = ["headless/focus_trap.rs"]
+requires = ["crates/gpui"]
+init = "headless::focus_trap::init(cx);"
+
+["headless/geometry"]
+description = "Lados, ejes y ubicaciones."
+files = ["headless/geometry.rs"]
+requires = ["crates/gpui", "crates/serde"]
+
+["headless/global_state"]
+description = "Estado compartido: popups abiertos y toques."
+files = ["headless/global_state.rs"]
+requires = ["crates/gpui"]
+init = "headless::global_state::GlobalState::init(cx);"
+
+["headless/grid_layout"]
+description = "Grilla con elementos que se mueven y cambian de tamaño, sin estilos."
+files = ["headless/grid_layout/grid_layout.rs", "headless/grid_layout/layout.rs", "headless/grid_layout/mod.rs", "headless/grid_layout/state.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/motion",
+    "headless/state_style",
+    "headless/styled",
+    "crates/serde",
+    "crates/smallvec",
+]
+init = "headless::grid_layout::init(cx);"
+
+["headless/history"]
+description = "Historial para deshacer y rehacer."
+files = ["headless/history.rs"]
+requires = ["crates/gpui"]
+
+["headless/hover_card"]
+description = "Tarjeta que aparece al pasar el mouse, sin estilos."
+files = ["headless/hover_card.rs"]
+requires = ["headless/popup"]
+
+["headless/index_path"]
+description = "Posición en una lista con secciones."
+files = ["headless/index_path.rs"]
+requires = ["crates/gpui"]
+
+["headless/input"]
+description = "Edición de texto completa: una línea, varias, código y números, sin estilos."
+files = [
+    "headless/input/base/a11y_text.rs",
+    "headless/input/base/blink_cursor.rs",
+    "headless/input/base/change.rs",
+    "headless/input/base/cursor.rs",
+    "headless/input/base/element.rs",
+    "headless/input/base/inline_tokens.rs",
+    "headless/input/base/kind.rs",
+    "headless/input/base/layout.rs",
+    "headless/input/base/long_lines.rs",
+    "headless/input/base/mask_pattern.rs",
+    "headless/input/base/mod.rs",
+    "headless/input/base/mode.rs",
+    "headless/input/base/movement.rs",
+    "headless/input/base/native.rs",
+    "headless/input/base/rope_ext.rs",
+    "headless/input/base/selection.rs",
+    "headless/input/base/spelling.rs",
+    "headless/input/base/state.rs",
+    "headless/input/base/tab_stops.rs",
+    "headless/input/base/token_presentation.rs",
+    "headless/input/base/touch.rs",
+    "headless/input/base/undo_manager.rs",
+    "headless/input/editor/auto_close.rs",
+    "headless/input/editor/decorations.rs",
+    "headless/input/editor/diagnostics.rs",
+    "headless/input/editor/display_map/bidi_caret.rs",
+    "headless/input/editor/display_map/cell_index.rs",
+    "headless/input/editor/display_map/display_map.rs",
+    "headless/input/editor/display_map/fold_map.rs",
+    "headless/input/editor/display_map/folding.rs",
+    "headless/input/editor/display_map/inline_line.rs",
+    "headless/input/editor/display_map/mod.rs",
+    "headless/input/editor/display_map/spacer_map.rs",
+    "headless/input/editor/display_map/text_wrapper.rs",
+    "headless/input/editor/display_map/text_wrapper/char_widths.rs",
+    "headless/input/editor/display_map/text_wrapper/measurements.rs",
+    "headless/input/editor/display_map/text_wrapper/monospace.rs",
+    "headless/input/editor/display_map/text_wrapper/wrap_width.rs",
+    "headless/input/editor/display_map/wrap_map.rs",
+    "headless/input/editor/highlighting.rs",
+    "headless/input/editor/indent.rs",
+    "headless/input/editor/indent_guides.rs",
+    "headless/input/editor/language.rs",
+    "headless/input/editor/language_config.rs",
+    "headless/input/editor/line_decorations.rs",
+    "headless/input/editor/lsp/code_actions.rs",
+    "headless/input/editor/lsp/completions.rs",
+    "headless/input/editor/lsp/definitions.rs",
+    "headless/input/editor/lsp/document_colors.rs",
+    "headless/input/editor/lsp/hover.rs",
+    "headless/input/editor/lsp/inlay_hints.rs",
+    "headless/input/editor/lsp/mod.rs",
+    "headless/input/editor/lsp/overlay.rs",
+    "headless/input/editor/lsp/pointer_modifiers.rs",
+    "headless/input/editor/lsp/semantic_tokens.rs",
+    "headless/input/editor/mod.rs",
+    "headless/input/editor/search.rs",
+    "headless/input/editor/spacers.rs",
+    "headless/input/input/mod.rs",
+    "headless/input/mod.rs",
+    "headless/input/scrollbar_presentation.rs",
+    "headless/input/task_window.rs",
+    "headless/input/textarea/mod.rs",
+    "headless/number_input.rs",
+]
+requires = [
+    "headless/auto_scroll",
+    "headless/button",
+    "headless/global_state",
+    "headless/layout_direction",
+    "headless/select",
+    "headless/text_boundary",
+    "headless/touch_selection",
+    "headless/virtual_list",
+    "crates/aho-corasick",
+    "crates/anyhow",
+    "crates/gpui_sum_tree",
+    "crates/lsp-types",
+    "crates/objc2",
+    "crates/objc2-app-kit",
+    "crates/objc2-foundation",
+    "crates/raw-window-handle",
+    "crates/regex",
+    "crates/ropey",
+    "crates/serde",
+    "crates/serde_json",
+    "crates/smallvec",
+    "crates/tracing",
+    "crates/unicode-bidi",
+    "crates/unicode-linebreak",
+    "crates/unicode-segmentation",
+    "crates/web-time",
+]
+init = "headless::input::init(cx);"
+
+["headless/layout_direction"]
+description = "Dirección de lectura."
+files = ["headless/layout_direction.rs"]
+requires = ["crates/gpui", "crates/sys-locale"]
+init = "headless::layout_direction::init(cx);"
+
+["headless/link"]
+description = "Enlace sin estilos."
+files = ["headless/link.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/list_settings"]
+description = "Opciones de listas."
+files = ["headless/list_settings.rs"]
+requires = ["crates/gpui", "crates/serde"]
+
+["headless/macos_accessibility"]
+description = "Accesibilidad de la ventana en macOS."
+files = ["headless/macos_accessibility.rs"]
+requires = [
+    "crates/gpui",
+    "crates/objc2",
+    "crates/objc2-app-kit",
+    "crates/objc2-foundation",
+    "crates/raw-window-handle",
+]
+
+["headless/measure"]
+description = "Medición de tiempos."
+files = ["headless/measure.rs"]
+requires = ["crates/gpui", "crates/tracing", "crates/web-time"]
+
+["headless/modal_focus"]
+description = "Foco al abrir y al cerrar una superficie modal."
+files = ["headless/modal_focus.rs"]
+requires = ["crates/gpui"]
+
+["headless/motion"]
+description = "Transiciones, resortes, secuencias y presencia."
+files = [
+    "headless/motion/easing.rs",
+    "headless/motion/keyframes.rs",
+    "headless/motion/presence.rs",
+    "headless/motion/reveal.rs",
+    "headless/motion/sequence.rs",
+    "headless/motion/stagger.rs",
+    "headless/motion/timing.rs",
+    "headless/motion.rs",
+]
+requires = ["headless/animation"]
+
+["headless/nav_stack"]
+description = "Pila de vistas con avance y retroceso, sin estilos."
+files = ["headless/nav_stack.rs"]
+requires = ["headless/history", "headless/motion", "headless/styled"]
+
+["headless/otp_input"]
+description = "Código de un solo uso, sin estilos."
+files = ["headless/otp_input.rs"]
+requires = ["headless/input"]
+
+["headless/virtual_list"]
+description = "Lista que dibuja sólo lo visible."
+files = ["headless/overscroll.rs", "headless/reveal_tab_focus.rs", "headless/scroll_bounce.rs", "headless/virtual_list.rs"]
+requires = ["headless/event", "headless/reveal_focus", "headless/scrollbar", "crates/smallvec"]
+
+["headless/pagination"]
+description = "Páginas y saltos, sin estilos."
+files = ["headless/pagination.rs"]
+requires = ["headless/styled"]
+
+["headless/plot"]
+description = "Escalas, ejes y formas para gráficos."
+files = [
+    "headless/plot/appear.rs",
+    "headless/plot/axis.rs",
+    "headless/plot/element.rs",
+    "headless/plot/grid.rs",
+    "headless/plot/hover.rs",
+    "headless/plot/label.rs",
+    "headless/plot/mod.rs",
+    "headless/plot/path_cache.rs",
+    "headless/plot/scale.rs",
+    "headless/plot/scale/band.rs",
+    "headless/plot/scale/linear.rs",
+    "headless/plot/scale/ordinal.rs",
+    "headless/plot/scale/point.rs",
+    "headless/plot/scale/sealed.rs",
+    "headless/plot/shape.rs",
+    "headless/plot/shape/arc.rs",
+    "headless/plot/shape/area.rs",
+    "headless/plot/shape/bar.rs",
+    "headless/plot/shape/line.rs",
+    "headless/plot/shape/pie.rs",
+    "headless/plot/shape/radial_line.rs",
+    "headless/plot/shape/sankey.rs",
+    "headless/plot/shape/stack.rs",
+]
+requires = ["headless/motion", "headless/theme", "crates/itertools", "crates/num-traits"]
+
+["headless/popover"]
+description = "Superficie que se abre con un clic, sin estilos."
+files = ["headless/popover.rs"]
+requires = ["headless/component_traits", "headless/global_state", "headless/popup"]
+init = "headless::popover::init(cx);"
+
+["headless/popup"]
+description = "Contenido anclado a otro elemento."
+files = ["headless/popup.rs"]
+requires = ["headless/positioner"]
+
+["headless/positioner"]
+description = "Ubicación de lo que flota dentro de la ventana."
+files = ["headless/positioner.rs"]
+requires = ["headless/beyond_window", "headless/geometry", "headless/layout_direction", "headless/select"]
+
+["headless/progress"]
+description = "Progreso, sin estilos."
+files = ["headless/progress.rs"]
+requires = ["headless/styled", "crates/smallvec"]
+
+["headless/questionnaire"]
+description = "Preguntas con validación y navegación, sin estilos."
+files = [
+    "headless/questionnaire/control.rs",
+    "headless/questionnaire/keyboard.rs",
+    "headless/questionnaire/mod.rs",
+    "headless/questionnaire/state.rs",
+    "headless/questionnaire/types.rs",
+]
+requires = ["headless/checkbox", "headless/input", "headless/radio"]
+
+["headless/radio"]
+description = "Opción excluyente, sin estilos."
+files = ["headless/radio.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/radio_group",
+    "headless/state_style",
+    "crates/smallvec",
+]
+
+["headless/radio_group"]
+description = "Grupo de opciones con flechas, sin estilos."
+files = ["headless/radio_group.rs"]
+requires = ["headless/layout_direction", "headless/styled", "crates/smallvec"]
+
+["headless/reduce_motion"]
+description = "Preferencia de menos movimiento."
+files = ["headless/reduce_motion.rs"]
+requires = [
+    "crates/ashpd",
+    "crates/futures",
+    "crates/gpui",
+    "crates/objc2-app-kit",
+    "crates/windows",
+]
+init = "headless::reduce_motion::init(cx);"
+
+["headless/resizable"]
+description = "Paneles con divisores que se arrastran, sin estilos."
+files = ["headless/resizable/mod.rs", "headless/resizable/panel.rs", "headless/resizable/resize_handle.rs"]
+requires = [
+    "headless/element_ext",
+    "headless/event",
+    "headless/geometry",
+    "headless/styled",
+    "headless/theme",
+]
+
+["headless/reveal_focus"]
+description = "Aviso del control que toma el foco con el teclado."
+files = ["headless/reveal_focus.rs"]
+requires = ["crates/gpui"]
+
+["headless/root"]
+description = "Primera vista de cada ventana: Tab y plugins."
+files = ["headless/root.rs"]
+requires = ["headless/focus_trap", "headless/macos_accessibility", "headless/reveal_focus", "headless/styled"]
+init = "headless::root::init(cx);"
+
+["headless/scrollable_mask"]
+description = "Desplazamiento con la rueda sobre un área."
+files = ["headless/scrollable_mask.rs"]
+requires = ["headless/event", "headless/scrollbar", "headless/styled", "crates/web-time"]
+
+["headless/scrollbar"]
+description = "Barra de desplazamiento."
+files = ["headless/scrollbar.rs"]
+requires = [
+    "headless/animation",
+    "headless/geometry",
+    "headless/theme",
+    "crates/serde",
+    "crates/web-time",
+]
+
+["headless/select"]
+description = "Lista desplegable, sin estilos."
+files = ["headless/select.rs"]
+requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
+init = "headless::select::init(cx);"
+
+["headless/selectable_text"]
+description = "Texto que se puede seleccionar."
+files = ["headless/selectable_text.rs"]
+requires = ["headless/text"]
+
+["headless/selection"]
+description = "Selección de filas: una, varias o por rango."
+files = ["headless/selection/mod.rs", "headless/selection/range_set.rs"]
+requires = ["crates/gpui", "crates/rustc-hash"]
+
+["headless/sheet"]
+description = "Panel lateral modal, sin estilos."
+files = ["headless/sheet.rs"]
+requires = ["headless/actions", "headless/focus_trap", "headless/styled"]
+init = "headless::sheet::init(cx);"
+
+["headless/slider"]
+description = "Deslizador de un valor o un rango, sin estilos."
+files = ["headless/slider.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/element_ext",
+    "headless/geometry",
+    "headless/layout_direction",
+    "headless/value_mapping",
+]
+
+["headless/state_style"]
+description = "Estilos por estado."
+files = ["headless/state_style.rs"]
+requires = ["crates/gpui"]
+
+["headless/styled"]
+description = "Atajos de estilo y refinamiento."
+files = ["headless/styled.rs"]
+requires = ["crates/gpui"]
+
+["headless/switch"]
+description = "Interruptor, sin estilos."
+files = ["headless/switch.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/table"]
+description = "Tabla, sin estilos."
+files = ["headless/table.rs"]
+requires = ["headless/styled"]
+
+["headless/tabs"]
+description = "Pestañas con flechas, sin estilos."
+files = ["headless/tabs.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/layout_direction",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/text"]
+description = "Markdown y HTML con selección, sin estilos."
+files = [
+    "headless/text/caret.rs",
+    "headless/text/document.rs",
+    "headless/text/editor_host.rs",
+    "headless/text/editor_seam.rs",
+    "headless/text/format/html.rs",
+    "headless/text/format/html5minify/mod.rs",
+    "headless/text/format/markdown.rs",
+    "headless/text/format/mod.rs",
+    "headless/text/hit_test.rs",
+    "headless/text/inline.rs",
+    "headless/text/inline/selection_paint.rs",
+    "headless/text/inline_element.rs",
+    "headless/text/inline_flow.rs",
+    "headless/text/inline_object.rs",
+    "headless/text/markdown_ext.rs",
+    "headless/text/mod.rs",
+    "headless/text/node.rs",
+    "headless/text/range_highlight.rs",
+    "headless/text/selection.rs",
+    "headless/text/selection_adapter.rs",
+    "headless/text/state.rs",
+    "headless/text/stream_fade.rs",
+    "headless/text/style.rs",
+    "headless/text/text_view.rs",
+    "headless/text/utils.rs",
+]
+requires = [
+    "headless/async_util",
+    "headless/element_ext",
+    "headless/motion",
+    "headless/scrollable_mask",
+    "headless/text_selection_root",
+    "crates/data-url",
+    "crates/futures",
+    "crates/html5ever",
+    "crates/markdown",
+    "crates/markup5ever_rcdom",
+    "crates/smallvec",
+    "crates/smol",
+    "crates/tracing",
+    "crates/unicode-linebreak",
+    "crates/unicode-segmentation",
+]
+init = "headless::text::init(cx);"
+
+["headless/text_boundary"]
+description = "Límites de palabras."
+files = ["headless/text_boundary.rs"]
+requires = ["crates/gpui", "crates/unicode-bidi"]
+
+["headless/text_input"]
+description = "Edición de texto de una línea, sin estilos. Más chico que `headless/input`."
+files = ["headless/text_input.rs"]
+requires = ["headless/a11y_disabled", "headless/text_boundary", "headless/undo_history", "crates/unicode-segmentation"]
+init = "headless::text_input::init(cx);"
+
+["headless/text_selection"]
+description = "Selección de texto entre elementos."
+files = ["headless/text_selection.rs"]
+requires = [
+    "headless/auto_scroll",
+    "headless/global_state",
+    "headless/text_boundary",
+    "headless/touch_selection",
+    "crates/unicode-segmentation",
+]
+
+["headless/text_selection_root"]
+description = "Selección y copia de texto en toda la ventana."
+files = ["headless/text_selection_root.rs"]
+requires = ["headless/input", "headless/root", "headless/text_selection"]
+init = "headless::text_selection_root::init(cx);"
+
+["headless/theme"]
+description = "Tema activo."
+files = ["headless/theme.rs"]
+requires = ["headless/theme_tokens", "crates/serde"]
+
+["headless/theme_tokens"]
+description = "Tokens: colores, radios, espacios, tipografía y sombras."
+files = ["headless/theme_tokens.rs"]
+requires = ["crates/gpui", "crates/serde"]
+
+["headless/time_field"]
+description = "Hora por partes, sin estilos."
+files = ["headless/time_field.rs"]
+requires = ["headless/input", "crates/jiff"]
+init = "headless::time_field::init(cx);"
+
+["headless/toast"]
+description = "Avisos apilados, sin estilos."
+files = ["headless/toast.rs"]
+requires = ["headless/element_ext", "headless/motion", "headless/styled"]
+
+["headless/toggle"]
+description = "Botón que queda apretado, sin estilos."
+files = ["headless/toggle.rs"]
+requires = [
+    "headless/a11y_disabled",
+    "headless/actions",
+    "headless/state_style",
+    "headless/styled",
+    "crates/smallvec",
+]
+
+["headless/toggle_group"]
+description = "Grupo de botones que quedan apretados, sin estilos."
+files = ["headless/toggle_group.rs"]
+requires = ["headless/styled", "crates/smallvec"]
+
+["headless/toolbar"]
+description = "Barra de controles con flechas, sin estilos."
+files = ["headless/toolbar.rs"]
+requires = ["headless/layout_direction", "headless/styled", "crates/smallvec"]
+
+["headless/tooltip"]
+description = "Texto de ayuda, sin estilos."
+files = ["headless/tooltip.rs"]
+requires = ["headless/popup"]
+
+["headless/touch_selection"]
+description = "Selección de texto con el dedo."
+files = ["headless/touch_selection.rs"]
+requires = ["crates/gpui"]
+
+["headless/tree"]
+description = "Árbol con teclado y selección, sin estilos."
+files = ["headless/tree.rs"]
+requires = ["headless/input", "headless/selection"]
+init = "headless::tree::init(cx);"
+
+["headless/undo_history"]
+description = "Pasos para deshacer y rehacer texto."
+files = ["headless/undo_history.rs"]
+requires = ["crates/gpui", "crates/web-time"]
+
+["headless/value_mapping"]
+description = "Conversión entre un valor y su posición."
+files = ["headless/value_mapping.rs"]
+requires = ["crates/gpui"]
+
+["styles/part"]
+description = "Macros para partes con estilos e hijos."
+files = ["styles/part.rs"]
+requires = ["headless/styled", "styles/tokens"]
+
 ["styles/root"]
-description = "Primera vista de cada ventana: estilo de texto base y Tab."
+description = "Primera vista de cada ventana, con el fondo y el texto del tema."
 files = ["styles/root.rs"]
-requires = ["crates/gpui_platform", "headless/focus", "styles/tokens", "themes/light"]
+requires = ["headless/reduce_motion", "headless/root", "themes/light", "crates/gpui_platform"]
 init = "styles::root::init(cx);"
+
+["styles/surface"]
+description = "Marco de los campos y superficie de lo que flota."
+files = ["styles/surface.rs"]
+requires = ["styles/tokens"]
+
+["styles/tokens"]
+description = "Tema de la aplicación."
+files = ["styles/tokens.rs"]
+requires = ["headless/theme"]
+
+["themes/dark"]
+description = "Tema oscuro. Se activa con `ui::themes::dark::dark().set(cx)`."
+files = ["themes/dark.rs"]
+requires = ["styles/tokens"]
 
 ["themes/light"]
 description = "Tema claro."
@@ -71,22 +883,247 @@ files = ["themes/light.rs"]
 requires = ["styles/tokens"]
 init = "themes::light::light().set(cx);"
 
-["themes/dark"]
-description = "Tema oscuro. Se activa con `ui::themes::dark::dark().set(cx)`."
-files = ["themes/dark.rs"]
-requires = ["styles/tokens"]
+["components/accordion"]
+description = "Secciones que se abren y se cierran."
+files = ["components/accordion.rs"]
+requires = ["components/icon", "headless/accordion", "headless/motion"]
+
+["components/alert_dialog"]
+description = "Diálogo que pide confirmar o cancelar."
+files = ["components/alert_dialog.rs"]
+requires = ["components/button", "components/dialog", "headless/alert_dialog"]
+
+["components/avatar"]
+description = "Imagen de una persona o sus iniciales."
+files = ["components/avatar.rs"]
+requires = ["headless/avatar", "styles/part", "styles/root"]
 
 ["components/button"]
 description = "Botón con variantes y tamaños."
 files = ["components/button.rs"]
-requires = ["headless/button", "styles/root"]
+requires = ["headless/button", "styles/part", "styles/root"]
+
+["components/calendar"]
+description = "Calendario de fechas y rangos."
+files = ["components/calendar.rs"]
+requires = ["components/icon", "headless/calendar", "crates/jiff"]
+
+["components/chart"]
+description = "Gráficos de barras, líneas, área y torta."
+files = ["components/chart.rs"]
+requires = ["headless/plot", "styles/part", "styles/root", "styles/surface"]
+
+["components/checkbox"]
+description = "Casilla con texto."
+files = ["components/checkbox.rs"]
+requires = ["components/icon", "headless/checkbox"]
+
+["components/collapsible"]
+description = "Contenido que se muestra o se oculta."
+files = ["components/collapsible.rs"]
+requires = ["headless/collapsible", "styles/part", "styles/root"]
+
+["components/color_picker"]
+description = "Campo para elegir un color."
+files = ["components/color_picker.rs"]
+requires = ["components/slider", "headless/color_picker", "headless/popup", "styles/surface"]
+
+["components/combobox"]
+description = "Lista desplegable con búsqueda."
+files = ["components/combobox.rs"]
+requires = [
+    "components/option_list",
+    "headless/combobox",
+    "headless/element_ext",
+    "headless/popup",
+    "headless/text_input",
+    "styles/surface",
+]
+
+["components/date_picker"]
+description = "Campo para elegir una fecha o un rango."
+files = ["components/date_picker.rs"]
+requires = ["components/calendar", "headless/date_picker", "headless/popup", "styles/surface"]
+init = "components::date_picker::init(cx);"
 
 ["components/dialog"]
 description = "Diálogo modal con encabezado, cuerpo y pie."
 files = ["components/dialog.rs"]
-requires = ["headless/dialog", "styles/root"]
+requires = ["headless/dialog", "headless/modal_focus", "styles/part", "styles/root"]
+
+["components/dock"]
+description = "Paneles que se dividen, se agrupan en pestañas y se arrastran."
+files = ["components/dock.rs"]
+requires = ["components/button", "components/icon", "components/resizable", "headless/dock"]
+
+["components/editor"]
+description = "Editor de código con números de línea."
+files = ["components/editor.rs"]
+requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
+
+["components/grid_layout"]
+description = "Grilla con elementos que se mueven y cambian de tamaño."
+files = ["components/grid_layout.rs"]
+requires = ["headless/grid_layout", "styles/part", "styles/root"]
+
+["components/hover_card"]
+description = "Tarjeta que aparece al pasar el mouse."
+files = ["components/hover_card.rs"]
+requires = ["headless/hover_card", "styles/part", "styles/root", "styles/surface"]
+
+["components/icon"]
+description = "Íconos de trazo, sin archivos."
+files = ["components/icon.rs"]
+requires = ["styles/part", "styles/root"]
 
 ["components/input"]
 description = "Campo de texto con estados de foco, error y deshabilitado."
 files = ["components/input.rs"]
-requires = ["headless/input", "headless/style", "styles/root"]
+requires = ["headless/text_input", "styles/part", "styles/root", "styles/surface"]
+
+["components/link"]
+description = "Enlace."
+files = ["components/link.rs"]
+requires = ["headless/link", "styles/part", "styles/root"]
+
+["components/markdown"]
+description = "Texto con formato, desde Markdown o HTML."
+files = ["components/markdown.rs"]
+requires = ["headless/text", "styles/part", "styles/root"]
+
+["components/nav_stack"]
+description = "Pila de vistas con transición."
+files = ["components/nav_stack.rs"]
+requires = ["headless/nav_stack", "styles/part", "styles/root"]
+
+["components/number_input"]
+description = "Campo numérico con botones."
+files = ["components/number_input.rs"]
+requires = ["components/icon", "headless/input", "styles/surface"]
+
+["components/option_list"]
+description = "Opciones y filas de las listas desplegables."
+files = ["components/option_list.rs"]
+requires = ["components/icon"]
+
+["components/otp_input"]
+description = "Código de un solo uso."
+files = ["components/otp_input.rs"]
+requires = ["headless/otp_input", "styles/part", "styles/root"]
+
+["components/pagination"]
+description = "Páginas con anterior y siguiente."
+files = ["components/pagination.rs"]
+requires = ["components/button", "components/icon", "headless/pagination"]
+
+["components/popover"]
+description = "Superficie que se abre con un clic."
+files = ["components/popover.rs"]
+requires = ["headless/popover", "styles/part", "styles/root", "styles/surface"]
+
+["components/progress"]
+description = "Barra de progreso."
+files = ["components/progress.rs"]
+requires = ["headless/motion", "headless/progress", "styles/part", "styles/root"]
+
+["components/questionnaire"]
+description = "Preguntas de a una, con progreso y validación."
+files = ["components/questionnaire.rs"]
+requires = [
+    "components/button",
+    "components/icon",
+    "components/progress",
+    "headless/questionnaire",
+    "styles/surface",
+]
+
+["components/radio_group"]
+description = "Opciones excluyentes."
+files = ["components/radio_group.rs"]
+requires = ["headless/radio", "styles/part", "styles/root"]
+
+["components/resizable"]
+description = "Paneles con divisores que se arrastran."
+files = ["components/resizable.rs"]
+requires = ["headless/resizable", "styles/root"]
+
+["components/scroll_area"]
+description = "Área con barra de desplazamiento."
+files = ["components/scroll_area.rs"]
+requires = ["headless/scrollbar", "styles/part", "styles/root"]
+
+["components/select"]
+description = "Lista desplegable."
+files = ["components/select.rs"]
+requires = ["components/option_list", "headless/element_ext", "headless/popup", "styles/surface"]
+
+["components/selectable_text"]
+description = "Texto que se puede seleccionar y copiar."
+files = ["components/selectable_text.rs"]
+requires = ["headless/selectable_text", "styles/part", "styles/root"]
+
+["components/sheet"]
+description = "Panel lateral modal."
+files = ["components/sheet.rs"]
+requires = ["components/dialog", "headless/motion", "headless/sheet"]
+
+["components/slider"]
+description = "Deslizador de un valor o un rango."
+files = ["components/slider.rs"]
+requires = ["headless/slider", "styles/part", "styles/root"]
+
+["components/switch"]
+description = "Interruptor con texto."
+files = ["components/switch.rs"]
+requires = ["headless/motion", "headless/switch", "styles/part", "styles/root"]
+
+["components/table"]
+description = "Tabla."
+files = ["components/table.rs"]
+requires = ["headless/table", "styles/part", "styles/root"]
+
+["components/tabs"]
+description = "Pestañas."
+files = ["components/tabs.rs"]
+requires = ["headless/tabs", "styles/part", "styles/root"]
+
+["components/textarea"]
+description = "Campo de texto de varias líneas."
+files = ["components/textarea.rs"]
+requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
+
+["components/time_field"]
+description = "Campo de hora."
+files = ["components/time_field.rs"]
+requires = ["headless/time_field", "styles/part", "styles/root", "styles/surface"]
+
+["components/toast"]
+description = "Avisos con acción, apilados en una esquina."
+files = ["components/toast.rs"]
+requires = ["components/button", "components/icon", "headless/popup", "headless/toast"]
+init = "components::toast::init(cx);"
+
+["components/toggle"]
+description = "Botón que queda apretado, solo o en grupo."
+files = ["components/toggle.rs"]
+requires = ["headless/toggle", "headless/toggle_group", "styles/part", "styles/root"]
+
+["components/toolbar"]
+description = "Barra de controles."
+files = ["components/toolbar.rs"]
+requires = ["headless/toolbar", "styles/part", "styles/root"]
+
+["components/tooltip"]
+description = "Texto de ayuda al pasar el mouse."
+files = ["components/tooltip.rs"]
+requires = ["headless/tooltip", "styles/root", "styles/surface"]
+
+["components/tree"]
+description = "Árbol con carpetas."
+files = ["components/tree.rs"]
+requires = ["components/icon", "headless/tree"]
+
+["components/virtual_list"]
+description = "Lista larga con barra de desplazamiento."
+files = ["components/virtual_list.rs"]
+requires = ["components/scroll_area", "headless/virtual_list"]

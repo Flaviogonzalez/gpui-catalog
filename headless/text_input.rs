@@ -173,6 +173,11 @@ impl TextInput {
         self
     }
 
+    /// No vuelve a dibujar: llamar al dibujar el contenedor.
+    pub fn set_placeholder(&mut self, placeholder: impl Into<SharedString>) {
+        self.placeholder = placeholder.into();
+    }
+
     /// Nombre del campo para lectores de pantalla.
     pub fn label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());

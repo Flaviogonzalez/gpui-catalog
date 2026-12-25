@@ -27,6 +27,18 @@ fn strings(item: &toml::Value, key: &str) -> Vec<String> {
         .collect()
 }
 
+fn rust_files(folder: &Path, files: &mut Vec<String>) {
+    for entry in fs::read_dir(folder).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            rust_files(&path, files);
+        } else {
+            let path = path.strip_prefix(root()).unwrap().to_owned();
+            files.push(path.to_str().unwrap().replace('\\', "/"));
+        }
+    }
+}
+
 #[test]
 fn every_file_belongs_to_one_item() {
     let mut indexed: Vec<_> = table("catalog.toml")
@@ -35,18 +47,13 @@ fn every_file_belongs_to_one_item() {
         .collect();
     let mut present = Vec::new();
     for folder in fs::read_dir(root()).unwrap().map(|entry| entry.unwrap()) {
-        let name = folder.file_name().into_string().unwrap();
         // Las carpetas del catálogo son las que tienen un `mod.rs`.
-        if !folder.path().join("mod.rs").exists() {
-            continue;
-        }
-        for file in fs::read_dir(folder.path()).unwrap() {
-            let file = file.unwrap().file_name().into_string().unwrap();
-            if file != "mod.rs" {
-                present.push(format!("{name}/{file}"));
-            }
+        if folder.path().join("mod.rs").exists() {
+            rust_files(&folder.path(), &mut present);
         }
     }
+    // El `mod.rs` de cada carpeta del catálogo lo escribe el CLI.
+    present.retain(|file| file.matches('/').count() > 1 || !file.ends_with("/mod.rs"));
     indexed.sort();
     present.sort();
     assert_eq!(indexed, present);
@@ -57,8 +64,13 @@ fn every_file_belongs_to_one_item() {
 fn every_init_line_is_in_mod_rs() {
     let source = fs::read_to_string(root().join("mod.rs")).unwrap();
     for (name, item) in &table("catalog.toml") {
-        if let Some(line) = item.get("init") {
-            assert!(source.contains(line.as_str().unwrap()), "{name}");
+        for line in item
+            .get("init")
+            .and_then(|line| line.as_str())
+            .unwrap_or("")
+            .split_inclusive(';')
+        {
+            assert!(source.contains(line.trim()), "{name}: {line}");
         }
     }
 }
@@ -92,27 +104,40 @@ fn headless_needs_only_headless_and_crates() {
     }
 }
 
+/// Nombre, versión, features y sistema de cada crate de una tabla de dependencias.
+fn crates(table: &Table, target: Option<&str>) -> BTreeSet<String> {
+    let describe = |(name, crate_): (&String, &toml::Value)| {
+        let version = crate_
+            .as_str()
+            .or_else(|| crate_.get("version")?.as_str())
+            .unwrap();
+        let target = crate_
+            .get("target")
+            .and_then(|target| target.as_str())
+            .or(target)
+            .unwrap_or("todos");
+        let features = strings(crate_, "features");
+        let default = crate_
+            .get("default-features")
+            .is_none_or(|on| on.as_bool() == Some(true));
+        format!("{name} {version} {features:?} {default} {target}")
+    };
+    table.iter().map(describe).collect()
+}
+
 /// La galería tiene que probar las mismas dependencias que se instalan.
 #[test]
 fn gallery_uses_the_catalog_crates() {
-    let version = |crate_: &toml::Value| {
-        crate_
-            .as_str()
-            .or_else(|| crate_.get("version")?.as_str())
-            .unwrap()
-            .to_owned()
-    };
-    let gallery: BTreeSet<_> = table("gallery/Cargo.toml")["dependencies"]
-        .as_table()
-        .unwrap()
-        .iter()
-        .map(|(name, crate_)| (name.clone(), version(crate_)))
-        .collect();
+    let manifest = table("gallery/Cargo.toml");
+    let mut gallery = crates(manifest["dependencies"].as_table().unwrap(), None);
+    for (target, tables) in manifest["target"].as_table().unwrap() {
+        let table = tables["dependencies"].as_table().unwrap();
+        gallery.extend(crates(table, Some(target)));
+    }
     let catalog: BTreeSet<_> = table("catalog.toml")
         .values()
         .filter_map(|item| item.get("crates")?.as_table())
-        .flatten()
-        .map(|(name, crate_)| (name.clone(), version(crate_)))
+        .flat_map(|table| crates(table, None))
         .collect();
     assert_eq!(gallery, catalog);
 }

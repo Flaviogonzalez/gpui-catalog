@@ -5,10 +5,45 @@ edition = "2024"
 publish = false
 
 [dependencies]
-gpui = "0.3.0"
+gpui = { version = "0.3.0" }
 gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
-unicode-bidi = "0.3"
-unicode-segmentation = "1"
+aho-corasick = { version = "1.1.3" }
+anyhow = { version = "1" }
+data-url = { version = "0.3" }
+futures = { version = "0.3" }
+gpui_sum_tree = { version = "=0.3.0" }
+html5ever = { version = "0.27" }
+itertools = { version = "0.14.0" }
+jiff = { version = "1.0" }
+lsp-types = { version = "0.97.0", features = ["proposed"] }
+markdown = { version = "1.0.0", features = ["serde"] }
+markup5ever_rcdom = { version = "0.3.0" }
+num-traits = { version = "0.2" }
+regex = { version = "1" }
+ropey = { version = "=2.0.0-beta.1", features = ["metric_chars", "metric_lines_lf", "metric_utf16"] }
+rustc-hash = { version = "2" }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = { version = "1" }
+smallvec = { version = "1" }
+smol = { version = "2" }
+sys-locale = { version = "0.3" }
+tracing = { version = "0.1.41" }
+unicode-bidi = { version = "0.3.18" }
+unicode-linebreak = { version = "0.1.5" }
+unicode-segmentation = { version = "1.12.0" }
+web-time = { version = "1" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.14", features = ["async-io", "settings"], default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6" }
+objc2-app-kit = { version = "0.3", features = ["NSAccessibility", "NSEvent", "NSView", "NSWindow", "NSWorkspace"] }
+objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSString"] }
+raw-window-handle = { version = "0.6.2" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = ["Wdk", "Wdk_System", "Wdk_System_SystemServices", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
 
 [dev-dependencies]
 gpui = { version = "0.3.0", features = ["test-support"] }

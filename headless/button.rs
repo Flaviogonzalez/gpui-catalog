@@ -1,4 +1,6 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+#![allow(clippy::all)]
+
 use std::rc::Rc;
 
 use gpui::{
@@ -7,10 +9,11 @@ use gpui::{
     Stateful, StatefulInteractiveElement, StyleRefinement, Styled, Window, div,
     prelude::FluentBuilder as _, relative,
 };
+use smallvec::SmallVec;
 
-use super::{
-    a11y_disabled::A11yDisabledExt as _,
-    style::{StateStyle, StyledExt as _, resolve_style},
+use crate::ui::headless::{
+    a11y_disabled::A11yDisabledExt as _, component_traits::Selectable, state_style::StateStyle,
+    styled::RoleOverride, styled::StyledExt as _,
 };
 
 type ClickHandler = Rc<dyn Fn(&ClickEvent, &mut Window, &mut App)>;
@@ -31,9 +34,10 @@ pub struct Button {
     active_style: Option<StyleRefinement>,
     group_hover_style: Option<(SharedString, StyleRefinement)>,
     group_active_style: Option<(SharedString, StyleRefinement)>,
-    children: Vec<AnyElement>,
+    children: SmallVec<[AnyElement; 2]>,
     on_click: Option<ClickHandler>,
     accessibility_label: Option<SharedString>,
+    role: RoleOverride,
     provided_focus_handle: Option<FocusHandle>,
     tab_index: isize,
     tab_stop: bool,
@@ -54,9 +58,10 @@ impl Button {
             active_style: None,
             group_hover_style: None,
             group_active_style: None,
-            children: Vec::new(),
+            children: SmallVec::new(),
             on_click: None,
             accessibility_label: None,
+            role: RoleOverride::Implicit,
             provided_focus_handle: None,
             tab_index: 0,
             tab_stop: true,
@@ -102,6 +107,12 @@ impl Button {
     /// Sets the label exposed to accessibility clients.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.accessibility_label = Some(label.into());
+        self
+    }
+
+    /// Overrides the accessibility role. The default is [`Role::Button`].
+    pub fn role(mut self, role: impl Into<RoleOverride>) -> Self {
+        self.role = role.into();
         self
     }
 
@@ -154,7 +165,7 @@ impl Button {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        resolve_style(
+        crate::ui::headless::state_style::resolve_style(
             &self.style,
             [
                 self.selected.then_some(&self.semantic_styles.selected),
@@ -163,6 +174,16 @@ impl Button {
             .into_iter()
             .flatten(),
         )
+    }
+}
+
+impl Selectable for Button {
+    fn selected(self, selected: bool) -> Self {
+        Button::selected(self, selected)
+    }
+
+    fn is_selected(&self) -> bool {
+        self.selected
     }
 }
 
@@ -266,7 +287,9 @@ impl RenderOnce for Button {
             // box exactly the font size; anything the caller sets refines over
             // it, so a product that wants looser text still can.
             .line_height(relative(1.))
-            .role(Role::Button)
+            .when_some(self.role.resolve(|| Role::Button), |this, role| {
+                this.role(role)
+            })
             .when_some(self.accessibility_label, |this, label| {
                 this.aria_label(label)
             })
@@ -290,9 +313,10 @@ impl RenderOnce for Button {
             .when_some(
                 (!disabled).then_some(on_click).flatten(),
                 |this, on_click| {
-                    this.on_click(move |event, window, cx| {
-                        on_click(event, window, cx);
-                    })
+                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                        .on_click(move |event, window, cx| {
+                            on_click(event, window, cx);
+                        })
                 },
             )
             .when_some(self.hover_style, |this, style| {

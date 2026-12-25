@@ -1,29 +1,35 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+#![allow(clippy::all)]
+
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
 };
 
 use gpui::{
-    AnyElement, App, FocusHandle, InteractiveElement as _, IntoElement, KeyBinding, MouseButton,
-    ParentElement, RenderOnce, Role, SharedString, StatefulInteractiveElement as _,
-    StyleRefinement, Styled, Window, actions, anchored, deferred, div, point,
-    prelude::FluentBuilder as _, px,
+    AnyElement, App, ClickEvent, FocusHandle, InteractiveElement as _, IntoElement, KeyBinding,
+    KeyDownEvent, MouseButton, ParentElement, Pixels, RenderOnce, Role, SharedString,
+    StatefulInteractiveElement as _, StyleRefinement, Styled, Window, anchored, deferred, div,
+    point, prelude::FluentBuilder as _, px,
 };
+use smallvec::SmallVec;
 
-use super::{focus::FocusTrapElement as _, style::StyledExt as _};
-
-actions!(dialog, [Cancel]);
+use crate::ui::headless::actions::{Cancel, Confirm};
+use crate::ui::headless::{focus_trap::FocusTrapElement as _, styled::StyledExt as _};
 
 const CONTEXT: &str = "Dialog";
-/// Paints above the popups of the window content.
-const DIALOG_PRIORITY: usize = 1000;
+type Decision = Rc<dyn Fn(&ClickEvent, &mut Window, &mut App) -> bool>;
+type Closed = Rc<dyn Fn(&ClickEvent, &mut Window, &mut App)>;
+type CloseRequest = Rc<dyn Fn(bool, &mut Window, &mut App)>;
+type OpenRequest = Rc<dyn Fn(&mut Window, &mut App)>;
 type OpenChange = Rc<dyn Fn(bool, DialogChangeReason, &mut Window, &mut App)>;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum DialogChangeReason {
+    TriggerPress,
     BackdropPress,
     Cancel,
+    Confirm,
     Imperative,
 }
 
@@ -87,8 +93,61 @@ fn request_open_change(
     }
 }
 
+/// Confirms on an Enter that reached the host with no binding or control acting on it.
+///
+/// A deeper context can unbind Enter so a focused control gets the key; a
+/// focused element that does nothing with it then leaves it to the host. The
+/// action goes to the host itself, so a `Confirm` handler between the focused
+/// element and the host, such as a popover's, does not take it.
+fn confirm_unclaimed_enter(
+    host: FocusHandle,
+) -> impl Fn(&KeyDownEvent, &mut Window, &mut App) + 'static {
+    move |event, window, cx| {
+        let keystroke = &event.keystroke;
+        if keystroke.key != "enter"
+            || keystroke.modifiers.modified()
+            || event.prefer_character_input
+            || window.default_prevented()
+        {
+            return;
+        }
+        cx.stop_propagation();
+        let host = host.clone();
+        window.defer(cx, move |window, cx| {
+            host.dispatch_action(&Confirm { secondary: false }, window, cx);
+        });
+    }
+}
+
 pub fn init(cx: &mut App) {
+    // Enter belongs to the focused control first: see `confirm_unclaimed_enter`.
     cx.bind_keys([KeyBinding::new("escape", Cancel, Some(CONTEXT))]);
+}
+
+impl Dialog {
+    pub fn on_ok(
+        mut self,
+        handler: impl Fn(&ClickEvent, &mut Window, &mut App) -> bool + 'static,
+    ) -> Self {
+        self.on_ok = Rc::new(handler);
+        self
+    }
+
+    pub fn on_cancel(
+        mut self,
+        handler: impl Fn(&ClickEvent, &mut Window, &mut App) -> bool + 'static,
+    ) -> Self {
+        self.on_cancel = Rc::new(handler);
+        self
+    }
+
+    pub fn on_close(
+        mut self,
+        handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        self.on_close = Rc::new(handler);
+        self
+    }
 }
 
 /// Unstyled modal host owning focus, keyboard actions, dismissal, and callback ordering.
@@ -96,17 +155,67 @@ pub fn init(cx: &mut App) {
 pub struct Dialog {
     style: StyleRefinement,
     focus: FocusHandle,
+    role: Role,
     accessibility_label: Option<SharedString>,
     accessibility_id: Option<SharedString>,
     accessibility_description: Option<SharedString>,
+    layer_id: usize,
+    layer: usize,
     keyboard: bool,
     overlay_closable: bool,
+    topmost: bool,
+    dismiss_below_y: Pixels,
     backdrop: Option<AnyElement>,
     popup: Option<AnyElement>,
-    children: Vec<AnyElement>,
+    children: SmallVec<[AnyElement; 2]>,
+    on_ok: Decision,
+    on_cancel: Decision,
+    on_close: Closed,
+    request_close: CloseRequest,
     handle: Option<DialogHandle>,
     open: bool,
     on_open_change: Option<OpenChange>,
+}
+
+/// Unstyled trigger that owns pointer activation for opening a dialog.
+#[derive(IntoElement)]
+pub struct DialogTrigger {
+    trigger: AnyElement,
+    open: OpenRequest,
+    handle: Option<DialogHandle>,
+}
+
+impl DialogTrigger {
+    pub fn new(trigger: impl IntoElement) -> Self {
+        Self {
+            trigger: trigger.into_any_element(),
+            open: Rc::new(|_, _| {}),
+            handle: None,
+        }
+    }
+    pub fn handle(mut self, handle: DialogHandle) -> Self {
+        self.handle = Some(handle);
+        self
+    }
+
+    pub fn on_open(mut self, open: impl Fn(&mut Window, &mut App) + 'static) -> Self {
+        self.open = Rc::new(open);
+        self
+    }
+}
+
+impl RenderOnce for DialogTrigger {
+    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+        div()
+            .on_mouse_down(MouseButton::Left, move |_, window, cx| {
+                if let Some(handle) = self.handle.as_ref() {
+                    handle.set_open(true, DialogChangeReason::TriggerPress, window, cx);
+                }
+                (self.open)(window, cx);
+                cx.stop_propagation();
+            })
+            .child(self.trigger)
+    }
 }
 
 macro_rules! dialog_part {
@@ -118,14 +227,14 @@ macro_rules! dialog_part {
         #[derive(IntoElement)]
         pub struct $name {
             style: StyleRefinement,
-            children: Vec<AnyElement>,
+            children: SmallVec<[AnyElement; 2]>,
         }
 
         impl $name {
             pub fn new() -> Self {
                 Self {
                     style: StyleRefinement::default(),
-                    children: Vec::new(),
+                    children: SmallVec::new(),
                 }
             }
         }
@@ -175,19 +284,202 @@ dialog_part!(
     true
 );
 
+/// Unstyled title slot for a dialog surface.
+#[derive(IntoElement)]
+pub struct DialogTitle {
+    base: gpui::Div,
+    style: StyleRefinement,
+    children: SmallVec<[AnyElement; 2]>,
+}
+
+impl DialogTitle {
+    pub fn new() -> Self {
+        Self {
+            base: div(),
+            style: StyleRefinement::default(),
+            children: SmallVec::new(),
+        }
+    }
+}
+
+impl Default for DialogTitle {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl Styled for DialogTitle {
+    fn style(&mut self) -> &mut StyleRefinement {
+        &mut self.style
+    }
+}
+impl ParentElement for DialogTitle {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.children.extend(elements);
+    }
+}
+impl RenderOnce for DialogTitle {
+    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+        self.base
+            .id("dialog-title")
+            .children(self.children)
+            .refine_style(&self.style)
+    }
+}
+
+/// Unstyled descriptive-content slot for a dialog surface.
+#[derive(IntoElement)]
+pub struct DialogDescription {
+    base: gpui::Div,
+    style: StyleRefinement,
+    children: SmallVec<[AnyElement; 2]>,
+}
+
+impl DialogDescription {
+    pub fn new() -> Self {
+        Self {
+            base: div(),
+            style: StyleRefinement::default(),
+            children: SmallVec::new(),
+        }
+    }
+}
+
+impl Default for DialogDescription {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl Styled for DialogDescription {
+    fn style(&mut self) -> &mut StyleRefinement {
+        &mut self.style
+    }
+}
+impl ParentElement for DialogDescription {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.children.extend(elements);
+    }
+}
+impl RenderOnce for DialogDescription {
+    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+        self.base
+            .id("dialog-description")
+            .children(self.children)
+            .refine_style(&self.style)
+    }
+}
+
+/// Wrapper that dispatches the dialog cancel action when activated.
+#[derive(IntoElement)]
+pub struct DialogClose {
+    style: StyleRefinement,
+    children: SmallVec<[AnyElement; 1]>,
+    trigger: Option<AnyElement>,
+    /// The focus node activation dispatches from, filled at render and read
+    /// when clicked, so the trigger built earlier reaches it too.
+    anchor: Rc<RefCell<Option<FocusHandle>>>,
+}
+
+impl DialogClose {
+    pub fn new() -> Self {
+        Self {
+            style: StyleRefinement::default(),
+            children: SmallVec::new(),
+            trigger: None,
+            anchor: Rc::default(),
+        }
+    }
+
+    /// Styles a button with the accessible name "Close" and cancel activation.
+    ///
+    /// The supplied button already supports pointer, keyboard, and accessibility
+    /// activation. The builder only needs to supply presentation.
+    /// The wrapper does not also handle clicks when a trigger is supplied.
+    pub fn trigger<E: IntoElement>(
+        mut self,
+        build: impl FnOnce(crate::ui::headless::button::Button) -> E,
+    ) -> Self {
+        let anchor = self.anchor.clone();
+        let button = crate::ui::headless::button::Button::new("close")
+            .accessibility_label("Close")
+            .on_click(move |_, window, cx| Self::activate(&anchor, window, cx));
+        self.trigger = Some(build(button).into_any_element());
+        self
+    }
+
+    /// Dispatches [`Cancel`] from the control's own focus node, so it reaches
+    /// the dialog the control sits in whatever holds focus at that moment: a
+    /// surface that keeps taking focus back (a native web view, an
+    /// always-on-top window) would otherwise leave the control inert.
+    fn activate(anchor: &RefCell<Option<FocusHandle>>, window: &mut Window, cx: &mut App) {
+        // Clone out before dispatching so the dialog's handlers never run
+        // while the cell is borrowed.
+        let anchor = anchor.borrow().clone();
+        match anchor {
+            Some(anchor) => anchor.dispatch_action(&Cancel, window, cx),
+            None => window.dispatch_action(Box::new(Cancel), cx),
+        }
+    }
+}
+impl Default for DialogClose {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl ParentElement for DialogClose {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.children.extend(elements);
+    }
+}
+impl Styled for DialogClose {
+    fn style(&mut self) -> &mut StyleRefinement {
+        &mut self.style
+    }
+}
+impl RenderOnce for DialogClose {
+    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let anchor = window
+            .use_keyed_state("dialog-close-anchor", cx, |_, cx| cx.focus_handle())
+            .read(cx)
+            .clone();
+        *self.anchor.borrow_mut() = Some(anchor.clone());
+        let cell = self.anchor;
+        div()
+            .id("dialog-close")
+            // A zero-size, out-of-flow node that tracks the anchor: it is never
+            // hovered, so it takes no focus on its own and does not enter the
+            // Tab order, but it sits inside this dialog's dispatch path.
+            .child(div().absolute().size_0().track_focus(&anchor))
+            .when(self.trigger.is_none(), |this| {
+                this.on_click(move |_, window, cx| Self::activate(&cell, window, cx))
+            })
+            .children(self.trigger)
+            .children(self.children)
+            .refine_style(&self.style)
+    }
+}
+
 impl Dialog {
     pub fn new(cx: &mut App) -> Self {
         Self {
             style: StyleRefinement::default(),
             focus: cx.focus_handle(),
+            role: Role::Dialog,
             accessibility_label: None,
             accessibility_id: None,
             accessibility_description: None,
+            layer_id: 0,
+            layer: 0,
             keyboard: true,
             overlay_closable: true,
+            topmost: true,
+            dismiss_below_y: px(0.),
             backdrop: None,
             popup: None,
-            children: Vec::new(),
+            children: SmallVec::new(),
+            on_ok: Rc::new(|_, _, _| true),
+            on_cancel: Rc::new(|_, _, _| true),
+            on_close: Rc::new(|_, _, _| {}),
+            request_close: Rc::new(|_, _, _| {}),
             handle: None,
             open: true,
             on_open_change: None,
@@ -259,6 +551,14 @@ impl Dialog {
         self.overlay_closable = value;
         self
     }
+    pub fn dismiss_below_y(mut self, value: Pixels) -> Self {
+        self.dismiss_below_y = value;
+        self
+    }
+    pub(crate) fn role(mut self, role: Role) -> Self {
+        self.role = role;
+        self
+    }
     /// Names the dialog for accessibility clients (its title, typically).
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.accessibility_label = Some(label.into());
@@ -271,8 +571,27 @@ impl Dialog {
         self
     }
     #[doc(hidden)]
+    pub fn layer(self, index: usize, topmost: bool) -> Self {
+        self.stacked_layer(index, index, topmost)
+    }
+    #[doc(hidden)]
+    pub fn stacked_layer(mut self, id: usize, index: usize, topmost: bool) -> Self {
+        self.layer_id = id;
+        self.layer = index;
+        self.topmost = topmost;
+        self
+    }
+    #[doc(hidden)]
     pub fn focus_handle(mut self, value: FocusHandle) -> Self {
         self.focus = value;
+        self
+    }
+    #[doc(hidden)]
+    pub fn request_close(
+        mut self,
+        handler: impl Fn(bool, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        self.request_close = Rc::new(handler);
         self
     }
 }
@@ -297,82 +616,145 @@ impl RenderOnce for Dialog {
         if !open {
             return div().into_any_element();
         }
-        let overlay_closable = self.overlay_closable;
+        let request_close = self.request_close;
+        let cancel = self.on_cancel.clone();
+        let confirm = self.on_ok.clone();
+        let closed = self.on_close.clone();
+        let overlay_closable = self.overlay_closable && self.topmost;
+        let dismiss_below_y = self.dismiss_below_y;
         let escape_handle = self.handle.clone();
+        let confirm_handle = self.handle.clone();
         let backdrop_handle = self.handle.clone();
         let escape_change = self.on_open_change.clone();
+        let confirm_change = self.on_open_change.clone();
         let backdrop_change = self.on_open_change.clone();
         let viewport = window.viewport_size();
+        let layer_base = crate::ui::headless::popup::dialog_layer_base(self.layer);
 
         deferred(
             anchored().position(point(px(0.), px(0.))).child(
-                div()
-                    .absolute()
-                    .top_0()
-                    .left_0()
-                    .w(viewport.width)
-                    .h(viewport.height)
-                    // A popup in normal flow lands centered; `refine_style`
-                    // below lets the caller lay the host out differently.
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .id("dialog-host")
-                    .role(Role::Dialog)
-                    .when_some(self.accessibility_label.clone(), |this, label| {
-                        this.aria_label(label)
-                    })
-                    .when_some(self.accessibility_id.clone(), |this, id| {
-                        this.accessibility_id(id)
-                    })
-                    .when_some(self.accessibility_description.clone(), |this, text| {
-                        this.aria_description(text)
-                    })
-                    // GPUI has no `aria_modal` setter. Modal tells assistive
-                    // technology that content outside the dialog is inert.
-                    .a11y_synthetic_children(|builder| builder.parent_node().set_modal())
-                    .track_focus(&self.focus)
-                    .focus_trap("dialog-host", &self.focus)
-                    .when(self.keyboard, |this| this.key_context(CONTEXT))
-                    .on_action(move |_: &Cancel, window, cx| {
-                        request_open_change(
-                            &escape_handle,
-                            &escape_change,
-                            false,
-                            DialogChangeReason::Cancel,
-                            window,
-                            cx,
-                        );
-                    })
-                    .when_some(self.backdrop, |this, backdrop| {
-                        this.child(
-                            div()
-                                // The backdrop covers the host, so a caller's
-                                // `absolute()` surface has a box to fill.
-                                .absolute()
-                                .inset_0()
-                                .on_any_mouse_down(move |event, window, cx| {
-                                    cx.stop_propagation();
-                                    if event.button == MouseButton::Left && overlay_closable {
+                crate::ui::headless::popup::LayerScope {
+                    base: layer_base,
+                    inner: div()
+                        .id(("dialog-host", self.layer_id))
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        .w(viewport.width)
+                        .h(viewport.height)
+                        // A popup in normal flow lands centered; `refine_style`
+                        // below lets the caller lay the host out differently.
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .role(self.role)
+                        .when_some(self.accessibility_label.clone(), |this, label| {
+                            this.aria_label(label)
+                        })
+                        .when_some(self.accessibility_id.clone(), |this, id| {
+                            this.accessibility_id(id)
+                        })
+                        .when_some(self.accessibility_description.clone(), |this, text| {
+                            this.aria_description(text)
+                        })
+                        // GPUI has no `aria_modal` setter. Modal tells assistive
+                        // technology that content outside the dialog is inert; only
+                        // the topmost dialog is, so a stacked alert also leaves the
+                        // dialog below it out of reach.
+                        .when(self.topmost, |this| {
+                            this.a11y_synthetic_children(|builder| {
+                                builder.parent_node().set_modal()
+                            })
+                        })
+                        .track_focus(&self.focus)
+                        .focus_trap(format!("dialog-{}", self.layer_id), &self.focus)
+                        .when(self.keyboard, |this| {
+                            this.key_context(CONTEXT)
+                                .on_key_down(confirm_unclaimed_enter(self.focus.clone()))
+                        })
+                        .map(|this| {
+                            let request_cancel = request_close.clone();
+                            let request_confirm = request_close.clone();
+                            let closed_cancel = closed.clone();
+                            this.on_action(move |_: &Cancel, window, cx| {
+                                let event = ClickEvent::default();
+                                if cancel(&event, window, cx) {
+                                    request_open_change(
+                                        &escape_handle,
+                                        &escape_change,
+                                        false,
+                                        DialogChangeReason::Cancel,
+                                        window,
+                                        cx,
+                                    );
+                                    request_cancel(false, window, cx);
+                                    closed_cancel(&event, window, cx);
+                                }
+                            })
+                            .on_action(
+                                move |_: &Confirm, window, cx| {
+                                    let event = ClickEvent::default();
+                                    if confirm(&event, window, cx) {
                                         request_open_change(
-                                            &backdrop_handle,
-                                            &backdrop_change,
+                                            &confirm_handle,
+                                            &confirm_change,
                                             false,
-                                            DialogChangeReason::BackdropPress,
+                                            DialogChangeReason::Confirm,
                                             window,
                                             cx,
                                         );
+                                        request_confirm(true, window, cx);
+                                        closed(&event, window, cx);
                                     }
-                                })
-                                .child(backdrop),
-                        )
-                    })
-                    .children(self.popup)
-                    .children(self.children)
-                    .refine_style(&self.style),
+                                },
+                            )
+                        })
+                        .when_some(self.backdrop, |this, backdrop| {
+                            let cancel = self.on_cancel.clone();
+                            let closed = self.on_close.clone();
+                            let request_close = request_close.clone();
+                            this.child(
+                                div()
+                                    // The backdrop covers the host, so a caller's
+                                    // `absolute()` surface has a box to fill.
+                                    .absolute()
+                                    .inset_0()
+                                    .on_any_mouse_down(move |event, window, cx| {
+                                        if event.position.y < dismiss_below_y {
+                                            return;
+                                        }
+                                        let button = event.button;
+                                        cx.stop_propagation();
+                                        let event = ClickEvent::default();
+                                        if button == MouseButton::Left
+                                            && overlay_closable
+                                            && cancel(&event, window, cx)
+                                        {
+                                            request_open_change(
+                                                &backdrop_handle,
+                                                &backdrop_change,
+                                                false,
+                                                DialogChangeReason::BackdropPress,
+                                                window,
+                                                cx,
+                                            );
+                                            request_close(false, window, cx);
+                                            closed(&event, window, cx);
+                                        }
+                                    })
+                                    .child(backdrop),
+                            )
+                        })
+                        .children(self.popup)
+                        .children(self.children)
+                        .refine_style(&self.style)
+                        .into_any_element(),
+                },
             ),
         )
-        .with_priority(DIALOG_PRIORITY)
+        // Above every popup of the window content and of the dialogs below
+        // it; the popups rendered inside resolve their priority above this.
+        .with_priority(layer_base + 10)
         .into_any_element()
     }
 }

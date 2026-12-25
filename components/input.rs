@@ -1,11 +1,11 @@
 use gpui::{App, Entity, Focusable as _, StyleRefinement, Window, div, prelude::*, px};
 
-use super::super::{
-    headless::{input::TextInputColors, style::StyledExt as _},
-    styles::tokens::Theme,
+use crate::ui::{
+    headless::{styled::StyledExt as _, text_input::TextInputColors},
+    styles::{part::styled, surface::field, tokens::Theme},
 };
 
-pub use super::super::headless::input::{InputEvent, TextInput, init};
+pub use crate::ui::headless::text_input::{InputEvent, TextInput, init};
 
 #[derive(IntoElement)]
 pub struct Input {
@@ -36,11 +36,7 @@ impl Input {
     }
 }
 
-impl Styled for Input {
-    fn style(&mut self) -> &mut StyleRefinement {
-        &mut self.style
-    }
-}
+styled!(Input);
 
 impl RenderOnce for Input {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
@@ -53,25 +49,7 @@ impl RenderOnce for Input {
             });
         });
         let focused = self.state.focus_handle(cx).is_focused(window);
-        let theme = Theme::read(cx);
-        let border = if self.invalid {
-            theme.colors.destructive
-        } else if focused {
-            theme.colors.ring
-        } else {
-            theme.colors.input
-        };
-        div()
-            .flex()
-            .items_center()
-            .w_full()
-            .h(px(36.))
-            .px_3()
-            .rounded(theme.radius.md)
-            .border_1()
-            .border_color(border)
-            .bg(theme.colors.background)
-            .when(self.disabled, |this| this.opacity(0.5).cursor_not_allowed())
+        field(Theme::read(cx), focused, self.invalid, self.disabled)
             .child(self.state)
             .refine_style(&self.style)
     }

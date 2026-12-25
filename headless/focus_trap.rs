@@ -1,27 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-// `prepare_modal` viene de gpuicn 0.17.0 (MIT, https://github.com/karyalabs/gpuicn).
-//
-// MIT License
-//
-// Copyright (c) 2026 gpuicn contributors
-//
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the "Software"), to deal
-// in the Software without restriction, including without limitation the rights
-// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-// copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
-//
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-// SOFTWARE.
+#![allow(clippy::all)]
 
 use gpui::{
     AnyElement, App, Bounds, Element, ElementId, FocusHandle, Global, GlobalElementId,
@@ -272,63 +250,4 @@ impl<E: InteractiveElement + ParentElement + Styled + Element + 'static> Element
 #[doc(hidden)]
 pub fn active_focus_trap(window: &Window, cx: &App) -> Option<FocusHandle> {
     FocusTrapManager::find_active_trap(window, cx)
-}
-
-/// Moves focus with `advance`, keeping it inside the active focus trap.
-pub(crate) fn advance_focus(window: &mut Window, cx: &mut App, advance: fn(&mut Window, &mut App)) {
-    let Some(container) = active_focus_trap(window, cx) else {
-        advance(window, cx);
-        return;
-    };
-
-    advance(window, cx);
-    // GPUI's tab order can cycle short of the whole window (a stop whose
-    // previous stop is itself), so the walk ends at the first repeated stop,
-    // not only on a return to the one it began with.
-    let mut visited = Vec::new();
-    while !container.contains_focused(window, cx) {
-        let focused = window.focused(cx);
-        if visited.contains(&focused) {
-            // No tab stop in the trap is reachable. Its own handle remains a
-            // safe focus target even when excluded from ordinary tab order.
-            container.focus(window, cx);
-            break;
-        }
-        visited.push(focused);
-        advance(window, cx);
-    }
-}
-
-/// Focuses a modal when it opens and returns focus when it closes.
-struct FocusState {
-    open: bool,
-    popup: FocusHandle,
-    return_to: Option<FocusHandle>,
-}
-pub(crate) fn prepare_modal(
-    id: ElementId,
-    open: bool,
-    window: &mut Window,
-    cx: &mut App,
-) -> FocusHandle {
-    let state = window.use_keyed_state((id, "modal-focus"), cx, |_, cx| FocusState {
-        open: false,
-        popup: cx.focus_handle(),
-        return_to: None,
-    });
-    state.update(cx, |state, cx| {
-        if open && !state.open {
-            state.return_to = window.focused(cx);
-            state.popup.focus(window, cx);
-        } else if !open && state.open {
-            if (state.popup.contains_focused(window, cx) || window.focused(cx).is_none())
-                && let Some(previous) = state.return_to.take()
-            {
-                previous.focus(window, cx);
-            }
-            state.return_to = None;
-        }
-        state.open = open;
-        state.popup.clone()
-    })
 }

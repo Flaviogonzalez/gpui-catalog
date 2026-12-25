@@ -1,4 +1,6 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+#![allow(clippy::all)]
+
 use gpui::{Refineable as _, StyleRefinement, Styled, prelude::FluentBuilder};
 
 /// A semantic-state style builder.
@@ -52,12 +54,3 @@ pub(crate) fn resolve_style<'a>(
     }
     style
 }
-
-pub trait StyledExt: Styled + Sized {
-    fn refine_style(mut self, style: &StyleRefinement) -> Self {
-        self.style().refine(style);
-        self
-    }
-}
-
-impl<E: Styled> StyledExt for E {}

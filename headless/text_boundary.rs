@@ -1,4 +1,6 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+#![allow(clippy::all)]
+
 use std::ops::Range;
 
 use unicode_bidi::{BidiClass, bidi_class};
@@ -125,6 +127,48 @@ pub(crate) fn word_range_at(text: &str, offset: usize) -> Option<Range<usize>> {
         text[..offset].chars().rev(),
         text[end..].chars(),
     ))
+}
+
+/// Where a click beside the text at the nearest `offset` lands for a word
+/// selection: on the word that ends there, as a browser selects the last
+/// word of a line for a double click past its end.
+pub(crate) fn offset_beside_text(text: &str, offset: usize) -> usize {
+    let offset = clip_offset_left(text, offset);
+    if !text[offset..]
+        .chars()
+        .next()
+        .is_none_or(char::is_whitespace)
+    {
+        return offset;
+    }
+    // Back over the punctuation that ends the line, such as a full stop, to
+    // the word before it; on punctuation alone, that.
+    let mut last = None;
+    for (index, character) in text[..offset].char_indices().rev() {
+        if character.is_whitespace() {
+            break;
+        }
+        last.get_or_insert(index);
+        if is_word_character(character) {
+            return index;
+        }
+    }
+    last.unwrap_or(offset)
+}
+
+pub(crate) fn line_range_at(text: &str, offset: usize) -> Range<usize> {
+    let offset = clip_offset_left(text, offset);
+    let start = text[..offset].rfind('\n').map_or(0, |newline| newline + 1);
+    let end = text[offset..]
+        .find('\n')
+        .map_or(text.len(), |newline| offset + newline);
+    // A CRLF line ends before its `\r`, as a word selection treats it as a break.
+    let end = if text[start..end].ends_with('\r') {
+        end - 1
+    } else {
+        end
+    };
+    start..end
 }
 
 fn clip_offset_left(text: &str, offset: usize) -> usize {

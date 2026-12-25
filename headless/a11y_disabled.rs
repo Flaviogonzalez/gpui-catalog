@@ -1,5 +1,6 @@
-//! Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-//!
+// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+#![allow(clippy::all)]
+
 //! Disabled semantics on a control's accessibility node.
 //!
 //! GPUI has no `aria_disabled` setter, so a disabled control would reach
@@ -25,11 +26,23 @@ impl<E> A11yDisabled<E> {
 
 /// Marks a control's accessibility node disabled while `disabled` is true.
 ///
-/// Call it at the end of the control's builder chain.
+/// Call it at the end of the control's builder chain. With `test-support`, the
+/// wrapper goes inside the observation, so its snapshot reports the flag too.
 pub trait A11yDisabledExt: Sized {
     type Output: IntoElement;
 
     fn a11y_disabled(self, disabled: bool) -> Self::Output;
+
+    // Composites without a disabled state bind focus on the same transparent
+    // root as controls that can be disabled. Bind before wrapping so test
+    // observation sees the native focus handle too.
+    #[doc(hidden)]
+    fn track_control_focus(self, focus: &gpui::FocusHandle) -> Self::Output
+    where
+        Self: InteractiveElement,
+    {
+        self.track_focus(focus).a11y_disabled(false)
+    }
 }
 
 impl<E: Element + InteractiveElement> A11yDisabledExt for E {
@@ -91,6 +104,8 @@ impl<E: Element> Element for A11yDisabled<E> {
         window: &mut Window,
         cx: &mut App,
     ) {
+        // This wrapper is the shared control root in both Base and Component.
+        crate::ui::headless::reveal_focus::control(bounds, window);
         self.inner
             .paint(id, inspector, bounds, layout, prepaint, window, cx)
     }
