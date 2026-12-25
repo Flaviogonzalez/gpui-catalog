@@ -34,7 +34,7 @@ unicode-segmentation = { version = "1.12.0" }
 web-time = { version = "1" }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-ashpd = { version = "0.14", features = ["async-io", "settings"] }
+ashpd = { version = "0.14", features = ["async-io", "settings"], default-features = false }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = { version = "0.6" }

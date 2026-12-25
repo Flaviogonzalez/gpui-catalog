@@ -117,7 +117,10 @@ fn crates(table: &Table, target: Option<&str>) -> BTreeSet<String> {
             .or(target)
             .unwrap_or("todos");
         let features = strings(crate_, "features");
-        format!("{name} {version} {features:?} {target}")
+        let default = crate_
+            .get("default-features")
+            .is_none_or(|on| on.as_bool() == Some(true));
+        format!("{name} {version} {features:?} {default} {target}")
     };
     table.iter().map(describe).collect()
 }

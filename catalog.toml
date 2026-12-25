@@ -23,7 +23,7 @@ crates.anyhow = { version = "1" }
 
 ["crates/ashpd"]
 description = "Preferencias del escritorio en Linux."
-crates.ashpd = { version = "0.14", features = ["async-io", "settings"], target = 'cfg(target_os = "linux")' }
+crates.ashpd = { version = "0.14", features = ["async-io", "settings"], default-features = false, target = 'cfg(target_os = "linux")' }
 
 ["crates/data-url"]
 description = "Direcciones `data:`."
