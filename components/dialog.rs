@@ -3,16 +3,19 @@ use gpui::{
     prelude::*, px,
 };
 
-use super::super::{
+use crate::ui::{
     headless::{
         dialog::{self, DialogBackdrop, DialogChangeReason, DialogPopup},
-        focus::prepare_modal,
-        style::StyledExt as _,
+        modal_focus::prepare_modal,
+        styled::StyledExt as _,
     },
-    styles::tokens::Theme,
+    styles::{
+        part::{parent, part, styled},
+        tokens::Theme,
+    },
 };
 
-pub use super::super::headless::dialog::{DialogHandle, init};
+pub use crate::ui::headless::dialog::{DialogHandle, init};
 
 type OpenChange = Box<dyn Fn(bool, DialogChangeReason, &mut Window, &mut App)>;
 
@@ -61,17 +64,8 @@ impl Dialog {
     }
 }
 
-impl Styled for Dialog {
-    fn style(&mut self) -> &mut StyleRefinement {
-        &mut self.style
-    }
-}
-
-impl ParentElement for Dialog {
-    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
-        self.children.extend(elements);
-    }
-}
+styled!(Dialog);
+parent!(Dialog);
 
 impl RenderOnce for Dialog {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
@@ -110,43 +104,6 @@ impl RenderOnce for Dialog {
         };
         div().id(self.id).child(base)
     }
-}
-
-macro_rules! part {
-    ($(#[$meta:meta])* $name:ident, |$base:ident, $theme:ident| $build:expr) => {
-        $(#[$meta])*
-        #[derive(IntoElement, Default)]
-        pub struct $name {
-            style: StyleRefinement,
-            children: Vec<AnyElement>,
-        }
-
-        impl $name {
-            pub fn new() -> Self {
-                Self::default()
-            }
-        }
-
-        impl Styled for $name {
-            fn style(&mut self) -> &mut StyleRefinement {
-                &mut self.style
-            }
-        }
-
-        impl ParentElement for $name {
-            fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
-                self.children.extend(elements);
-            }
-        }
-
-        impl RenderOnce for $name {
-            fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
-                let $theme = Theme::read(cx);
-                let $base = div();
-                $build.refine_style(&self.style).children(self.children)
-            }
-        }
-    };
 }
 
 part!(DialogHeader, |base, _theme| base.flex().flex_col().gap_2());

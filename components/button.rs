@@ -3,9 +3,12 @@ use gpui::{
     Window, prelude::*, px,
 };
 
-use super::super::{
-    headless::{button, style::StyledExt as _},
-    styles::tokens::Theme,
+use crate::ui::{
+    headless::{button, styled::StyledExt as _},
+    styles::{
+        part::{parent, styled, text_of},
+        tokens::Theme,
+    },
 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -30,6 +33,8 @@ pub enum ButtonSize {
 #[derive(IntoElement)]
 pub struct Button {
     base: button::Button,
+    label: Option<SharedString>,
+    children: Vec<AnyElement>,
     style: StyleRefinement,
     variant: ButtonVariant,
     size: ButtonSize,
@@ -39,6 +44,8 @@ impl Button {
     pub fn new(id: impl Into<ElementId>) -> Self {
         Self {
             base: button::Button::new(id),
+            label: None,
+            children: Vec::new(),
             style: StyleRefinement::default(),
             variant: ButtonVariant::default(),
             size: ButtonSize::default(),
@@ -60,9 +67,9 @@ impl Button {
         self
     }
 
-    /// Nombre para lectores de pantalla. Necesario cuando el contenido es sólo un ícono.
+    /// Nombre para lectores de pantalla. Por defecto, el texto de los hijos.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
-        self.base = self.base.accessibility_label(label);
+        self.label = Some(label.into());
         self
     }
 
@@ -80,24 +87,18 @@ impl Button {
     }
 }
 
-impl Styled for Button {
-    fn style(&mut self) -> &mut StyleRefinement {
-        &mut self.style
-    }
-}
-
-impl ParentElement for Button {
-    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
-        self.base.extend(elements);
-    }
-}
+styled!(Button);
+parent!(Button);
 
 impl RenderOnce for Button {
-    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+    fn render(mut self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = Theme::read(cx);
         let colors = theme.colors;
+        let label = self.label.or_else(|| text_of(&mut self.children));
         let base = self
             .base
+            .when_some(label, |this, label| this.accessibility_label(label))
+            .children(self.children)
             .gap_2()
             .flex_shrink_0()
             .rounded(theme.radius.md)
