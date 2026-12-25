@@ -11,7 +11,7 @@ use crate::ui::{
         progress::{self, ProgressIndicator, ProgressTrack},
         styled::StyledExt as _,
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 /// Barra de progreso, de 0 a 100. Sin valor, muestra una espera sin final conocido.
@@ -55,7 +55,7 @@ impl RenderOnce for Progress {
         let indicator = ProgressIndicator::new()
             .h_full()
             .rounded(theme.radius.full)
-            .bg(theme.colors.primary);
+            .bg_primary(cx);
         let base = progress::Progress::new(self.id).accessibility_label(self.label);
         let base = match self.value {
             Some(value) => base.value(value),
@@ -66,7 +66,7 @@ impl RenderOnce for Progress {
             .size_full()
             .overflow_hidden()
             .rounded(theme.radius.full)
-            .bg(theme.colors.secondary);
+            .bg_secondary(cx);
         base.w_full()
             .h(px(8.))
             .child(match self.value {

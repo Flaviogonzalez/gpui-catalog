@@ -12,6 +12,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -116,8 +117,8 @@ impl RenderOnce for AccordionItem {
             .rounded(theme.radius.md)
             .font_weight(FontWeight::MEDIUM)
             .cursor_pointer()
-            .hover(|style| style.text_color(theme.colors.muted_foreground))
-            .focus_visible(|style| style.border_color(theme.colors.ring))
+            .hover(|style| style.text_muted_foreground(cx))
+            .focus_visible(|style| style.border_ring(cx))
             .when(self.disabled, |this| this.opacity(0.5).cursor_not_allowed())
             .child(self.title)
             .child(Icon::new(if self.open {
@@ -137,14 +138,14 @@ impl RenderOnce for AccordionItem {
             .flex()
             .flex_col()
             .border_b_1()
-            .border_color(theme.colors.border)
+            .border_border(cx)
             .header(AccordionHeader::new(trigger).flex())
             .child(MotionReveal::new(
                 (id, "content"),
                 progress,
                 div()
                     .pb_4()
-                    .text_color(theme.colors.muted_foreground)
+                    .text_muted_foreground(cx)
                     .children(self.children)
                     .into_any_element(),
             ))

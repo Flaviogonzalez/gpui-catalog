@@ -5,6 +5,7 @@ use gpui::{AnyElement, App, ElementId, SharedString, StyleRefinement, Window, pr
 use crate::ui::{
     headless::{styled::StyledExt as _, tabs},
     styles::{
+        colors::ColorStyled as _,
         part::{styled, text_of},
         tokens::Theme,
     },
@@ -59,7 +60,6 @@ styled!(Tabs);
 impl RenderOnce for Tabs {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let count = self.tabs.len();
         tabs::Tabs::new(self.id)
             .flex()
@@ -68,8 +68,8 @@ impl RenderOnce for Tabs {
             .gap_1()
             .p(px(3.))
             .rounded(theme.radius.lg)
-            .bg(colors.muted)
-            .text_color(colors.muted_foreground)
+            .bg_muted(cx)
+            .text_muted_foreground(cx)
             .children(self.tabs.into_iter().enumerate().map(
                 |(index, (value, mut label, disabled))| {
                     let name = text_of(std::slice::from_mut(&mut label));
@@ -88,12 +88,10 @@ impl RenderOnce for Tabs {
                         .border_1()
                         .border_color(gpui::transparent_black())
                         .cursor_pointer()
-                        .focus_visible(|style| style.border_color(colors.ring))
+                        .focus_visible(|style| style.border_ring(cx))
                         .styles(|styles| {
                             styles
-                                .selected(|style| {
-                                    style.bg(colors.background).text_color(colors.foreground)
-                                })
+                                .selected(|style| style.bg_background(cx).text_foreground(cx))
                                 .disabled(|style| style.opacity(0.5).cursor_not_allowed())
                         })
                         .child(label);

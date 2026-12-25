@@ -3,6 +3,7 @@ use gpui::{AnyElement, App, ElementId, FontWeight, StyleRefinement, Window, prel
 use crate::ui::{
     headless::{styled::StyledExt as _, table},
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled},
         tokens::Theme,
     },
@@ -10,7 +11,7 @@ use crate::ui::{
 
 /// Una parte de la tabla sobre su primitivo, con estilos del tema.
 macro_rules! table_part {
-    ($(#[$meta:meta])* $name:ident($($arg:ident: $type:ty),*), |$base:ident, $theme:ident| $build:expr) => {
+    ($(#[$meta:meta])* $name:ident($($arg:ident: $type:ty),*), |$base:ident, $cx:ident| $build:expr) => {
         $(#[$meta])*
         #[derive(IntoElement)]
         pub struct $name {
@@ -34,7 +35,7 @@ macro_rules! table_part {
 
         impl RenderOnce for $name {
             fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
-                let $theme = Theme::read(cx);
+                let $cx: &App = cx;
                 let $base = self.base;
                 $build.children(self.children).refine_style(&self.style)
             }
@@ -45,30 +46,30 @@ macro_rules! table_part {
 table_part!(
     /// Tabla. Las columnas reparten el ancho en partes iguales, salvo que la celda diga otra cosa.
     Table(),
-    |base, theme| base
+    |base, cx| base
         .flex()
         .flex_col()
         .w_full()
-        .text_size(theme.typography.sm.size)
+        .text_size(Theme::read(cx).typography.sm.size)
 );
-table_part!(TableHeader(), |base, theme| base
+table_part!(TableHeader(), |base, cx| base
     .flex()
     .flex_col()
-    .text_color(theme.colors.muted_foreground));
-table_part!(TableBody(), |base, _theme| base.flex().flex_col());
+    .text_muted_foreground(cx));
+table_part!(TableBody(), |base, _cx| base.flex().flex_col());
 table_part!(
     /// `row` es su posición, desde 0, contando el encabezado.
     TableRow(row: usize),
-    |base, theme| base
+    |base, cx| base
         .flex()
         .w_full()
         .border_b_1()
-        .border_color(theme.colors.border)
+        .border_border(cx)
 );
 table_part!(
     /// `column` es su posición, desde 0.
     TableHead(column: usize),
-    |base, _theme| base
+    |base, _cx| base
         .flex_1()
         .min_w_0()
         .px_3()
@@ -78,9 +79,9 @@ table_part!(
 table_part!(
     /// `column` es su posición, desde 0.
     TableCell(column: usize),
-    |base, _theme| base.flex_1().min_w_0().px_3().py_2()
+    |base, _cx| base.flex_1().min_w_0().px_3().py_2()
 );
-table_part!(TableCaption(), |base, theme| base
+table_part!(TableCaption(), |base, cx| base
     .pt_3()
     .text_center()
-    .text_color(theme.colors.muted_foreground));
+    .text_muted_foreground(cx));

@@ -6,6 +6,7 @@ use gpui::{
 use crate::ui::{
     headless::{button, styled::StyledExt as _},
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -106,7 +107,7 @@ impl RenderOnce for Button {
             .border_color(gpui::transparent_black())
             .font_weight(FontWeight::MEDIUM)
             .cursor_pointer()
-            .focus_visible(|style| style.border_color(colors.ring))
+            .focus_visible(|style| style.border_ring(cx))
             .styles(|styles| styles.disabled(|style| style.opacity(0.5).cursor_not_allowed()));
 
         let base = match self.size {
@@ -118,20 +119,20 @@ impl RenderOnce for Button {
 
         match self.variant {
             ButtonVariant::Primary => base
-                .bg(colors.primary)
-                .text_color(colors.primary_foreground)
+                .bg_primary(cx)
+                .text_primary_foreground(cx)
                 .hover(|style| style.bg(colors.primary.opacity(0.9))),
             ButtonVariant::Secondary => base
-                .bg(colors.secondary)
-                .text_color(colors.secondary_foreground)
+                .bg_secondary(cx)
+                .text_secondary_foreground(cx)
                 .hover(|style| style.bg(colors.secondary.opacity(0.8))),
             ButtonVariant::Outline => base
-                .border_color(colors.border)
-                .bg(colors.background)
-                .hover(|style| style.bg(colors.accent)),
-            ButtonVariant::Ghost => base.hover(|style| style.bg(colors.accent)),
+                .border_border(cx)
+                .bg_background(cx)
+                .hover(|style| style.bg_accent(cx)),
+            ButtonVariant::Ghost => base.hover(|style| style.bg_accent(cx)),
             ButtonVariant::Destructive => base
-                .bg(colors.destructive)
+                .bg_destructive(cx)
                 .text_color(gpui::white())
                 .hover(|style| style.bg(colors.destructive.opacity(0.9))),
         }

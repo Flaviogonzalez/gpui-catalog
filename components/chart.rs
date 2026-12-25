@@ -12,7 +12,7 @@ use crate::ui::{
         },
         styled::StyledExt as _,
     },
-    styles::{part::styled, surface::popup, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, surface::popup, tokens::Theme},
 };
 
 /// Alto del renglón de etiquetas, debajo del gráfico.
@@ -304,7 +304,7 @@ impl Plot for ChartPlot {
                     .size(px(8.))
                     .rounded(theme.radius.full)
                     .border_2()
-                    .border_color(theme.colors.background)
+                    .border_background(cx)
                     .bg(self.color)
             });
         let left = cursor.x > bounds.size.width / 2.;
@@ -314,7 +314,7 @@ impl Plot for ChartPlot {
                 .size_full()
                 .children(dots)
                 .child(
-                    popup(theme)
+                    popup(cx)
                         .absolute()
                         .top(cursor.y.max(px(0.)))
                         .map(|this| {
@@ -327,11 +327,7 @@ impl Plot for ChartPlot {
                         .px_3()
                         .py_1()
                         .text_size(theme.typography.xs.size)
-                        .child(
-                            div()
-                                .text_color(theme.colors.muted_foreground)
-                                .child(datum.label.clone()),
-                        )
+                        .child(div().text_muted_foreground(cx).child(datum.label.clone()))
                         .child(datum.value.to_string()),
                 )
                 .into_any_element(),

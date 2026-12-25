@@ -19,6 +19,7 @@ use crate::ui::{
         text_input::{InputEvent, TextInput, TextInputColors},
     },
     styles::{
+        colors::ColorStyled as _,
         part::styled,
         surface::{field, popup},
         tokens::Theme,
@@ -223,10 +224,9 @@ impl RenderOnce for Combobox {
         let (open, active) = (*open && !self.disabled, *active);
         let (focus, search) = (focus.clone(), search.clone());
         let (scroll, width) = (scroll.clone(), width.clone());
-        let theme = Theme::read(cx);
 
         let focused = open || focus.is_focused(window);
-        let trigger = field(theme, focused, self.invalid, self.disabled)
+        let trigger = field(cx, focused, self.invalid, self.disabled)
             .relative()
             .justify_between()
             .gap_2()
@@ -235,12 +235,10 @@ impl RenderOnce for Combobox {
                 div()
                     .min_w_0()
                     .truncate()
-                    .when(selected.is_none(), |this| {
-                        this.text_color(colors.muted_foreground)
-                    })
+                    .when(selected.is_none(), |this| this.text_muted_foreground(cx))
                     .child(selected.clone().unwrap_or(self.placeholder)),
             )
-            .child(Icon::new(IconName::ChevronsUpDown).text_color(colors.muted_foreground))
+            .child(Icon::new(IconName::ChevronsUpDown).text_muted_foreground(cx))
             .on_prepaint({
                 let width = width.clone();
                 move |bounds, _, _| width.set(bounds.size.width)
@@ -259,7 +257,7 @@ impl RenderOnce for Combobox {
             let rows = options.iter().enumerate().map(|(index, option)| {
                 let state = state.clone();
                 option_row(
-                    theme,
+                    cx,
                     index,
                     option,
                     active == Some(index),
@@ -272,7 +270,7 @@ impl RenderOnce for Combobox {
             });
             let state = state.clone();
             anchored.content(
-                popup(theme)
+                popup(cx)
                     .id("combobox-popup")
                     .min_w(width.get())
                     .max_w(px(420.))
@@ -287,19 +285,19 @@ impl RenderOnce for Combobox {
                             .h(px(36.))
                             .px_3()
                             .border_b_1()
-                            .border_color(colors.border)
-                            .child(Icon::new(IconName::Search).text_color(colors.muted_foreground))
+                            .border_border(cx)
+                            .child(Icon::new(IconName::Search).text_muted_foreground(cx))
                             .child(search),
                     )
                     .child(if options.is_empty() {
                         div()
                             .p_4()
                             .text_center()
-                            .text_color(colors.muted_foreground)
+                            .text_muted_foreground(cx)
                             .child(self.empty)
                             .into_any_element()
                     } else {
-                        option_list(theme, &scroll, rows).into_any_element()
+                        option_list(cx, &scroll, rows).into_any_element()
                     }),
             )
         } else {

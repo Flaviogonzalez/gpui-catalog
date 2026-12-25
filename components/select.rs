@@ -18,6 +18,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::styled,
         surface::{field, popup},
         tokens::Theme,
@@ -149,7 +150,6 @@ impl RenderOnce for Select {
         } = state.read(cx);
         let (open, active) = (*open && !self.disabled, *active);
         let (focus, scroll, width) = (focus.clone(), scroll.clone(), width.clone());
-        let theme = Theme::read(cx);
         let shown = selected.map(|index| self.options[index].label.clone());
 
         let choose = {
@@ -163,7 +163,7 @@ impl RenderOnce for Select {
             })
         };
 
-        let trigger = field(theme, focus.is_focused(window), self.invalid, self.disabled)
+        let trigger = field(cx, focus.is_focused(window), self.invalid, self.disabled)
             .relative()
             .justify_between()
             .gap_2()
@@ -172,12 +172,10 @@ impl RenderOnce for Select {
                 div()
                     .min_w_0()
                     .truncate()
-                    .when(shown.is_none(), |this| {
-                        this.text_color(theme.colors.muted_foreground)
-                    })
+                    .when(shown.is_none(), |this| this.text_muted_foreground(cx))
                     .child(shown.clone().unwrap_or(self.placeholder)),
             )
-            .child(Icon::new(IconName::ChevronDown).text_color(theme.colors.muted_foreground))
+            .child(Icon::new(IconName::ChevronDown).text_muted_foreground(cx))
             .on_prepaint({
                 let width = width.clone();
                 move |bounds, _, _| width.set(bounds.size.width)
@@ -196,7 +194,7 @@ impl RenderOnce for Select {
             let rows = self.options.iter().enumerate().map(|(index, option)| {
                 let choose = choose.clone();
                 option_row(
-                    theme,
+                    cx,
                     index,
                     option,
                     active == Some(index),
@@ -206,14 +204,14 @@ impl RenderOnce for Select {
                 .into_any_element()
             });
             anchored.content(
-                popup(theme)
+                popup(cx)
                     .id("select-popup")
                     .min_w(width.get())
                     .max_w(px(420.))
                     .on_mouse_down_out(move |_, _, cx| {
                         state.update(cx, |state, cx| state.set_open(false, None, cx));
                     })
-                    .child(option_list(theme, &scroll, rows)),
+                    .child(option_list(cx, &scroll, rows)),
             )
         } else {
             anchored

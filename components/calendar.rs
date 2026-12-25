@@ -7,7 +7,7 @@ use crate::ui::{
         calendar::{self, CalendarItemKind},
         styled::StyledExt as _,
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::calendar::{CalendarEvent, CalendarState, Date, Matcher};
@@ -86,7 +86,7 @@ impl RenderOnce for Calendar {
                     CalendarItemKind::Weekday => item
                         .w(px(36.))
                         .text_size(theme.typography.xs.size)
-                        .text_color(colors.muted_foreground),
+                        .text_muted_foreground(cx),
                     CalendarItemKind::Day => item.w(px(36.)),
                     CalendarItemKind::Month | CalendarItemKind::Year => item.px_2().my_1(),
                     CalendarItemKind::MonthToggle | CalendarItemKind::YearToggle => {
@@ -98,38 +98,32 @@ impl RenderOnce for Calendar {
                     CalendarItemKind::MonthToggle | CalendarItemKind::YearToggle
                 );
                 let clickable = kind != CalendarItemKind::Weekday && !state.is_disabled();
-                item.when(state.is_muted(), |this| {
-                    this.text_color(colors.muted_foreground)
-                })
-                .when(
-                    state.is_disabled() && kind != CalendarItemKind::Weekday,
-                    |this| this.opacity(0.4),
-                )
-                .when(state.is_today(), |this| {
-                    this.border_1().border_color(colors.border)
-                })
-                .when(clickable, |this| {
-                    let selected = state.is_active() && !toggles;
-                    this.cursor_pointer().hover(move |style| {
-                        style.bg(if selected {
-                            colors.primary
-                        } else {
-                            colors.accent
+                item.when(state.is_muted(), |this| this.text_muted_foreground(cx))
+                    .when(
+                        state.is_disabled() && kind != CalendarItemKind::Weekday,
+                        |this| this.opacity(0.4),
+                    )
+                    .when(state.is_today(), |this| this.border_1().border_border(cx))
+                    .when(clickable, |this| {
+                        let selected = state.is_active() && !toggles;
+                        this.cursor_pointer().hover(move |style| {
+                            style.bg(if selected {
+                                colors.primary
+                            } else {
+                                colors.accent
+                            })
                         })
                     })
-                })
-                .when(state.is_in_range(), |this| {
-                    this.rounded_none().bg(colors.accent)
-                })
-                .when(state.is_active() && toggles, |this| {
-                    this.bg(colors.secondary)
-                })
-                .when(state.is_active() && !toggles, |this| {
-                    this.rounded(theme.radius.md)
-                        .bg(colors.primary)
-                        .text_color(colors.primary_foreground)
-                })
-                .into_any_element()
+                    .when(state.is_in_range(), |this| {
+                        this.rounded_none().bg_accent(cx)
+                    })
+                    .when(state.is_active() && toggles, |this| this.bg_secondary(cx))
+                    .when(state.is_active() && !toggles, |this| {
+                        this.rounded(theme.radius.md)
+                            .bg_primary(cx)
+                            .text_primary_foreground(cx)
+                    })
+                    .into_any_element()
             })
             .gap_2()
             .refine_style(&self.style)

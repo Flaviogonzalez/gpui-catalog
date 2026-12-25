@@ -44,7 +44,7 @@ impl RenderOnce for Textarea {
         self.state
             .update(cx, |state, cx| state.set_disabled(self.disabled, cx));
         let focused = self.state.focus_handle(cx).is_focused(window);
-        field(Theme::read(cx), focused, self.invalid, self.disabled)
+        field(cx, focused, self.invalid, self.disabled)
             .h_auto()
             .py_2()
             .child(input::Textarea::new(&self.state))

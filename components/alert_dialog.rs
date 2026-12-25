@@ -13,7 +13,7 @@ use crate::ui::{
         modal_focus::prepare_modal,
         styled::StyledExt as _,
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::dialog::DialogHandle;
@@ -105,9 +105,9 @@ impl RenderOnce for AlertDialog {
             .p_6()
             .rounded(theme.radius.lg)
             .border_1()
-            .border_color(theme.colors.border)
-            .bg(theme.colors.surface)
-            .text_color(theme.colors.surface_foreground)
+            .border_border(cx)
+            .bg_surface(cx)
+            .text_surface_foreground(cx)
             .shadow(theme.shadow.lg.clone())
             .refine_style(&self.style)
             .child(

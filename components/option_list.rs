@@ -1,10 +1,10 @@
 //! Opciones y filas que comparten `select` y `combobox`.
 use gpui::{
-    AnyElement, ElementId, Role, ScrollHandle, SharedString, Stateful, div, prelude::*, px,
+    AnyElement, App, ElementId, Role, ScrollHandle, SharedString, Stateful, div, prelude::*, px,
 };
 
 use super::icon::{Icon, IconName};
-use crate::ui::styles::tokens::Theme;
+use crate::ui::styles::{colors::ColorStyled as _, tokens::Theme};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SelectOption {
@@ -23,7 +23,7 @@ pub fn step(active: Option<usize>, count: usize, forward: bool) -> Option<usize>
 }
 
 pub fn option_list(
-    theme: &Theme,
+    cx: &App,
     scroll: &ScrollHandle,
     rows: impl IntoIterator<Item = AnyElement>,
 ) -> impl IntoElement {
@@ -36,18 +36,17 @@ pub fn option_list(
         .p_1()
         .flex()
         .flex_col()
-        .text_size(theme.typography.sm.size)
+        .text_size(Theme::read(cx).typography.sm.size)
         .children(rows)
 }
 
 pub fn option_row(
-    theme: &Theme,
+    cx: &App,
     id: impl Into<ElementId>,
     option: &SelectOption,
     active: bool,
     selected: bool,
 ) -> Stateful<gpui::Div> {
-    let colors = theme.colors;
     div()
         .id(id)
         .role(Role::ListBoxOption)
@@ -60,12 +59,10 @@ pub fn option_row(
         .gap_2()
         .px_2()
         .py(px(6.))
-        .rounded(theme.radius.sm)
+        .rounded(Theme::read(cx).radius.sm)
         .cursor_pointer()
-        .hover(|style| style.bg(colors.accent).text_color(colors.accent_foreground))
-        .when(active, |this| {
-            this.bg(colors.accent).text_color(colors.accent_foreground)
-        })
+        .hover(|style| style.bg_accent(cx).text_accent_foreground(cx))
+        .when(active, |this| this.bg_accent(cx).text_accent_foreground(cx))
         .child(div().min_w_0().truncate().child(option.label.clone()))
         .children(selected.then(|| Icon::new(IconName::Check)))
 }

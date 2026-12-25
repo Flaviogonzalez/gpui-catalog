@@ -10,6 +10,7 @@ use crate::ui::{
         styled::StyledExt as _,
     },
     styles::{
+        colors::ColorStyled as _,
         part::{parent, part, styled},
         tokens::Theme,
     },
@@ -91,9 +92,9 @@ impl RenderOnce for Dialog {
                     .p_6()
                     .rounded(theme.radius.lg)
                     .border_1()
-                    .border_color(theme.colors.border)
-                    .bg(theme.colors.surface)
-                    .text_color(theme.colors.surface_foreground)
+                    .border_border(cx)
+                    .bg_surface(cx)
+                    .text_surface_foreground(cx)
                     .shadow(theme.shadow.lg.clone())
                     .refine_style(&self.style)
                     .children(self.children),
@@ -106,23 +107,19 @@ impl RenderOnce for Dialog {
     }
 }
 
-part!(DialogHeader, |base, _theme| base.flex().flex_col().gap_2());
-part!(DialogTitle, |base, theme| base
-    .text_size(theme.typography.lg.size)
-    .line_height(theme.typography.lg.line_height)
+part!(DialogHeader, |base, _cx| base.flex().flex_col().gap_2());
+part!(DialogTitle, |base, cx| base
+    .text_size(Theme::read(cx).typography.lg.size)
+    .line_height(Theme::read(cx).typography.lg.line_height)
     .font_weight(FontWeight::SEMIBOLD));
-part!(DialogDescription, |base, theme| base
-    .text_color(theme.colors.muted_foreground));
+part!(DialogDescription, |base, cx| base.text_muted_foreground(cx));
 part!(
     /// Única parte del diálogo que scrollea cuando el contenido no entra.
     DialogBody,
-    |base, _theme| base
+    |base, _cx| base
         .id("dialog-body")
         .flex_1()
         .min_h_0()
         .overflow_y_scroll()
 );
-part!(DialogFooter, |base, _theme| base
-    .flex()
-    .justify_end()
-    .gap_2());
+part!(DialogFooter, |base, _cx| base.flex().justify_end().gap_2());

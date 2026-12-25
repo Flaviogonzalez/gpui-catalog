@@ -15,7 +15,7 @@ use crate::ui::{
         radio_group::RadioGroup,
         styled::StyledExt as _,
     },
-    styles::{part::styled, surface::field, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, surface::field, tokens::Theme},
 };
 
 pub use crate::ui::headless::questionnaire::{
@@ -64,8 +64,8 @@ impl Questionnaire {
                 theme.radius.full
             })
             .when(selected, |this| {
-                this.bg(colors.primary)
-                    .text_color(colors.primary_foreground)
+                this.bg_primary(cx)
+                    .text_primary_foreground(cx)
                     .child(Icon::new(IconName::Check).size(px(12.)))
             });
         let content = div()
@@ -82,18 +82,18 @@ impl Questionnaire {
                 colors.border
             })
             .when(!choice.is_disabled(), |this| {
-                this.cursor_pointer().hover(|style| style.bg(colors.muted))
+                this.cursor_pointer().hover(|style| style.bg_muted(cx))
             })
             .when(choice.is_disabled(), |this| this.opacity(0.5))
             .child(mark)
             .child(
                 div()
                     .child(definition.accessibility_label().clone())
-                    .children(definition.description().map(|text| {
-                        div()
-                            .text_color(colors.muted_foreground)
-                            .child(text.clone())
-                    })),
+                    .children(
+                        definition
+                            .description()
+                            .map(|text| div().text_muted_foreground(cx).child(text.clone())),
+                    ),
             );
         let id = ElementId::from(SharedString::from(format!("{item}-{value}")));
         let control =
@@ -104,7 +104,7 @@ impl Questionnaire {
                 .rounded(theme.radius.md)
                 .border_1()
                 .border_color(gpui::transparent_black())
-                .focus_visible(|style| style.border_color(colors.ring))
+                .focus_visible(|style| style.border_ring(cx))
                 .child(content)
                 .into_any_element(),
             QuestionnaireChoiceControl::Radio(radio) => radio
@@ -112,7 +112,7 @@ impl Questionnaire {
                 .rounded(theme.radius.md)
                 .border_1()
                 .border_color(gpui::transparent_black())
-                .focus_visible(|style| style.border_color(colors.ring))
+                .focus_visible(|style| style.border_ring(cx))
                 .child(content)
                 .into_any_element(),
         })
@@ -149,8 +149,7 @@ impl Questionnaire {
         let input = state.input_state(item).map(|input| {
             let focused = input.focus_handle(cx).is_focused(window);
             let invalid = state.error(item).is_some();
-            field(Theme::read(cx), focused, invalid, definition.is_disabled())
-                .child(Input::new(&input))
+            field(cx, focused, invalid, definition.is_disabled()).child(Input::new(&input))
         });
         Some(
             div()
@@ -190,7 +189,6 @@ impl RenderOnce for Questionnaire {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let state = self.state.read(cx);
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let progress = state.progress();
         let navigation = state.navigation_state();
         let id = ("questionnaire", self.state.entity_id());
@@ -221,7 +219,7 @@ impl RenderOnce for Questionnaire {
                     .flex()
                     .flex_col()
                     .gap_2()
-                    .text_color(colors.muted_foreground)
+                    .text_muted_foreground(cx)
                     .text_size(theme.typography.xs.size)
                     .child(format!("{} de {}", progress.current(), progress.total()))
                     .child(
@@ -241,13 +239,10 @@ impl RenderOnce for Questionnaire {
                             .font_weight(FontWeight::SEMIBOLD)
                             .child(title)
                     }))
-                    .children(
-                        description
-                            .map(|text| div().text_color(colors.muted_foreground).child(text)),
-                    ),
+                    .children(description.map(|text| div().text_muted_foreground(cx).child(text))),
             )
             .children(self.answers(&item, window, cx))
-            .children(error.map(|error| div().text_color(colors.destructive).child(error)))
+            .children(error.map(|error| div().text_destructive(cx).child(error)))
             .child(
                 div()
                     .flex()

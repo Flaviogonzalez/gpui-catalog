@@ -3,6 +3,7 @@ use gpui::{App, Axis, ElementId, SharedString, StyleRefinement, Window, prelude:
 use crate::ui::{
     headless::{styled::StyledExt as _, toggle, toggle_group},
     styles::{
+        colors::ColorStyled as _,
         part::{parent, styled, text_of},
         tokens::Theme,
     },
@@ -57,7 +58,6 @@ parent!(Toggle, ToggleGroup);
 impl RenderOnce for Toggle {
     fn render(mut self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = Theme::read(cx);
-        let colors = theme.colors;
         let label = self.label.or_else(|| text_of(&mut self.children));
         self.base
             .when_some(label, |this, label| this.accessibility_label(label))
@@ -72,15 +72,11 @@ impl RenderOnce for Toggle {
             .border_color(gpui::transparent_black())
             .rounded(theme.radius.md)
             .cursor_pointer()
-            .hover(|style| style.bg(colors.muted))
-            .focus_visible(|style| style.border_color(colors.ring))
+            .hover(|style| style.bg_muted(cx))
+            .focus_visible(|style| style.border_ring(cx))
             .styles(|styles| {
                 styles
-                    .pressed(|style| {
-                        style
-                            .bg(colors.secondary)
-                            .text_color(colors.secondary_foreground)
-                    })
+                    .pressed(|style| style.bg_secondary(cx).text_secondary_foreground(cx))
                     .disabled(|style| style.opacity(0.5).cursor_not_allowed())
             })
             .children(self.children)
@@ -123,7 +119,7 @@ impl RenderOnce for ToggleGroup {
             .gap_1()
             .p(px(2.))
             .border_1()
-            .border_color(theme.colors.border)
+            .border_border(cx)
             .rounded(theme.radius.md)
             .children(self.children)
             .refine_style(&self.style)

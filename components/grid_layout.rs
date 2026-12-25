@@ -4,7 +4,7 @@ use gpui::{App, ElementId, Entity, StyleRefinement, Window, div, prelude::*, px,
 
 use crate::ui::{
     headless::{grid_layout, motion::Transition, styled::StyledExt as _},
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::grid_layout::{
@@ -49,16 +49,15 @@ styled!(GridLayout);
 
 impl RenderOnce for GridLayout {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
-        let theme = Theme::read(cx).clone();
-        let (colors, radius) = (theme.colors, theme.radius);
+        let radius = Theme::read(cx).radius;
         let items = self.items.into_iter().map(|item| {
             item.p_3()
                 .overflow_hidden()
                 .rounded(radius.lg)
                 .border_1()
-                .border_color(colors.border)
-                .bg(colors.surface)
-                .text_color(colors.surface_foreground)
+                .border_border(cx)
+                .bg_surface(cx)
+                .text_surface_foreground(cx)
         });
         grid_layout::GridLayout::new(self.id, &self.state)
             .w_full()
@@ -66,22 +65,22 @@ impl RenderOnce for GridLayout {
             .row_height(rems(self.row_height))
             .transition(Transition::new(Duration::from_millis(150)))
             .items(items)
-            .dragging_item(|style| style.opacity(0.8).border_color(colors.ring))
-            .selected_item(|style| style.border_color(colors.ring))
-            .focused_item(|style| style.border_color(colors.ring))
-            .placeholder(move |_, _| {
+            .dragging_item(|style| style.opacity(0.8).border_ring(cx))
+            .selected_item(|style| style.border_ring(cx))
+            .focused_item(|style| style.border_ring(cx))
+            .placeholder(move |_, cx| {
                 div()
                     .size_full()
                     .rounded(radius.lg)
-                    .bg(colors.muted)
+                    .bg_muted(cx)
                     .into_any_element()
             })
-            .resize_handle(move |_, _| {
+            .resize_handle(|_, cx| {
                 div()
                     .size(px(10.))
                     .border_r_2()
                     .border_b_2()
-                    .border_color(colors.muted_foreground)
+                    .border_muted_foreground(cx)
                     .into_any_element()
             })
             .refine_style(&self.style)

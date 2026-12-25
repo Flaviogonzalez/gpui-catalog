@@ -3,6 +3,7 @@ use gpui::{AnyElement, App, Axis, ElementId, SharedString, StyleRefinement, Wind
 use crate::ui::{
     headless::{styled::StyledExt as _, toolbar},
     styles::{
+        colors::ColorStyled as _,
         part::{parent, part, styled},
         tokens::Theme,
     },
@@ -47,9 +48,9 @@ impl RenderOnce for Toolbar {
             .gap_1()
             .p_1()
             .border_1()
-            .border_color(theme.colors.border)
+            .border_border(cx)
             .rounded(theme.radius.md)
-            .bg(theme.colors.surface)
+            .bg_surface(cx)
             .children(self.children)
             .refine_style(&self.style)
     }
@@ -85,8 +86,8 @@ impl RenderOnce for ToolbarGroup {
     }
 }
 
-part!(ToolbarSeparator, |base, theme| base
+part!(ToolbarSeparator, |base, cx| base
     .w_px()
     .h_5()
     .mx_1()
-    .bg(theme.colors.border));
+    .bg_border(cx));

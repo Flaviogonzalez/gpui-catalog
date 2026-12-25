@@ -53,7 +53,7 @@ impl RenderOnce for HoverCard {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let (content, style) = (self.content, self.style);
         self.base.content(move |_, window, cx| {
-            popup(Theme::read(cx))
+            popup(cx)
                 .id("card")
                 .w(px(280.))
                 .p_4()

@@ -8,7 +8,7 @@ use crate::ui::{
         slider::{self, SliderIndicator, SliderThumb, SliderTrack},
         styled::StyledExt as _,
     },
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::slider::{SliderEvent, SliderState, SliderValue};
@@ -86,7 +86,7 @@ impl RenderOnce for Slider {
                 } else {
                     colors.primary
                 })
-                .bg(colors.background)
+                .bg_background(cx)
         };
         slider::Slider::new(&self.state)
             .axis(self.axis)
@@ -124,12 +124,12 @@ impl RenderOnce for Slider {
                                 }
                             })
                             .rounded(theme.radius.full)
-                            .bg(colors.secondary)
+                            .bg_secondary(cx)
                             .child(
                                 div()
                                     .absolute()
                                     .rounded(theme.radius.full)
-                                    .bg(colors.primary)
+                                    .bg_primary(cx)
                                     .map(|this| {
                                         let (from, to) =
                                             (relative(range.start), relative(1. - range.end));

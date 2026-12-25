@@ -3,7 +3,7 @@ use gpui::{App, Entity, StyleRefinement, Window, div, prelude::*, px};
 use super::icon::{Icon, IconName};
 use crate::ui::{
     headless::{styled::StyledExt as _, tree},
-    styles::{part::styled, tokens::Theme},
+    styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
 pub use crate::ui::headless::tree::{TreeEvent, TreeItem, TreeState};
@@ -31,14 +31,13 @@ impl RenderOnce for Tree {
         tree::Tree::new(&self.state)
             .item(|_, entry, state, _, cx| {
                 let theme = Theme::read(cx);
-                let colors = theme.colors;
                 let folder = entry.is_folder().then(|| {
                     Icon::new(if entry.is_expanded() {
                         IconName::ChevronDown
                     } else {
                         IconName::ChevronRight
                     })
-                    .text_color(colors.muted_foreground)
+                    .text_muted_foreground(cx)
                 });
                 div()
                     .flex()
@@ -49,9 +48,9 @@ impl RenderOnce for Tree {
                     .pr_2()
                     .rounded(theme.radius.sm)
                     .cursor_pointer()
-                    .hover(|style| style.bg(colors.muted))
+                    .hover(|style| style.bg_muted(cx))
                     .when(state.is_selected(), |this| {
-                        this.bg(colors.accent).text_color(colors.accent_foreground)
+                        this.bg_accent(cx).text_accent_foreground(cx)
                     })
                     .when(entry.is_disabled(), |this| this.opacity(0.5))
                     .child(div().size(px(16.)).flex_none().children(folder))

@@ -2,7 +2,7 @@ use gpui::{AnyView, App, Context, SharedString, Window, prelude::*};
 
 use crate::ui::{
     headless::tooltip,
-    styles::{surface::popup, tokens::Theme},
+    styles::{colors::ColorStyled as _, surface::popup, tokens::Theme},
 };
 
 struct Tooltip(SharedString);
@@ -15,12 +15,12 @@ impl Render for Tooltip {
             .text_size(theme.typography.xs.size)
             .line_height(theme.typography.xs.line_height)
             .child(
-                popup(theme)
+                popup(cx)
                     .px_2()
                     .py_1()
-                    .bg(theme.colors.foreground)
-                    .border_color(theme.colors.foreground)
-                    .text_color(theme.colors.background)
+                    .bg_foreground(cx)
+                    .border_foreground(cx)
+                    .text_background(cx)
                     .child(self.0.clone()),
             )
     }
