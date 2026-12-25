@@ -14,7 +14,7 @@ use gpui::{AnyElement, App, Div, IntoElement, SharedString, Window};
 use markdown::{ParseOptions, mdast};
 
 use super::{InlineElement, InlineRenderContext};
-use crate::ui::headless::text::node::Span;
+use crate::headless::text::node::Span;
 
 static MARKDOWN_EXTENSIONS_REVISION: AtomicU64 = AtomicU64::new(1);
 

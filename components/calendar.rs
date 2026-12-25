@@ -2,7 +2,7 @@ use gpui::{App, ElementId, Entity, SharedString, StyleRefinement, Window, prelud
 use jiff::civil::Weekday;
 
 use super::icon::{Icon, IconName};
-use crate::ui::{
+use crate::{
     headless::{
         calendar::{self, CalendarItemKind},
         styled::StyledExt as _,
@@ -10,7 +10,7 @@ use crate::ui::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::calendar::{CalendarEvent, CalendarState, Date, Matcher};
+pub use crate::headless::calendar::{CalendarEvent, CalendarState, Date, Matcher};
 
 const MONTHS: [&str; 12] = [
     "Enero",

@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, state_style::StateStyle, styled::StyledExt as _,
 };
 
@@ -113,7 +113,7 @@ impl Link {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             self.disabled.then_some(&self.semantic_styles.disabled),
         )
@@ -193,7 +193,7 @@ impl RenderOnce for Link {
                 })
             })
             .when(!disabled && activates, |this| {
-                this.on_key_down(crate::ui::headless::actions::claim_enter)
+                this.on_key_down(crate::headless::actions::claim_enter)
                     .on_click(move |event, window, cx| {
                         if let (Some(href), Some(open)) = (&href, &open_with) {
                             open(href.as_ref(), event, window, cx);

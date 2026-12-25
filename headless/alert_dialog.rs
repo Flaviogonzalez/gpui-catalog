@@ -12,8 +12,8 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::styled::StyledExt as _;
-use crate::ui::headless::{dialog::Dialog, dialog::DialogChangeReason, dialog::DialogHandle};
+use crate::headless::styled::StyledExt as _;
+use crate::headless::{dialog::Dialog, dialog::DialogChangeReason, dialog::DialogHandle};
 
 macro_rules! alert_part {
     ($name:ident, $id:literal) => {
@@ -181,13 +181,13 @@ alert_close_part!(
     AlertDialogClose,
     "alert-dialog-close",
     "alert-dialog-close-anchor",
-    crate::ui::headless::actions::Cancel
+    crate::headless::actions::Cancel
 );
 alert_close_part!(
     AlertDialogCancel,
     "alert-dialog-cancel",
     "alert-dialog-cancel-anchor",
-    crate::ui::headless::actions::Cancel
+    crate::headless::actions::Cancel
 );
 
 /// Wrapper that dispatches the alert dialog's confirm action.
@@ -242,7 +242,7 @@ impl RenderOnce for AlertDialogAction {
             .on_click(move |_, window, cx| {
                 dispatch_from_anchor(
                     &cell,
-                    &crate::ui::headless::actions::Confirm { secondary: false },
+                    &crate::headless::actions::Confirm { secondary: false },
                     window,
                     cx,
                 )

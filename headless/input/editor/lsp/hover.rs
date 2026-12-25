@@ -4,9 +4,7 @@ use gpui::{App, Context, MouseMoveEvent, Task, Window};
 use ropey::Rope;
 use std::time::Duration;
 
-use crate::ui::headless::input::{
-    EditorMode, HoverPopoverState, InputBaseState, RopeExt, ShowHover,
-};
+use crate::headless::input::{EditorMode, HoverPopoverState, InputBaseState, RopeExt, ShowHover};
 
 /// Hover provider
 ///
@@ -60,7 +58,7 @@ impl InputBaseState<EditorMode> {
             }
 
             let task =
-                crate::ui::headless::input::update_in_task_window(&this, cx, |_, window, cx| {
+                crate::headless::input::update_in_task_window(&this, cx, |_, window, cx| {
                     provider.hover(&text, offset, window, cx)
                 })?;
             let result = task.await?;
@@ -142,20 +140,16 @@ impl InputBaseState<EditorMode> {
         let task = provider.hover(&self.text, offset, window, cx);
         self.extras.lsp._show_hover_task = cx.spawn_in(window, async move |editor, cx| {
             let result = task.await?;
-            crate::ui::headless::input::update_in_task_window(
-                &editor,
-                cx,
-                |editor, window, cx| {
-                    if !editor.focus_handle.is_focused(window)
-                        || editor.document_revision != revision
-                        || editor.cursor() != offset
-                        || editor.ime_marked_range.is_some()
-                    {
-                        return;
-                    }
-                    editor.apply_hover_result(result, symbol_range, cx);
-                },
-            )?;
+            crate::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
+                if !editor.focus_handle.is_focused(window)
+                    || editor.document_revision != revision
+                    || editor.cursor() != offset
+                    || editor.ime_marked_range.is_some()
+                {
+                    return;
+                }
+                editor.apply_hover_result(result, symbol_range, cx);
+            })?;
             Ok(())
         });
     }

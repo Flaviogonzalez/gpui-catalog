@@ -6,7 +6,7 @@ use std::{cell::Cell, ops::Deref, panic::Location, rc::Rc};
 use std::time::Duration;
 use web_time::Instant;
 
-use crate::ui::headless::{
+use crate::headless::{
     animation::{ease_in_cubic, ease_out_cubic},
     geometry::AxisExt,
     theme::ActiveTheme as _,

@@ -2,7 +2,7 @@
 #![allow(clippy::all)]
 
 //! Window roots and presentation-layer plugins.
-use crate::ui::headless::styled::StyledExt;
+use crate::headless::styled::StyledExt;
 use gpui::{
     Action, AnyElement, AnyView, App, AppContext, Context, Div, Entity, Global, InteractiveElement,
     IntoElement, KeyBinding, ParentElement, Render, Stateful, StyleRefinement, Styled,
@@ -18,7 +18,7 @@ const CONTEXT: &str = "Root";
 /// but not candidate enumeration. This scan is synchronous: only the final
 /// focus path is published at the next draw, not the background candidates.
 fn advance_focus(window: &mut Window, cx: &mut App, advance: fn(&mut Window, &mut App)) {
-    let Some(container) = crate::ui::headless::focus_trap::active_focus_trap(window, cx) else {
+    let Some(container) = crate::headless::focus_trap::active_focus_trap(window, cx) else {
         advance(window, cx);
         return;
     };
@@ -194,7 +194,7 @@ impl Root {
 
     pub fn new(view: impl Into<AnyView>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         #[cfg(target_os = "macos")]
-        crate::ui::headless::macos_accessibility::install_window_hit_test_forwarder(window);
+        crate::headless::macos_accessibility::install_window_hit_test_forwarder(window);
         let factories = cx
             .try_global::<PluginRegistry>()
             .map(|e| e.0.clone())
@@ -231,7 +231,7 @@ impl Root {
                 .map(|(_, build)| build(window, cx))
                 .collect(),
             _unfocused_tab: unfocused_tab,
-            _keyboard_focus: crate::ui::headless::reveal_focus::observe_navigation(window, cx),
+            _keyboard_focus: crate::headless::reveal_focus::observe_navigation(window, cx),
         }
     }
 

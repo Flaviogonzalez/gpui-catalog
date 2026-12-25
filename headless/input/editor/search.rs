@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::InputModeKind;
+use crate::headless::input::InputModeKind;
 use aho_corasick::AhoCorasick;
 use gpui::{Context, Window};
 use ropey::Rope;

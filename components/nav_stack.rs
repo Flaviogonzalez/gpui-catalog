@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use gpui::{App, Entity, StyleRefinement, Window, prelude::*, relative};
 
-use crate::ui::{
+use crate::{
     headless::{
         motion::{PresencePhase, Transition},
         nav_stack,
@@ -11,7 +11,7 @@ use crate::ui::{
     styles::{part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::nav_stack::{NavMotion, NavOperation, NavStackEvent, NavStackState};
+pub use crate::headless::nav_stack::{NavMotion, NavOperation, NavStackEvent, NavStackState};
 
 /// Pila de vistas. Las que se agregan entran por la derecha.
 #[derive(IntoElement)]

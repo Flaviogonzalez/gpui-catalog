@@ -1,6 +1,6 @@
 use gpui::{App, ClickEvent, ElementId, SharedString, StyleRefinement, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{link, styled::StyledExt as _},
     styles::{
         colors::ColorStyled as _,

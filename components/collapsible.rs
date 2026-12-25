@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use gpui::{AnyElement, App, ElementId, StyleRefinement, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{
         collapsible,
         motion::{Transition, transition},

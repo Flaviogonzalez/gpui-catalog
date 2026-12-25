@@ -12,7 +12,7 @@ use markdown::{
     unist::{Point, Position},
 };
 
-use crate::ui::headless::text::{
+use crate::headless::text::{
     document::ParsedDocument,
     markdown_ext::MarkdownParseContext,
     node::{

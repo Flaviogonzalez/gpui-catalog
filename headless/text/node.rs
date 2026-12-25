@@ -16,7 +16,7 @@ use gpui::{
 };
 use markdown::mdast;
 
-use crate::ui::headless::{
+use crate::headless::{
     global_state::GlobalState,
     scrollable_mask::ScrollableMask,
     scrollable_mask::horizontal_scroll_area,
@@ -4092,9 +4092,7 @@ impl BlockNode {
                             Some((handler, event)) => checkbox
                                 .id(("task-toggle", event.item_range().start))
                                 .on_click(move |_, window, cx| {
-                                    crate::ui::headless::text_selection::TextSelection::end(
-                                        window, cx,
-                                    );
+                                    crate::headless::text_selection::TextSelection::end(window, cx);
                                     cx.stop_propagation();
                                     handler(&event, window, cx);
                                 })

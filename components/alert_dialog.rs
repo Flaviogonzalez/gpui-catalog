@@ -6,7 +6,7 @@ use super::{
     button::{Button, ButtonVariant},
     dialog::{DialogDescription, DialogFooter, DialogHeader, DialogTitle},
 };
-use crate::ui::{
+use crate::{
     headless::{
         actions::{Cancel, Confirm},
         alert_dialog::{self, AlertDialogBackdrop, AlertDialogPopup},
@@ -16,7 +16,7 @@ use crate::ui::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::dialog::DialogHandle;
+pub use crate::headless::dialog::DialogHandle;
 
 type Handler = Rc<dyn Fn(&mut Window, &mut App)>;
 

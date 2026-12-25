@@ -40,21 +40,21 @@ use super::{
     selection::SelectionUnit,
     undo_manager::{EditIntent, UndoManager},
 };
-use crate::ui::headless::actions::{SelectDown, SelectLeft, SelectRight, SelectUp};
-use crate::ui::headless::geometry::Side;
-use crate::ui::headless::input::blink_cursor::CURSOR_WIDTH;
-use crate::ui::headless::input::movement::MoveDirection;
-use crate::ui::headless::input::rope_ext::{
+use crate::headless::actions::{SelectDown, SelectLeft, SelectRight, SelectUp};
+use crate::headless::geometry::Side;
+use crate::headless::input::blink_cursor::CURSOR_WIDTH;
+use crate::headless::input::movement::MoveDirection;
+use crate::headless::input::rope_ext::{
     next_grapheme_boundary, next_word_end, previous_grapheme_boundary, previous_word_start,
 };
-use crate::ui::headless::input::{
+use crate::headless::input::{
     EditorLineNumberRenderer, InputEdit, InputExtras as _, Position, RopeExt as _,
     element::RIGHT_MARGIN,
     layout::{InputHit, InputHitArea, LastLayout},
 };
-use crate::ui::headless::overscroll::Overscroll;
-use crate::ui::headless::scrollbar::ScrollbarPlacement;
-use crate::ui::headless::{auto_scroll::AutoScroll, number_input::StepAction};
+use crate::headless::overscroll::Overscroll;
+use crate::headless::scrollbar::ScrollbarPlacement;
+use crate::headless::{auto_scroll::AutoScroll, number_input::StepAction};
 
 pub(super) const EDITOR_ELEMENT_ID: &str = "input-state";
 
@@ -575,7 +575,7 @@ pub struct InputBaseState<M: InputModeKind> {
     /// The text's stretch past an end, while it lasts.
     pub(super) overscroll: Overscroll,
     /// The wheel gesture the text keeps while it bounces.
-    wheel_hold: crate::ui::headless::scroll_bounce::WheelHold,
+    wheel_hold: crate::headless::scroll_bounce::WheelHold,
     /// Whether the text took the current wheel event, decided in the
     /// capture phase where the scroll areas around it are known.
     pub(super) wheel_taken: Option<bool>,
@@ -619,7 +619,7 @@ pub struct InputBaseState<M: InputModeKind> {
     pub(super) a11y_text_cache: Option<super::a11y_text::A11yTextCache>,
     /// What paints in place of Base's editor scrollbar, when a consumer
     /// supplies its own.
-    pub(super) scrollbar_renderer: Option<crate::ui::headless::input::EditorScrollbarRenderer>,
+    pub(super) scrollbar_renderer: Option<crate::headless::input::EditorScrollbarRenderer>,
 
     /// The mask pattern for formatting the input text
     pub(crate) mask_pattern: MaskPattern,
@@ -630,7 +630,7 @@ pub struct InputBaseState<M: InputModeKind> {
     pub(super) placeholder: SharedString,
 
     /// Diagnostic currently requested by pointer hover; applications render it.
-    pub(super) diagnostic_popover: Option<Rc<crate::ui::headless::input::DiagnosticEntry>>,
+    pub(super) diagnostic_popover: Option<Rc<crate::headless::input::DiagnosticEntry>>,
 
     /// What checks the spelling, when something does.
     pub(super) spelling: Option<super::spelling::Spelling>,
@@ -928,7 +928,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         self.display_map.ensure_text_prepared(&self.text, cx);
     }
 
-    pub fn diagnostic_popover(&self) -> Option<Rc<crate::ui::headless::input::DiagnosticEntry>> {
+    pub fn diagnostic_popover(&self) -> Option<Rc<crate::headless::input::DiagnosticEntry>> {
         self.diagnostic_popover.clone()
     }
 
@@ -1152,7 +1152,7 @@ impl<M: InputModeKind> InputBaseState<M> {
             last_cursor: None,
             ime_anchor: None,
             scroll_handle: ScrollHandle::new(),
-            scroll_bounce: crate::ui::headless::scroll_bounce::ScrollBounce::enabled_by_default(),
+            scroll_bounce: crate::headless::scroll_bounce::ScrollBounce::enabled_by_default(),
             overscroll: Overscroll::default(),
             wheel_hold: Default::default(),
             wheel_taken: None,
@@ -1368,14 +1368,14 @@ impl<M: InputModeKind> InputBaseState<M> {
     /// [`EditorScrollbarContext`]: crate::input::EditorScrollbarContext
     pub fn set_scrollbar_renderer(
         &mut self,
-        renderer: Option<crate::ui::headless::input::EditorScrollbarRenderer>,
+        renderer: Option<crate::headless::input::EditorScrollbarRenderer>,
     ) {
         self.scrollbar_renderer = renderer;
     }
 
     pub fn apply_highlighter_fold_candidates(
         &mut self,
-        candidates: Vec<crate::ui::headless::input::FoldRange>,
+        candidates: Vec<crate::headless::input::FoldRange>,
         cx: &mut Context<Self>,
     ) {
         if self.mode.is_folding() {
@@ -2260,7 +2260,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         if let Some(rules) = self.mode.language_config() {
             if self.mode.is_smart_indent()
                 && M::editing_syntax_context(self, offset)
-                    == crate::ui::headless::input::SyntaxContext::Code
+                    == crate::headless::input::SyntaxContext::Code
             {
                 let line_before: String = self
                     .text
@@ -2452,8 +2452,7 @@ impl<M: InputModeKind> InputBaseState<M> {
                         .contains_closer(cursor, index, close.len());
                 if !generated
                     && not_in.contains(&context)
-                    && !(context == crate::ui::headless::input::SyntaxContext::String
-                        && open == close)
+                    && !(context == crate::headless::input::SyntaxContext::String && open == close)
                 {
                     continue;
                 }
@@ -2693,7 +2692,7 @@ impl<M: InputModeKind> InputBaseState<M> {
                     if let Some(rules) = self.mode.language_config() {
                         if self.mode.is_smart_indent()
                             && M::editing_syntax_context(self, self.cursor())
-                                == crate::ui::headless::input::SyntaxContext::Code
+                                == crate::headless::input::SyntaxContext::Code
                         {
                             let off = self.cursor();
                             let is_pair = rules.brackets.iter().any(|p| {
@@ -2832,7 +2831,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         if self.disabled {
             return;
         }
-        if crate::ui::headless::global_state::GlobalState::is_in_deferred_context(cx) {
+        if crate::headless::global_state::GlobalState::is_in_deferred_context(cx) {
             return;
         }
 
@@ -3042,7 +3041,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         // A tap asks for the virtual keyboard. Focus alone does not when it
         // moves from another input, or stays here, after the user hid it.
         if event.button == MouseButton::Left
-            && crate::ui::headless::global_state::GlobalState::is_touch_press(cx)
+            && crate::headless::global_state::GlobalState::is_touch_press(cx)
             && !self.disabled
             && !self.readonly
         {
@@ -3058,7 +3057,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         }
         // Input has its own text selection; suppress the window-level text
         // selection (Root) so it does not start a drag from here.
-        crate::ui::headless::global_state::GlobalState::suppress_text_selection(cx);
+        crate::headless::global_state::GlobalState::suppress_text_selection(cx);
 
         // Clear inline completion on any mouse interaction
         M::clear_inline_completion(self, cx);
@@ -3100,7 +3099,7 @@ impl<M: InputModeKind> InputBaseState<M> {
             self.select_word(offset, window, cx);
             // A double tap is touch's other way to select a word, and it
             // gets the handles and the menu like a long press does.
-            if crate::ui::headless::global_state::GlobalState::is_touch_press(cx) {
+            if crate::headless::global_state::GlobalState::is_touch_press(cx) {
                 self.keep_touch_selection(cx);
             }
             return;
@@ -3237,7 +3236,7 @@ impl<M: InputModeKind> InputBaseState<M> {
             .last_layout
             .as_ref()
             .map_or(window_line_height, |layout| layout.line_height);
-        crate::ui::headless::event::wheel_pixels(event.delta, line_height, self.input_bounds.size)
+        crate::headless::event::wheel_pixels(event.delta, line_height, self.input_bounds.size)
     }
 
     pub(super) fn on_scroll_wheel(
@@ -3255,7 +3254,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         let takes = match captured {
             Some(takes) => takes,
             None => {
-                crate::ui::headless::scroll_bounce::observe_scroll(
+                crate::headless::scroll_bounce::observe_scroll(
                     event,
                     gpui::DispatchPhase::Capture,
                     window,
@@ -3274,7 +3273,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         }
 
         if captured.is_none() {
-            start |= crate::ui::headless::scroll_bounce::take_scroll_start(event, window, cx);
+            start |= crate::headless::scroll_bounce::take_scroll_start(event, window, cx);
         }
         // Clear after fallback observation: this handler now applies the
         // original phase and delta, including a terminal on input padding.
@@ -3397,7 +3396,7 @@ impl<M: InputModeKind> InputBaseState<M> {
     pub(super) fn holds_scroll(
         &self,
         event: &ScrollEvent,
-        now: crate::ui::headless::overscroll::Instant,
+        now: crate::headless::overscroll::Instant,
     ) -> bool {
         event.touch_phase != gpui::TouchPhase::Started
             && ((self.wheel_hold.is_current() && self.overscroll.is_dragging())
@@ -3416,7 +3415,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         event: &ScrollEvent,
         delta: Point<Pixels>,
         claimed_around: bool,
-        now: crate::ui::headless::overscroll::Instant,
+        now: crate::headless::overscroll::Instant,
         cx: &App,
     ) -> bool {
         if self.overscroll.offset() != 0. || self.holds_scroll(event, now) {
@@ -3753,7 +3752,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         let target = self.paste_target();
         cx.spawn_in(window, async move |this, cx| match read.await {
             Ok(Some(clipboard)) => {
-                crate::ui::headless::input::update_in_task_window(&this, cx, |this, window, cx| {
+                crate::headless::input::update_in_task_window(&this, cx, |this, window, cx| {
                     // The read can sit behind a permission prompt for as
                     // long as the user likes. If they edited, moved the
                     // caret or left the input meanwhile, the paste would
@@ -6281,7 +6280,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         // layout and paint, and both happen after this call in the same frame.
         self.editor_style = self
             .projected_editor_style
-            .resolved(&crate::ui::headless::theme::Theme::global(cx).tokens);
+            .resolved(&crate::headless::theme::Theme::global(cx).tokens);
         let entity = cx.entity();
         let expose_full_text = self.exposes_full_accessibility_text();
         let exposed_text = self
@@ -6317,7 +6316,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         // A single-line editor inside a select root is that root's control:
         // it takes the combo box role, expanded state and activation. An
         // editor with a list of its own already is a combo box and keeps it.
-        let trigger = crate::ui::headless::select::editable_trigger()
+        let trigger = crate::headless::select::editable_trigger()
             .filter(|trigger| {
                 !trigger.disabled()
                     && self.is_editable()
@@ -6564,7 +6563,7 @@ impl<M: InputModeKind> InputBaseState<M> {
 }
 
 /// Methods that only a single-line input offers.
-impl InputBaseState<crate::ui::headless::input::InputMode> {
+impl InputBaseState<crate::headless::input::InputMode> {
     /// Create a single-line text input state.
     pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         Self::new_in_mode(window, cx)
@@ -6703,7 +6702,7 @@ impl InputBaseState<crate::ui::headless::input::InputMode> {
 
 /// Methods shared by the two multi-line modes, and reachable on neither a
 /// single-line input nor anything else.
-impl<M: crate::ui::headless::input::MultiLineMode> InputBaseState<M> {
+impl<M: crate::headless::input::MultiLineMode> InputBaseState<M> {
     /// Set whether text taller than the input stretches past its top and
     /// bottom and springs back when precise trackpad or Magic Mouse scrolling
     /// or its momentum runs into an end. Ordinary line-wheel scrolling does
@@ -6874,7 +6873,7 @@ impl<M: crate::ui::headless::input::MultiLineMode> InputBaseState<M> {
 }
 
 /// Methods that only ordinary multi-line text offers.
-impl InputBaseState<crate::ui::headless::input::TextareaMode> {
+impl InputBaseState<crate::headless::input::TextareaMode> {
     /// Create a multi-line text state.
     ///
     /// Being multi-line is carried by the mode, not by the layout, so the
@@ -6937,7 +6936,7 @@ impl InputBaseState<crate::ui::headless::input::TextareaMode> {
 }
 
 /// Methods that only a source-code editor offers.
-impl InputBaseState<crate::ui::headless::input::EditorMode> {
+impl InputBaseState<crate::headless::input::EditorMode> {
     /// Create a source-code editor state.
     ///
     /// Default options: line numbers on, tab size 2 with soft tabs, indent
@@ -7086,7 +7085,7 @@ impl InputBaseState<crate::ui::headless::input::EditorMode> {
     }
 
     /// The fold candidates, as reported by the highlighter.
-    pub fn fold_candidates(&self) -> &[crate::ui::headless::input::FoldRange] {
+    pub fn fold_candidates(&self) -> &[crate::headless::input::FoldRange] {
         self.display_map.fold_candidates()
     }
 

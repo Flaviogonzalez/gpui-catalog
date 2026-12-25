@@ -1,13 +1,11 @@
 use gpui::{App, ElementId, Entity, Focusable as _, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, time_field},
     styles::{colors::ColorStyled as _, part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::time_field::{
-    HourCycle, TimeFieldEvent, TimeFieldState, TimePrecision,
-};
+pub use crate::headless::time_field::{HourCycle, TimeFieldEvent, TimeFieldState, TimePrecision};
 
 /// Campo de hora. Las flechas cambian la parte elegida y pasan de una a otra.
 #[derive(IntoElement)]

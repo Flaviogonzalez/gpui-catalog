@@ -8,7 +8,7 @@ use super::{
     icon::{Icon, IconName},
     progress::Progress,
 };
-use crate::ui::{
+use crate::{
     headless::{
         input::Input,
         questionnaire::{QuestionnaireChoiceControl, QuestionnaireValidationError},
@@ -18,7 +18,7 @@ use crate::ui::{
     styles::{colors::ColorStyled as _, part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::questionnaire::{
+pub use crate::headless::questionnaire::{
     QuestionnaireChoiceDefinition, QuestionnaireEvent, QuestionnaireInputDefinition,
     QuestionnaireItemDefinition, QuestionnaireState, QuestionnaireSubmission,
 };
@@ -209,7 +209,7 @@ impl RenderOnce for Questionnaire {
             .id(id)
             .track_focus(state.focus_handle())
             .on_key_down(move |event, window, cx| {
-                crate::ui::headless::questionnaire::handle_key_down(&keys, event, window, cx);
+                crate::headless::questionnaire::handle_key_down(&keys, event, window, cx);
             })
             .flex()
             .flex_col()

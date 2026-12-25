@@ -10,8 +10,8 @@ use html5ever::tendril::TendrilSink;
 use html5ever::{LocalName, ParseOpts, local_name, parse_document};
 use markup5ever_rcdom::{Node, NodeData, RcDom};
 
-use crate::ui::headless::text::document::ParsedDocument;
-use crate::ui::headless::text::node::{
+use crate::headless::text::document::ParsedDocument;
+use crate::headless::text::node::{
     self, BlockNode, CodeBlock, ImageNode, InlineNode, LinkMark, NodeContext, Paragraph, Span,
     Table, TableRow, TextMark, VerticalAlign,
 };

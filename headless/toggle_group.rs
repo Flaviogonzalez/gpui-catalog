@@ -8,7 +8,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::styled::StyledExt as _;
+use crate::headless::styled::StyledExt as _;
 
 /// An unstyled container for a set of toggle elements.
 #[derive(IntoElement)]

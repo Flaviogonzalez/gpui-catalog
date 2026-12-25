@@ -17,7 +17,7 @@
 use gpui::{Context, LongPressEvent, Pixels, Point, TouchPhase, Window, point};
 
 use super::{InputBaseState, InputModeKind};
-use crate::ui::headless::touch_selection::{
+use crate::headless::touch_selection::{
     EdgeDrag, SelectionEdge, TouchSelectionSnapshot, caret_in_view, caret_line_box,
 };
 
@@ -178,7 +178,7 @@ impl<M: InputModeKind> InputBaseState<M> {
                 }
                 // The input selects on its own; keep the window text selection
                 // from starting a drag under it.
-                crate::ui::headless::global_state::GlobalState::suppress_text_selection(cx);
+                crate::headless::global_state::GlobalState::suppress_text_selection(cx);
                 self.undo_manager.break_transaction_coalescing();
                 M::clear_inline_completion(self, cx);
                 self.touch_selection = TouchSelection::default();
@@ -261,10 +261,8 @@ impl<M: InputModeKind> InputBaseState<M> {
             return;
         }
         self.auto_scroll.last_drag_position = Some(position);
-        let delta = crate::ui::headless::auto_scroll::AutoScroll::compute_delta(
-            position.y,
-            self.input_bounds,
-        );
+        let delta =
+            crate::headless::auto_scroll::AutoScroll::compute_delta(position.y, self.input_bounds);
         // Input's ScrollHandle uses negative-y-is-down; negate the positive-towards-bottom delta.
         let scroll_delta = delta.map(|delta| -delta);
         self.auto_scroll.set(scroll_delta, cx, |delta, state, cx| {

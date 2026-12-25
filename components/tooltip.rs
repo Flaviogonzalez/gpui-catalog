@@ -1,6 +1,6 @@
 use gpui::{AnyView, App, Context, SharedString, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::tooltip,
     styles::{colors::ColorStyled as _, surface::popup, tokens::Theme},
 };

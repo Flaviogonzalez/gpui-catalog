@@ -6,7 +6,7 @@ use ropey::Rope;
 use std::ops::Range;
 use std::time::Duration;
 
-use crate::ui::headless::input::{EditorMode, InputBaseState, Lsp, RopeExt};
+use crate::headless::input::{EditorMode, InputBaseState, Lsp, RopeExt};
 
 /// Maximum number of document colors accepted from a single provider response.
 const MAX_DOCUMENT_COLORS: usize = 10_000;

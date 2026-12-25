@@ -8,7 +8,7 @@ use gpui::{
     SharedString, StyleRefinement, Styled, Window, prelude::FluentBuilder as _,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     actions::{Cancel, Confirm, SelectDown, SelectUp},
     select::Select,
     styled::StyledExt as _,

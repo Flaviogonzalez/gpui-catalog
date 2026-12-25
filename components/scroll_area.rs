@@ -2,7 +2,7 @@ use gpui::{
     AnyElement, App, Axis, ElementId, ScrollHandle, StyleRefinement, Window, div, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         scrollbar::{Scrollbar, ScrollbarAxis, ScrollbarHandle, ScrollbarMode},
         styled::StyledExt as _,

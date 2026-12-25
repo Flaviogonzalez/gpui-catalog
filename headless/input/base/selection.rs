@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::InputModeKind;
+use crate::headless::input::InputModeKind;
 use std::ops::Range;
 
 use gpui::{Context, Window};
@@ -7,7 +7,7 @@ use ropey::Rope;
 use sum_tree::Bias;
 
 use super::{InputBaseState, RopeExt as _, cursor::CursorSelection};
-use crate::ui::headless::text_boundary::word_range_from_chars;
+use crate::headless::text_boundary::word_range_from_chars;
 
 /// Unique identifier for a cursor/selection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, PartialOrd, Ord)]

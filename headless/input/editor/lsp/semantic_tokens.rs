@@ -7,9 +7,7 @@ use lsp_types::{Position, SemanticTokens, SemanticTokensLegend};
 use ropey::Rope;
 use std::time::Duration;
 
-use crate::ui::headless::input::{
-    EditorMode, HighlightStyleResolver, InputBaseState, Lsp, RopeExt,
-};
+use crate::headless::input::{EditorMode, HighlightStyleResolver, InputBaseState, Lsp, RopeExt};
 
 /// A provider of semantic highlighting tokens, layered on top of the
 /// built-in tree-sitter [`SyntaxHighlighter`](crate::highlighter::SyntaxHighlighter).

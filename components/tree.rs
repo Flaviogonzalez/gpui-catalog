@@ -1,12 +1,12 @@
 use gpui::{App, Entity, StyleRefinement, Window, div, prelude::*, px};
 
 use super::icon::{Icon, IconName};
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, tree},
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::tree::{TreeEvent, TreeItem, TreeState};
+pub use crate::headless::tree::{TreeEvent, TreeItem, TreeState};
 
 /// Árbol con carpetas. Se recorre con las flechas.
 #[derive(IntoElement)]

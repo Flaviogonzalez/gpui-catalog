@@ -3,7 +3,7 @@ use gpui::{
     App, Background, Bounds, Corners, PaintQuad, Pixels, Point, Size, Window, fill, point, px,
 };
 
-use crate::ui::headless::plot::{
+use crate::headless::plot::{
     label::{PlotLabel, TEXT_GAP, TEXT_HEIGHT, TEXT_SIZE, Text},
     origin_point,
 };

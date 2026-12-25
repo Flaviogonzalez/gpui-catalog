@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _,
     radio_group::{ChangeHandler, RadioEntry, RadioRegistry},
     state_style::StateStyle,
@@ -111,7 +111,7 @@ impl Radio {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.checked.then_some(&self.semantic_styles.checked),
@@ -254,7 +254,7 @@ impl RenderOnce for Radio {
             .when_some(
                 (!disabled && !checked).then_some(on_change).flatten(),
                 |this, on_change| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| {
                             on_change(!checked, event, window, cx);
                         })

@@ -9,7 +9,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{layout_direction::LayoutDirection, styled::StyledExt as _};
+use crate::headless::{layout_direction::LayoutDirection, styled::StyledExt as _};
 
 /// An unstyled container that groups a set of controls and owns roving
 /// keyboard focus among them.

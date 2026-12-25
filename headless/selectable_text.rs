@@ -9,7 +9,7 @@ use gpui::{
     SharedString, StyledText, Subscription, TextStyleRefinement, Window, transparent_black,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     text::RevealHandlerFn, text_selection::TextSelectionHandle,
     text_selection::TextSelectionRegistration, text_selection::TextSelectionRun,
 };
@@ -334,7 +334,7 @@ impl Element for SelectableText {
             window.refresh();
         }
         let color = self.selection_color.unwrap_or_else(|| {
-            crate::ui::headless::theme::Theme::global(cx)
+            crate::headless::theme::Theme::global(cx)
                 .tokens
                 .colors
                 .selection

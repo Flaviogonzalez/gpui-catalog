@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::{a11y_disabled::A11yDisabledExt as _, input::InputState};
+use crate::headless::{a11y_disabled::A11yDisabledExt as _, input::InputState};
 use std::rc::Rc;
 
 use gpui::{
@@ -13,7 +13,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     actions::{Cancel, Confirm},
     input::InputEvent,
     slider::{SliderEvent, SliderState},
@@ -782,7 +782,7 @@ impl RenderOnce for ColorSwatch {
             .when_some(
                 (!disabled).then_some(self.on_click).flatten(),
                 |this, on_click| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| on_click(color, event, window, cx))
                 },
             )

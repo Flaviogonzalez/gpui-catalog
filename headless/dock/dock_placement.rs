@@ -9,7 +9,7 @@
 
 use gpui::{Bounds, Pixels, Point, Size, px, size};
 
-use crate::ui::headless::resizable::PANEL_MIN_SIZE;
+use crate::headless::resizable::PANEL_MIN_SIZE;
 
 use super::state::DockPlacement;
 

@@ -2,7 +2,7 @@ use std::rc::Rc;
 
 use gpui::{AnyElement, App, ElementId, SharedString, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, tabs},
     styles::{
         colors::ColorStyled as _,

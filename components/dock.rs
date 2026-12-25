@@ -10,7 +10,7 @@ use super::{
     icon::{Icon, IconName},
     resizable,
 };
-use crate::ui::{
+use crate::{
     headless::{
         dock::{
             self, DockAreaRenderer, DockContext, DragPanel, DropIndicator, TabGroupContext,
@@ -21,7 +21,7 @@ use crate::ui::{
     styles::{colors::ColorStyled as _, tokens::Theme},
 };
 
-pub use crate::ui::headless::dock::{
+pub use crate::headless::dock::{
     DockArea, DockAreaState, DockEvent, DockLayout, DockPlacement, Panel, PanelEvent, PanelView,
 };
 

@@ -60,12 +60,12 @@ macro_rules! part {
             }
         }
 
-        $crate::ui::styles::part::styled!($name);
-        $crate::ui::styles::part::parent!($name);
+        $crate::styles::part::styled!($name);
+        $crate::styles::part::parent!($name);
 
         impl gpui::RenderOnce for $name {
             fn render(self, _: &mut gpui::Window, cx: &mut gpui::App) -> impl gpui::IntoElement {
-                use $crate::ui::headless::styled::StyledExt as _;
+                use $crate::headless::styled::StyledExt as _;
                 let $cx: &gpui::App = cx;
                 let $base = gpui::div();
                 $build.refine_style(&self.style).children(self.children)

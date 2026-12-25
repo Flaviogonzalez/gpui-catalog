@@ -10,7 +10,7 @@ use std::ops::Range;
 
 use gpui::Hsla;
 
-use crate::ui::headless::input::Spacer;
+use crate::headless::input::Spacer;
 
 /// Blank rows standing together between two fold rows.
 #[derive(Debug, Clone, PartialEq)]

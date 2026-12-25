@@ -3,7 +3,7 @@ use std::time::Duration;
 use gpui::{Modifiers, TestAppContext, div, prelude::*, px};
 
 use super::{Log, cell, center, click, click_at, click_outside, mark, press, set, settle, stage};
-use crate::ui::components::{
+use crate::components::{
     alert_dialog::{AlertDialog, DialogHandle},
     button::Button,
     hover_card::HoverCard,

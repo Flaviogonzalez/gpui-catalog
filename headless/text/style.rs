@@ -3,7 +3,7 @@ use std::{collections::HashMap, sync::Arc};
 
 use gpui::{HighlightStyle, Hsla, Rems, SharedString, StyleRefinement, rems};
 
-use crate::ui::headless::theme_tokens::ColorTokens;
+use crate::headless::theme_tokens::ColorTokens;
 
 /// TextViewStyle used to customize the style for [`super::TextView`].
 ///
@@ -84,10 +84,10 @@ impl Default for TextViewStyle {
 
 impl TextViewStyle {
     /// Derives rich-text colors from Base semantic theme tokens.
-    pub fn from_theme(theme: &crate::ui::headless::theme::Theme) -> Self {
+    pub fn from_theme(theme: &crate::headless::theme::Theme) -> Self {
         Self::from_colors(
             &theme.tokens.colors,
-            theme.appearance == crate::ui::headless::theme::ThemeAppearance::Dark,
+            theme.appearance == crate::headless::theme::ThemeAppearance::Dark,
         )
     }
 

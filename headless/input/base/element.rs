@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::{
+use crate::headless::input::{
     DiagnosticColors, DiagnosticEntry, DiagnosticSeverity, DiagnosticTag, DisplayMap,
     EditorLineNumberRenderer, FoldRange, InputExtras as _, InputModeKind, OverviewRulerLane,
 };
@@ -22,7 +22,7 @@ use smallvec::SmallVec;
 use std::{collections::BTreeSet, ops::Range, rc::Rc, time::Duration};
 use web_time::Instant;
 
-use crate::ui::headless::{
+use crate::headless::{
     geometry::Side,
     input::{
         RopeExt as _,
@@ -286,7 +286,7 @@ impl<M: InputModeKind> InputBaseState<M> {
         let row = ((scroll_top / line_height).floor() as usize).min(row_count - 1);
         let point = self
             .display_map
-            .display_pos_to_buffer_pos(crate::ui::headless::input::DisplayPoint::new(row, 0));
+            .display_pos_to_buffer_pos(crate::headless::input::DisplayPoint::new(row, 0));
         Some(ScrollAnchor {
             line: point.line,
             offset: self.text.line_start_offset(point.line) + point.col,
@@ -663,9 +663,9 @@ impl<M: InputModeKind> Element for EditorScrollbar<M> {
                 content_height_f64: snapshot.scroll_height_f64 + padding_y_f64,
                 scroll_y_f64: snapshot.scroll_y_f64,
                 axis: if snapshot.soft_wrap {
-                    crate::ui::headless::scrollbar::ScrollbarAxis::Vertical
+                    crate::headless::scrollbar::ScrollbarAxis::Vertical
                 } else {
-                    crate::ui::headless::scrollbar::ScrollbarAxis::Both
+                    crate::headless::scrollbar::ScrollbarAxis::Both
                 },
                 placement: snapshot.placement,
             };
@@ -1318,20 +1318,19 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
             let state = self.state.clone();
             let hitbox = hitbox.id;
             move |event: &gpui::ScrollEvent, phase, window, cx| {
-                crate::ui::headless::scroll_bounce::observe_scroll(event, phase, window, cx);
+                crate::headless::scroll_bounce::observe_scroll(event, phase, window, cx);
                 if phase.bubble() {
                     // All surrounding capture consumers have now checked
                     // the claim. Finish it before a token or fold child can
                     // stop bubble ahead of the input's normal scroll handler.
                     if let Some(start) =
-                        crate::ui::headless::scroll_bounce::take_scroll(hitbox, event, cx)
+                        crate::headless::scroll_bounce::take_scroll(hitbox, event, cx)
                     {
                         state.update(cx, |state, _| state.wheel_start = start);
                     }
                     return;
                 }
-                let start =
-                    crate::ui::headless::scroll_bounce::scroll_start_pending(event, window, cx);
+                let start = crate::headless::scroll_bounce::scroll_start_pending(event, window, cx);
                 state.update(cx, |state, cx| {
                     state.begin_scroll(event, cx);
                     state.wheel_taken = None;
@@ -1342,7 +1341,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                 }
                 let now = cx.background_executor().now();
                 let claimed_around =
-                    crate::ui::headless::scroll_bounce::claimed_around(hitbox, window, cx);
+                    crate::headless::scroll_bounce::claimed_around(hitbox, window, cx);
                 let (takes, held) = state.update(cx, |state, cx| {
                     let delta = state.wheel_pixels(event, window.line_height());
                     (
@@ -1351,7 +1350,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                     )
                 });
                 let takes = takes
-                    && crate::ui::headless::scroll_bounce::claim_scroll(
+                    && crate::headless::scroll_bounce::claim_scroll(
                         hitbox, None, held, event, window, cx,
                     );
                 state.update(cx, |state, _| {
@@ -1365,7 +1364,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
         // events are later told apart from a mouse's.
         window.on_mouse_event(move |event: &TouchDragEvent, phase, _, cx| {
             if phase.capture() && event.phase == TouchPhase::Started {
-                crate::ui::headless::global_state::GlobalState::note_touch(cx);
+                crate::headless::global_state::GlobalState::note_touch(cx);
             }
         });
 
@@ -3159,7 +3158,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
         runs: &[TextRun],
         window: &mut Window,
     ) -> Vec<LineLayout> {
-        use crate::ui::headless::input::display_map::{InlineFragment, InputLine};
+        use crate::headless::input::display_map::{InlineFragment, InputLine};
         let spans = state.token_spans();
         let cache = state
             .token_layout_cache
@@ -3469,7 +3468,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
             return vec![line_layout];
         }
 
-        use crate::ui::headless::input::display_map::{InlineFragment, InputLine};
+        use crate::headless::input::display_map::{InlineFragment, InputLine};
 
         let mut lines = Vec::with_capacity(last_layout.visible_buffer_lines.len());
         // run_offset tracks position in the runs vec coordinate space (only visible line bytes).
@@ -3682,7 +3681,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
         whitespace_indicators: Option<WhitespaceIndicators>,
         window: &mut Window,
     ) -> Option<LineLayout> {
-        use crate::ui::headless::input::display_map::InputLine;
+        use crate::headless::input::display_map::InputLine;
 
         let slice = display_text.slice_line(line.buffer_line);
         if slice.len() < WINDOWED_LINE_MIN_BYTES {
@@ -3780,7 +3779,7 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                     state.editor_style.diagnostics,
                 );
                 let misspelled: Vec<_> = (state.misspellings_shown(cx).into_iter())
-                    .map(|range| crate::ui::headless::input::TextDecoration::new(range, style))
+                    .map(|range| crate::headless::input::TextDecoration::new(range, style))
                     .collect();
                 return (!state.masked)
                     .then(|| {
@@ -3945,7 +3944,7 @@ pub(super) struct PrepaintState {
     range_decoration_frames: Vec<(Path, Hsla)>,
     gutter_decorations: Vec<PaintQuad>,
     hover_definition_hitbox: Option<Hitbox>,
-    indent_guides_path: Option<crate::ui::headless::input::indent::IndentGuidePaths>,
+    indent_guides_path: Option<crate::headless::input::indent::IndentGuidePaths>,
     /// The whole input, for deciding whether a long press started in it.
     hitbox: Hitbox,
     bounds: Bounds<Pixels>,

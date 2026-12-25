@@ -3,8 +3,8 @@
 
 //! Boundary displacement only: the list keeps its clamped logical position.
 
-use crate::ui::headless::overscroll::Overscroll;
-use crate::ui::headless::{event::OngoingScrollExt as _, scrollbar::ScrollbarHandle};
+use crate::headless::overscroll::Overscroll;
+use crate::headless::{event::OngoingScrollExt as _, scrollbar::ScrollbarHandle};
 use gpui::{
     AnyElement, App, Bounds, ContentMask, DispatchPhase, Element, ElementId, EntityId, Global,
     GlobalElementId, Hitbox, HitboxBehavior, HitboxId, InspectorElementId, IntoElement, LayoutId,
@@ -165,7 +165,7 @@ impl ScrollBounce {
         child: impl IntoElement,
     ) -> Self {
         let key = (handle as &dyn std::any::Any)
-            .downcast_ref::<crate::ui::headless::virtual_list::VirtualListScrollHandle>()
+            .downcast_ref::<crate::headless::virtual_list::VirtualListScrollHandle>()
             .map(|handle| handle.scroll_key());
         Self {
             id: id.into(),
@@ -771,7 +771,7 @@ impl Element for ScrollBounce {
                 let takes = takes_wheel(
                     &state,
                     event,
-                    crate::ui::headless::event::wheel_pixels(
+                    crate::headless::event::wheel_pixels(
                         event.delta,
                         window.line_height(),
                         bounds.size,
@@ -941,8 +941,8 @@ impl Element for ScrollBounce {
                 }
             });
         }
-        if let Some(axis) = crate::ui::headless::reveal_tab_focus::scroll_axes(&mut self.child) {
-            crate::ui::headless::reveal_tab_focus::viewport(window, self.handle.clone(), axis);
+        if let Some(axis) = crate::headless::reveal_tab_focus::scroll_axes(&mut self.child) {
+            crate::headless::reveal_tab_focus::viewport(window, self.handle.clone(), axis);
         }
         window.with_content_mask(Some(ContentMask { bounds }), |window| {
             self.child.paint(window, cx)
@@ -962,7 +962,7 @@ impl Element for ScrollBounce {
                 let Some(start) = take_scroll(hitbox, event, cx) else {
                     return;
                 };
-                let mut delta = crate::ui::headless::event::wheel_pixels(
+                let mut delta = crate::headless::event::wheel_pixels(
                     event.delta,
                     window.line_height(),
                     bounds.size,

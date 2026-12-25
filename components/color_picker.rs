@@ -4,7 +4,7 @@ use gpui::{
 };
 
 use super::slider::Slider;
-use crate::ui::{
+use crate::{
     headless::{
         color_picker::{self, ColorSwatch},
         input::Input,
@@ -19,7 +19,7 @@ use crate::ui::{
     },
 };
 
-pub use crate::ui::headless::color_picker::{ColorPickerEvent, ColorPickerState};
+pub use crate::headless::color_picker::{ColorPickerEvent, ColorPickerState};
 
 /// Campo para elegir un color: muestras, matiz, saturación, luz, opacidad y hexadecimal.
 #[derive(IntoElement)]

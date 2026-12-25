@@ -16,7 +16,7 @@
 //! editor gets one run per line (a line keeps its line break), without character positions:
 //! its layout covers only the visible, possibly wrapped, lines.
 use super::{InputBaseState, kind::InputModeKind};
-use crate::ui::headless::input::{Rope, RopeExt as _};
+use crate::headless::input::{Rope, RopeExt as _};
 use gpui::{Bounds, Pixels, Window, accesskit};
 use std::rc::Rc;
 use sum_tree::Bias;

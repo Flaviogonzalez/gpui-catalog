@@ -12,7 +12,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, layout_direction::LayoutDirection,
     state_style::StateStyle, styled::StyledExt as _,
 };
@@ -100,7 +100,7 @@ impl Tab {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.selected.then_some(&self.semantic_styles.selected),
@@ -213,7 +213,7 @@ impl RenderOnce for Tab {
             .when_some(
                 (!disabled).then_some(self.on_click).flatten(),
                 |this, on_click| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| on_click(event, window, cx))
                 },
             )

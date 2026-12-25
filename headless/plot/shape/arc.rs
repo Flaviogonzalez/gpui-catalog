@@ -5,7 +5,7 @@ use std::{f32::consts::PI, fmt::Debug};
 
 use gpui::{Background, Bounds, Path, PathBuilder, Pixels, Point, Window, point, px};
 
-use crate::ui::headless::plot::{PathCache, ShapeKey};
+use crate::headless::plot::{PathCache, ShapeKey};
 
 const EPSILON: f32 = 1e-12;
 const HALF_PI: f32 = PI / 2.;

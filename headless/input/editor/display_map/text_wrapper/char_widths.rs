@@ -18,7 +18,7 @@ use std::{
 use gpui::{Pixels, px};
 
 use super::monospace::{MonospaceWidths, TABLE_CHARS, is_printable_ascii};
-use crate::ui::headless::input::tab_stops::next_tab_stop;
+use crate::headless::input::tab_stops::next_tab_stop;
 
 /// Capacity, in entries, above which a wrap pass releases the line buffers.
 const MAX_RETAINED_ENTRIES: usize = 64 * 1024;

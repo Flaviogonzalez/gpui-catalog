@@ -16,7 +16,7 @@ use gpui::{
     Task, Window, prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     async_util::{Receiver, Sender, unbounded},
     auto_scroll::AutoScroll,
     element_ext::ElementExt,
@@ -1342,9 +1342,9 @@ impl TextViewState {
     }
 }
 
-pub(crate) use crate::ui::headless::text_selection::ParagraphRows;
+pub(crate) use crate::headless::text_selection::ParagraphRows;
 
-impl crate::ui::headless::global_state::GlobalState {
+impl crate::headless::global_state::GlobalState {
     pub(crate) fn text_view_state(&self) -> Option<gpui::Entity<TextViewState>> {
         self.text_view_state_stack
             .borrow()

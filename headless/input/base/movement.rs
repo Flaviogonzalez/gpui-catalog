@@ -1,9 +1,9 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::InputModeKind;
+use crate::headless::input::InputModeKind;
 use gpui::{App, Context, Pixels, Point, Window};
 use sum_tree::Bias;
 
-use crate::ui::headless::input::{
+use crate::headless::input::{
     InputBaseState, MoveDown, MoveEnd, MoveHome, MoveLeft, MovePageDown, MovePageUp, MoveRight,
     MoveToEnd, MoveToNextWord, MoveToPreviousWord, MoveToStart, MoveUp, RopeExt as _,
     cursor::CursorSelection,
@@ -326,7 +326,7 @@ impl<M: InputModeKind> InputBaseState<M> {
     /// repeated arrow moving across a run boundary instead of bouncing back.
     /// Source code stays left to right in any layout direction.
     pub(super) fn arrows_mirrored(&self, cx: &App) -> bool {
-        crate::ui::headless::layout_direction::LayoutDirection::global(cx).is_rtl()
+        crate::headless::layout_direction::LayoutDirection::global(cx).is_rtl()
             && !self.is_code_editor()
             && self.line_is_rtl_at(self.active_selection().cursor_offset())
     }

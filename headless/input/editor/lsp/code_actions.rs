@@ -4,7 +4,7 @@ use gpui::{App, Context, Entity, SharedString, Task, Window};
 use lsp_types::CodeAction;
 use std::ops::Range;
 
-use crate::ui::headless::input::{EditorMode, EditorState, InputBaseState, ToggleCodeActions};
+use crate::headless::input::{EditorMode, EditorState, InputBaseState, ToggleCodeActions};
 
 pub trait CodeActionProvider {
     /// The id for this CodeAction.
@@ -88,7 +88,7 @@ impl InputBaseState<EditorMode> {
                 })?;
                 return Ok(());
             }
-            crate::ui::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
+            crate::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
                 if !editor.focus_handle.is_focused(window) {
                     return;
                 }

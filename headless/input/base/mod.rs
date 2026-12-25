@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, state_style::StateStyle, styled::StyledExt as _,
 };
 use gpui::{
@@ -15,7 +15,7 @@ use gpui::{
 /// breaking the menu builders.
 ///
 /// ```
-/// use crate::ui::headless::input::InputContextMenuCapabilities;
+/// use crate::headless::input::InputContextMenuCapabilities;
 ///
 /// let capabilities = InputContextMenuCapabilities::new()
 ///     .code_editor(true)
@@ -135,7 +135,7 @@ pub struct InputBase {
     focused: bool,
     disabled: bool,
     has_semantic_owner: bool,
-    role: crate::ui::headless::styled::RoleOverride,
+    role: crate::headless::styled::RoleOverride,
 }
 
 impl InputBase {
@@ -148,10 +148,10 @@ impl InputBase {
             focused: false,
             disabled: false,
             has_semantic_owner: false,
-            role: crate::ui::headless::styled::RoleOverride::Implicit,
+            role: crate::headless::styled::RoleOverride::Implicit,
         }
     }
-    pub fn role(mut self, role: impl Into<crate::ui::headless::styled::RoleOverride>) -> Self {
+    pub fn role(mut self, role: impl Into<crate::headless::styled::RoleOverride>) -> Self {
         self.role = role.into();
         self
     }
@@ -207,13 +207,13 @@ impl InputBase {
 
     fn resolved_role(&self) -> Option<Role> {
         match self.role {
-            crate::ui::headless::styled::RoleOverride::Implicit if self.has_semantic_owner => None,
+            crate::headless::styled::RoleOverride::Implicit if self.has_semantic_owner => None,
             role => role.resolve(|| Role::TextInput),
         }
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.focused.then_some(&self.semantic_styles.focused),

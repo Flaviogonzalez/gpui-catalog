@@ -1,10 +1,18 @@
+#[path = "../../components/mod.rs"]
+mod components;
+#[path = "../../headless/mod.rs"]
+mod headless;
+mod registry;
+#[path = "../../styles/mod.rs"]
+mod styles;
 #[cfg(test)]
 mod tests;
-#[path = "../../mod.rs"]
-mod ui;
+#[path = "../../themes/mod.rs"]
+mod themes;
 
 use gpui::{Context, Entity, Window, WindowOptions, div, prelude::*, px};
-use ui::{
+
+use crate::{
     components::{
         button::{Button, ButtonSize, ButtonVariant},
         dialog::{
@@ -169,7 +177,7 @@ impl Render for Gallery {
 
 fn main() {
     gpui_platform::application().run(|cx| {
-        ui::init(cx);
+        registry::init(cx);
         cx.open_window(WindowOptions::default(), |window, cx| {
             let view = cx.new(Gallery::new);
             cx.new(|cx| Root::new(view, window, cx))

@@ -11,7 +11,7 @@ use std::{collections::HashMap, ops::Range, rc::Rc};
 use gpui::{Font, Pixels, ShapedLine, SharedString, TextRun, Window, px};
 use ropey::RopeSlice;
 
-use crate::ui::headless::input::display_map::{CellIndex, CellWidths, glyphs_on_grid};
+use crate::headless::input::display_map::{CellIndex, CellWidths, glyphs_on_grid};
 
 /// Cached line text above this many bytes is trimmed to the lines used in the latest frame.
 ///

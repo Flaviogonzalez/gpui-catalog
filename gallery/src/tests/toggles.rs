@@ -1,7 +1,7 @@
 use gpui::{TestAppContext, div, prelude::*};
 
 use super::{Log, cell, click, mark, press, set, settle, stage};
-use crate::ui::components::{
+use crate::components::{
     accordion::{Accordion, AccordionItem},
     button::Button,
     checkbox::{Checkbox, CheckboxState},

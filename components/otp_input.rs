@@ -2,12 +2,12 @@ use gpui::{
     App, Entity, Focusable as _, MouseButton, StyleRefinement, Window, div, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{otp_input, styled::StyledExt as _},
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::otp_input::{OtpEvent, OtpState};
+pub use crate::headless::otp_input::{OtpEvent, OtpState};
 
 /// Código de un solo uso, en casillas.
 #[derive(IntoElement)]

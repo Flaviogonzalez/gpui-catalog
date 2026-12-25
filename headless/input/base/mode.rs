@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::InputModeKind;
+use crate::headless::input::InputModeKind;
 use std::rc::Rc;
 use std::{cell::RefCell, ops::Range};
 
@@ -7,7 +7,7 @@ use gpui::{Context, Window};
 use ropey::Rope;
 
 use super::DisplayMap;
-use crate::ui::headless::input::{
+use crate::headless::input::{
     DiagnosticSet, EditorLanguage, InputEdit, InputHighlighter, InputHighlighterFactory,
     LanguageConfig, RopeExt as _, TabSize,
 };
@@ -126,10 +126,10 @@ impl LayoutMode {
         &self,
         text: &Rope,
         offset: usize,
-    ) -> crate::ui::headless::input::SyntaxContext {
+    ) -> crate::headless::input::SyntaxContext {
         match self {
             Self::CodeEditor { language, .. } => language.context_at(text, offset),
-            _ => crate::ui::headless::input::SyntaxContext::Code,
+            _ => crate::headless::input::SyntaxContext::Code,
         }
     }
 
@@ -291,7 +291,7 @@ impl LayoutMode {
         &mut self,
         update: HighlighterUpdate<'_>,
         window: &mut Window,
-        cx: &mut Context<crate::ui::headless::input::InputBaseState<M>>,
+        cx: &mut Context<crate::headless::input::InputBaseState<M>>,
     ) {
         match &self {
             LayoutMode::CodeEditor {
@@ -328,7 +328,7 @@ impl LayoutMode {
         &mut self,
         edits: &[(InputEdit, Rope)],
         window: &mut Window,
-        cx: &mut Context<crate::ui::headless::input::InputBaseState<M>>,
+        cx: &mut Context<crate::headless::input::InputBaseState<M>>,
     ) {
         let LayoutMode::CodeEditor {
             language,

@@ -4,7 +4,7 @@ use gpui::{
     AnyElement, App, Axis, ElementId, SharedString, StyleRefinement, Window, div, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{radio::Radio, radio_group, styled::StyledExt as _},
     styles::{
         colors::ColorStyled as _,

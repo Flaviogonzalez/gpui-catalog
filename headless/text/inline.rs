@@ -24,7 +24,7 @@ use gpui::{
     TextAlign, TextLayout, TextRun, TextStyle, Window, point, px, size,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     async_util::Sender,
     global_state::GlobalState,
     input::Selection,
@@ -769,14 +769,13 @@ impl InlineSelectionProjection {
             .filter(|index| *index <= self.text.len())?;
         let position = caret::whole_position_for_caret(&self.layout, Caret { index, affinity })?;
         Some(match self.selection_bounds {
-            Some(row) => crate::ui::headless::touch_selection::caret_line_box(
+            Some(row) => crate::headless::touch_selection::caret_line_box(
                 point(position.x, row.top()),
                 row.size.height,
             ),
-            None => crate::ui::headless::touch_selection::caret_line_box(
-                position,
-                self.layout.line_height,
-            ),
+            None => {
+                crate::headless::touch_selection::caret_line_box(position, self.layout.line_height)
+            }
         })
     }
 
@@ -1083,7 +1082,7 @@ impl Inline {
             state.link_focus.clone()
         };
         let layout = self.styled_text.layout().clone();
-        let ring = crate::ui::headless::theme::ActiveTheme::theme(cx)
+        let ring = crate::headless::theme::ActiveTheme::theme(cx)
             .tokens
             .colors
             .ring;
@@ -1113,7 +1112,7 @@ impl Inline {
             .aria_label(name)
             .track_focus(&handle)
             .focus_visible(move |style| style.border_1().border_color(ring).rounded(px(2.)))
-            .on_key_down(crate::ui::headless::actions::claim_enter)
+            .on_key_down(crate::headless::actions::claim_enter)
             // A press keeps focus on the text, for selection and copy, as
             // before links were focusable; only the keyboard focuses a link.
             .on_mouse_down(gpui::MouseButton::Left, {
@@ -1400,11 +1399,11 @@ impl Inline {
         );
         let line_height = text_layout.line_height();
         Some((
-            crate::ui::headless::touch_selection::caret_line_box(
+            crate::headless::touch_selection::caret_line_box(
                 text_layout.position_for_index(start)?,
                 line_height,
             ),
-            crate::ui::headless::touch_selection::caret_line_box(
+            crate::headless::touch_selection::caret_line_box(
                 text_layout.position_for_index(end)?,
                 line_height,
             ),
@@ -1724,7 +1723,7 @@ impl Element for Inline {
                 .text_view_state()
                 .map(|state| state.read(cx).text_view_style.selection())
                 .unwrap_or_else(|| {
-                    crate::ui::headless::theme::Theme::global(cx)
+                    crate::headless::theme::Theme::global(cx)
                         .tokens
                         .colors
                         .selection
@@ -1780,7 +1779,7 @@ impl Element for Inline {
                 }
                 adapter.register_inline(text_bounds);
                 adapter.register_text_run(
-                    crate::ui::headless::text_selection::TextSelectionRun::new(
+                    crate::headless::text_selection::TextSelectionRun::new(
                         self.text.clone(),
                         text_layout.clone(),
                         hitbox.bounds,
@@ -2126,7 +2125,7 @@ fn selection_for_multi_click(
         Ok(offset) => offset,
         // Beside the text, as past a line's end: the nearest word or line,
         // as a browser selects.
-        Err(nearest) => crate::ui::headless::text_boundary::offset_beside_text(text, nearest),
+        Err(nearest) => crate::headless::text_boundary::offset_beside_text(text, nearest),
     };
 
     match kind {
@@ -2136,8 +2135,9 @@ fn selection_for_multi_click(
         // a single Inline run here. When a paragraph embeds an inline image it
         // is split into multiple Inline runs, so triple-click only selects the
         // run on the clicked side of the image.
-        TextViewMultiClickKind::Paragraph | TextViewMultiClickKind::Line => (!text.is_empty())
-            .then(|| crate::ui::headless::text_boundary::line_range_at(text, offset)),
+        TextViewMultiClickKind::Paragraph | TextViewMultiClickKind::Line => {
+            (!text.is_empty()).then(|| crate::headless::text_boundary::line_range_at(text, offset))
+        }
     }
 }
 
@@ -2151,11 +2151,11 @@ fn range_carets(
     let caret = |index| {
         let position = text_layout.position_for_index(index)?;
         Some(match row {
-            Some(row) => crate::ui::headless::touch_selection::caret_line_box(
+            Some(row) => crate::headless::touch_selection::caret_line_box(
                 point(position.x, row.top()),
                 row.size.height,
             ),
-            None => crate::ui::headless::touch_selection::caret_line_box(
+            None => crate::headless::touch_selection::caret_line_box(
                 position,
                 text_layout.line_height(),
             ),

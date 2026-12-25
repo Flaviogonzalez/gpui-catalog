@@ -19,7 +19,7 @@ pub use state::{GridLayoutEvent, GridLayoutState};
 
 use gpui::{App, KeyBinding, actions};
 
-use crate::ui::headless::actions::Cancel;
+use crate::headless::actions::Cancel;
 
 pub(super) const CONTEXT: &str = "GridLayout";
 

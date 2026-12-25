@@ -32,11 +32,11 @@ use super::decorations::DecorationCollections;
 use super::line_decorations::LineDecorationProviders;
 use super::lsp::{ContextMenuContent, HoverDefinition, Inlay, InlineCompletion};
 use super::spacers::SpacerProvider;
-use crate::ui::headless::input::{
+use crate::headless::input::{
     GutterDecoration, HighlightStyleResolver, InputEdit, InputHighlighter, LineDecoration,
     OverviewRulerDecoration, RangeDecoration, SyntaxContext, TextDecoration,
 };
-use crate::ui::headless::input::{HoverPopoverState, Lsp};
+use crate::headless::input::{HoverPopoverState, Lsp};
 use gpui::Task;
 
 use super::InputBaseState;

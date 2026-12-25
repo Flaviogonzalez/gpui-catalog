@@ -16,7 +16,7 @@ use super::{
     layout::{self, GridArea},
     state::{DragGridItem, GridDrag, GridGesture, GridLayoutState, GridMetrics},
 };
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, actions::Cancel, motion::Transition, motion::transition,
     state_style::StateStyle, styled::StyledExt as _,
 };

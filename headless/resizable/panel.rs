@@ -8,7 +8,7 @@ use gpui::{
     prelude::FluentBuilder,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     element_ext::ElementExt, geometry::AxisExt, resizable::PANEL_MIN_SIZE, styled::StyledExt as _,
     styled::h_flex, styled::v_flex,
 };

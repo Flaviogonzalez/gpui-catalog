@@ -6,7 +6,7 @@ use gpui::{
 };
 
 use super::{Log, center, click, click_at, mark, press, settle, stage};
-use crate::ui::{
+use crate::{
     components::{
         chart::Chart,
         dock::{DockLayout, DockPlacement, Panel, PanelEvent, dock_area},

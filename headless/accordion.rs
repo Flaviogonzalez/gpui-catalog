@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::a11y_disabled::A11yDisabledExt as _;
+use crate::headless::a11y_disabled::A11yDisabledExt as _;
 use std::rc::Rc;
 
 use gpui::{
@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::styled::StyledExt as _;
+use crate::headless::styled::StyledExt as _;
 
 type ChangeHandler = Rc<dyn Fn(bool, &ClickEvent, &mut Window, &mut App)>;
 
@@ -349,7 +349,7 @@ impl RenderOnce for AccordionTrigger {
             .when_some(
                 (!self.disabled).then_some(self.on_change).flatten(),
                 move |this, on_change| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| on_change(next_open, event, window, cx))
                 },
             )

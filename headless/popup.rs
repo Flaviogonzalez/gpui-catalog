@@ -9,7 +9,7 @@ use gpui::{
     StyleRefinement, Styled, Window, canvas, deferred, div, point, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     beyond_window::ExtendBeyondWindow as _, geometry::Placement, layout_direction::LayoutDirection,
     positioner::Align, positioner::Positioner, positioner::ResolvedPosition,
     styled::StyledExt as _,

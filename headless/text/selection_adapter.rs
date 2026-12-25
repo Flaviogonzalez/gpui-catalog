@@ -5,7 +5,7 @@ use std::{
     rc::Rc,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     global_state::GlobalState, text_selection::TextSelectionContentKey,
     text_selection::TextSelectionCoverage, text_selection::TextSelectionEndpoint,
     text_selection::TextSelectionEvent, text_selection::TextSelectionHandle,
@@ -399,7 +399,7 @@ impl TextViewSelectionAdapter {
         &self,
         window: &mut Window,
         cx: &App,
-    ) -> crate::ui::headless::text_selection::TouchHandleLayout {
+    ) -> crate::headless::text_selection::TouchHandleLayout {
         self.selection.prepaint_touch_handles(window, cx)
     }
 
@@ -407,7 +407,7 @@ impl TextViewSelectionAdapter {
     /// frame; see [`TextSelectionHandle::paint_touch_handles`].
     pub(super) fn paint_touch_handles(
         &self,
-        layout: &crate::ui::headless::text_selection::TouchHandleLayout,
+        layout: &crate::headless::text_selection::TouchHandleLayout,
         color: gpui::Hsla,
         window: &mut Window,
         cx: &mut App,
@@ -425,7 +425,7 @@ impl TextViewSelectionAdapter {
         cx: &App,
     ) -> Option<(Point<Pixels>, Point<Pixels>)> {
         let (anchor, cursor) = self.selection_points(cx)?;
-        crate::ui::headless::global_state::confine_to_cell(
+        crate::headless::global_state::confine_to_cell(
             self.selection
                 .table_cell_selection(cx)
                 .map(|bounds| (anchor, bounds)),
@@ -468,7 +468,7 @@ impl TextViewSelectionAdapter {
                     projection.reset();
                 }
                 for (projection, cell) in &frame.copy_projections {
-                    match crate::ui::headless::global_state::confine_to_cell(
+                    match crate::headless::global_state::confine_to_cell(
                         anchor_cell.map(|bounds| (start, bounds)),
                         *cell,
                         start,

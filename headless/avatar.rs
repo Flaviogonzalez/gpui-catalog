@@ -7,7 +7,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::styled::StyledExt as _;
+use crate::headless::styled::StyledExt as _;
 
 /// An unstyled avatar root that renders its image slot or fallback slot.
 #[derive(IntoElement)]

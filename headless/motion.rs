@@ -9,7 +9,7 @@ use gpui::{
     Window,
 };
 
-use crate::ui::headless::animation::{Lerp, ease_out_cubic};
+use crate::headless::animation::{Lerp, ease_out_cubic};
 
 mod easing;
 mod keyframes;

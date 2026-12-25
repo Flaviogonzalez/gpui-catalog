@@ -6,7 +6,7 @@ use gpui::{
 use ropey::Rope;
 use std::{ops::Range, rc::Rc};
 
-use crate::ui::headless::input::{EditorMode, GoToDefinition, InputBaseState, RopeExt};
+use crate::headless::input::{EditorMode, GoToDefinition, InputBaseState, RopeExt};
 
 /// Definition provider
 ///
@@ -121,21 +121,17 @@ impl InputBaseState<EditorMode> {
         self.extras.lsp._definition_task = cx.spawn_in(window, async move |editor, cx| {
             let _blur_subscription = blur_subscription;
             let locations = response.await?;
-            crate::ui::headless::input::update_in_task_window(
-                &editor,
-                cx,
-                |editor, window, cx| {
-                    if editor.cursor() != offset
-                        || editor.text != text
-                        || !editor.focus_handle.is_focused(window)
-                    {
-                        return;
-                    }
-                    if let Some(location) = locations.first() {
-                        editor.go_to_definition(location, window, cx);
-                    }
-                },
-            )?;
+            crate::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
+                if editor.cursor() != offset
+                    || editor.text != text
+                    || !editor.focus_handle.is_focused(window)
+                {
+                    return;
+                }
+                if let Some(location) = locations.first() {
+                    editor.go_to_definition(location, window, cx);
+                }
+            })?;
             Ok(())
         });
     }

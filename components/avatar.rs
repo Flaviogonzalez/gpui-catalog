@@ -1,6 +1,6 @@
 use gpui::{App, FontWeight, ImageSource, SharedString, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{
         avatar::{self, AvatarFallback, AvatarImage},
         styled::StyledExt as _,

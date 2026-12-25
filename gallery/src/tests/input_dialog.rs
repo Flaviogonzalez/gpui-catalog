@@ -5,7 +5,7 @@ use gpui::{
     MouseDownEvent, TestAppContext, VisualTestContext, Window, div, point, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     components::{
         button::Button,
         dialog::{Dialog, DialogHandle},
@@ -46,7 +46,7 @@ impl Render for Harness {
 
 fn mount(cx: &mut TestAppContext) -> (Entity<Harness>, &mut VisualTestContext) {
     cx.update(|cx| {
-        crate::ui::init(cx);
+        crate::registry::init(cx);
     });
     let slot = Rc::new(RefCell::new(None));
     let (_, cx) = cx.add_window_view(|window, cx| {

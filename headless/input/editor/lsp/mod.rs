@@ -4,7 +4,7 @@ use gpui::{App, Context, Hsla, SharedString, Task, Window};
 use ropey::Rope;
 use std::rc::Rc;
 
-use crate::ui::headless::input::{EditorMode, InputBaseState, RopeExt};
+use crate::headless::input::{EditorMode, InputBaseState, RopeExt};
 
 mod code_actions;
 mod completions;

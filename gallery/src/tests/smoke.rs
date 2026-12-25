@@ -1,7 +1,7 @@
 use gpui::{TestAppContext, div, prelude::*};
 
 use super::{settle, stage};
-use crate::ui::{
+use crate::{
     components::{
         avatar::Avatar,
         calendar::{Calendar, CalendarState},

@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::value_mapping::ValueMapping;
+use crate::headless::value_mapping::ValueMapping;
 use std::ops::Range;
 
 use gpui::{
@@ -13,7 +13,7 @@ use gpui::{
     accesskit::ActionData, div, prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, element_ext::ElementExt, geometry::AxisExt,
     layout_direction::LayoutDirection,
 };
@@ -259,7 +259,7 @@ impl SliderState {
     /// A frequency slider over 20 Hz to 20 kHz, even across three decades:
     ///
     /// ```
-    /// use crate::ui::headless::{ValueMapping, slider::SliderState};
+    /// use crate::headless::{ValueMapping, slider::SliderState};
     ///
     /// let slider = SliderState::new()
     ///     .min(20.0)

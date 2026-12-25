@@ -317,7 +317,7 @@ impl InputModeKind for EditorMode {
     }
 }
 
-impl crate::ui::headless::input::kind::sealed::Sealed for EditorMode {
+impl crate::headless::input::kind::sealed::Sealed for EditorMode {
     fn inlay_hints(state: &InputBaseState<Self>) -> &[super::lsp::Inlay] {
         &state.extras.lsp.inlay_hints.inlays
     }
@@ -401,7 +401,7 @@ impl<R: EditorLineNumberRenderer> View for Editor<R> {
 }
 
 /// What a code editor exposes to the renderer. See [`crate::input::InputExtras`].
-impl crate::ui::headless::input::InputExtras for super::EditorExtras {
+impl crate::headless::input::InputExtras for super::EditorExtras {
     fn decoration_layers(&self) -> Vec<&[super::TextDecoration]> {
         self.decorations.iter().collect()
     }
@@ -456,7 +456,7 @@ impl crate::ui::headless::input::InputExtras for super::EditorExtras {
         &self,
         text: &ropey::Rope,
         range: &std::ops::Range<usize>,
-        resolver: &dyn crate::ui::headless::input::HighlightStyleResolver,
+        resolver: &dyn crate::headless::input::HighlightStyleResolver,
     ) -> Vec<(std::ops::Range<usize>, gpui::HighlightStyle)> {
         self.lsp.semantic_tokens_for_range(text, range, resolver)
     }

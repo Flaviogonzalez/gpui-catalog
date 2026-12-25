@@ -4,7 +4,7 @@ use gpui::{
 };
 
 use super::icon::{Icon, IconName};
-use crate::ui::styles::{colors::ColorStyled as _, tokens::Theme};
+use crate::styles::{colors::ColorStyled as _, tokens::Theme};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SelectOption {

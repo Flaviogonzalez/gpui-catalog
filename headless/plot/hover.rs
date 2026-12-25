@@ -7,7 +7,7 @@
 //! box, and projects its timing through [`PlotMotion`](crate::PlotMotion).
 use gpui::{App, Pixels, Point, Window};
 
-use crate::ui::headless::{
+use crate::headless::{
     motion::Spring,
     motion::{TransitionId, spring, transition},
     theme::Theme,
@@ -108,7 +108,7 @@ impl PlotHover {
 /// follows the hovered datum with: the active [`PlotMotion`](crate::PlotMotion)'s
 /// pointer, which snaps unless a styled layer projects one.
 pub fn pointer_spring(cx: &App) -> Spring {
-    crate::ui::headless::plot::PlotTheme::global(cx)
+    crate::headless::plot::PlotTheme::global(cx)
         .motion()
         .pointer()
 }
@@ -158,7 +158,7 @@ pub(super) fn track_hover(
     let hovered = live.is_some();
     let memory = window.use_keyed_state(HOVER_MEMORY, cx, |_, _| HoverMemory::default());
 
-    let theme = crate::ui::headless::plot::PlotTheme::global(cx);
+    let theme = crate::headless::plot::PlotTheme::global(cx);
     let motion = theme.motion();
     let policy = if hovered {
         motion.enter().clone()

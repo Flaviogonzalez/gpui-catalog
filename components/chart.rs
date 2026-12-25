@@ -3,7 +3,7 @@ use gpui::{
     TextAlign, Window, div, point, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         plot::{
             AxisText, Grid, Plot, PlotAxis, PlotElement, TooltipState,

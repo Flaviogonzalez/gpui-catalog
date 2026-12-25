@@ -5,7 +5,7 @@ use gpui::{
     AnyElement, App, Div, ElementId, IntoElement, ParentElement, RenderOnce, Styled, Window, div,
 };
 
-use crate::ui::headless::motion::MotionReveal;
+use crate::headless::motion::MotionReveal;
 
 enum Child {
     Element(AnyElement),

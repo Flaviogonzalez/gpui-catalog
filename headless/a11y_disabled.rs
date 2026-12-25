@@ -105,7 +105,7 @@ impl<E: Element> Element for A11yDisabled<E> {
         cx: &mut App,
     ) {
         // This wrapper is the shared control root in both Base and Component.
-        crate::ui::headless::reveal_focus::control(bounds, window);
+        crate::headless::reveal_focus::control(bounds, window);
         self.inner
             .paint(id, inspector, bounds, layout, prepaint, window, cx)
     }

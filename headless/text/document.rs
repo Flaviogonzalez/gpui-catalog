@@ -9,7 +9,7 @@ use std::{
     sync::Arc,
 };
 
-use crate::ui::headless::text::{
+use crate::headless::text::{
     SelectionFormat,
     node::{BlockNode, NodeContext, SelectionStyles, SourceRangeSelection, Span},
 };

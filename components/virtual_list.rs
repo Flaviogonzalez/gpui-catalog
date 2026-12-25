@@ -5,9 +5,9 @@ use gpui::{
 };
 
 use super::scroll_area::scrollbar;
-use crate::ui::{headless::virtual_list::v_virtual_list, styles::tokens::Theme};
+use crate::{headless::virtual_list::v_virtual_list, styles::tokens::Theme};
 
-pub use crate::ui::headless::virtual_list::VirtualListScrollHandle;
+pub use crate::headless::virtual_list::VirtualListScrollHandle;
 
 /// Lista larga con su barra: dibuja sólo las filas a la vista. Cada alto puede ser distinto.
 pub fn virtual_list<V: Render, R: IntoElement>(

@@ -18,7 +18,7 @@ use gpui::{
     LayoutId, Pixels, Window,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     motion::{Easing, Presence},
     theme::Theme,
 };
@@ -228,7 +228,7 @@ pub(super) fn track_appear(
         return PlotAppear::complete();
     }
     let Some(policy) = cx
-        .try_global::<crate::ui::headless::plot::PlotTheme>()
+        .try_global::<crate::headless::plot::PlotTheme>()
         .map(|theme| theme.motion().appear().clone())
     else {
         return PlotAppear::complete();

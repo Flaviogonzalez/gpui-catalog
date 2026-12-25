@@ -1,12 +1,12 @@
 use gpui::{App, Entity, Focusable as _, SharedString, StyleRefinement, Window, prelude::*, px};
 
 use super::icon::{Icon, IconName};
-use crate::ui::{
+use crate::{
     headless::{button::Button, input::Input, number_input, styled::StyledExt as _},
     styles::{part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::{input::InputState, number_input::NumberStep};
+pub use crate::headless::{input::InputState, number_input::NumberStep};
 
 /// Campo numérico. El mínimo, el máximo y el paso van en el estado.
 #[derive(IntoElement)]

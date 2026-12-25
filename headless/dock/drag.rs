@@ -20,7 +20,7 @@ use gpui::{
     Bounds, Context, Empty, IntoElement, Pixels, Point, Render, Size, Window, point, px, size,
 };
 
-use crate::ui::headless::geometry::Placement;
+use crate::headless::geometry::Placement;
 
 use super::layout::{NodeId, PanelId};
 

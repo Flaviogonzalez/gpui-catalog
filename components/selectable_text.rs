@@ -1,6 +1,6 @@
 use gpui::{App, ElementId, SharedString, StyleRefinement, Window, div, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{selectable_text, styled::StyledExt as _},
     styles::{part::styled, tokens::Theme},
 };

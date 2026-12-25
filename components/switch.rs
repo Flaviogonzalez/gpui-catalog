@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use gpui::{AnyElement, App, ElementId, SharedString, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{
         motion::{Transition, transition},
         styled::StyledExt as _,

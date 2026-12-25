@@ -10,11 +10,11 @@ use gpui::{
     prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     beyond_window::ExtendBeyondWindow as _, geometry::Placement, positioner::Positioner,
 };
 
-const TOOLTIP_PRIORITY: usize = crate::ui::headless::popup::TOP_PRIORITY + 1;
+const TOOLTIP_PRIORITY: usize = crate::headless::popup::TOP_PRIORITY + 1;
 const WINDOW_MARGIN: Pixels = px(4.);
 
 type TooltipBuilder = Rc<dyn Fn(&mut Window, &mut App) -> AnyView>;

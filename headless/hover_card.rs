@@ -11,7 +11,7 @@ use gpui::{
 };
 use std::time::Duration;
 
-use crate::ui::headless::{popup::Popup, styled::StyledExt as _};
+use crate::headless::{popup::Popup, styled::StyledExt as _};
 
 type ContentBuilder = Box<
     dyn FnOnce(

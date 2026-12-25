@@ -3,7 +3,7 @@
 
 use gpui::{Background, Bounds, Path, PathBuilder, Pixels, Point, Window, px};
 
-use crate::ui::headless::plot::{Curve, PathCache, ShapeKey, origin_point};
+use crate::headless::plot::{Curve, PathCache, ShapeKey, origin_point};
 
 #[allow(clippy::type_complexity)]
 pub struct Area<T> {

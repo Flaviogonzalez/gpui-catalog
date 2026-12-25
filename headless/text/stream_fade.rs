@@ -19,7 +19,7 @@ use super::{
     document::ParsedDocument,
     node::{BlockNode, InlineNode, Paragraph},
 };
-use crate::ui::headless::motion::{Easing, Timing};
+use crate::headless::motion::{Easing, Timing};
 
 /// Motion policy of a text view. Base plays it; every duration defaults to
 /// zero, so an unstyled view adopts new content at once.

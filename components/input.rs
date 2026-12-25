@@ -1,11 +1,11 @@
 use gpui::{App, Entity, Focusable as _, StyleRefinement, Window, div, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, text_input::TextInputColors},
     styles::{part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::text_input::{InputEvent, TextInput, init};
+pub use crate::headless::text_input::{InputEvent, TextInput, init};
 
 #[derive(IntoElement)]
 pub struct Input {

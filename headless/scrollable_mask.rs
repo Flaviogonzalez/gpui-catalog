@@ -15,7 +15,7 @@ use gpui::{
 };
 use gpui::{Corners, Pixels};
 
-use crate::ui::headless::{
+use crate::headless::{
     event::OngoingScrollExt as _, geometry::AxisExt, scrollbar::ScrollbarHandle,
     styled::StyledExt as _,
 };
@@ -234,7 +234,7 @@ impl Element for RoundedFrameCover {
         window: &mut Window,
         cx: &mut App,
     ) {
-        use crate::ui::headless::theme::ActiveTheme as _;
+        use crate::headless::theme::ActiveTheme as _;
 
         let mut bounds = *cover_bounds;
         if !self.frame_border.is_zero() {
@@ -539,11 +539,8 @@ impl<H: ScrollbarHandle + Clone> Element for ScrollableMask<H> {
                         return;
                     }
 
-                    let mut delta = crate::ui::headless::event::wheel_pixels(
-                        event.delta,
-                        line_height,
-                        viewport,
-                    );
+                    let mut delta =
+                        crate::headless::event::wheel_pixels(event.delta, line_height, viewport);
 
                     // With nothing to scroll sideways, a swipe that moves
                     // vertically at all belongs to the parent scroller.

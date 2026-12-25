@@ -1,6 +1,6 @@
 use gpui::{AnyElement, App, Axis, ElementId, SharedString, StyleRefinement, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, toolbar},
     styles::{
         colors::ColorStyled as _,

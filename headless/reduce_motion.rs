@@ -7,7 +7,7 @@
 //! [`App::reduce_motion`], but GPUI never reads the platform's setting into
 //! that flag: it stays `false` until something sets it. [`init`] reads the
 //! setting when Base initializes and writes it into the flag, so an
-//! application inherits the user's choice by calling `crate::ui::headless::init` or
+//! application inherits the user's choice by calling `crate::headless::init` or
 //! `gpui_component::init`.
 //!
 //! The setting is read on the platforms below; everywhere else the flag is
@@ -48,7 +48,7 @@ struct SystemReduceMotion {
 
 impl Global for SystemReduceMotion {}
 
-/// Applies the system's reduced-motion preference during `crate::ui::headless::init`.
+/// Applies the system's reduced-motion preference during `crate::headless::init`.
 pub(crate) fn init(cx: &mut App) {
     apply_system_reduce_motion(cx);
 }
@@ -56,7 +56,7 @@ pub(crate) fn init(cx: &mut App) {
 /// Reads the operating system's reduced-motion preference into
 /// [`App::set_reduce_motion`].
 ///
-/// `crate::ui::headless::init` calls this once. Call it again to re-read the preference
+/// `crate::headless::init` calls this once. Call it again to re-read the preference
 /// on a platform Base does not follow live. The current macOS and Windows
 /// implementations read the preference only when this function is called.
 ///

@@ -5,7 +5,7 @@ use gpui::{
     prelude::*, px, relative,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         motion::{Transition, transition},
         progress::{self, ProgressIndicator, ProgressTrack},

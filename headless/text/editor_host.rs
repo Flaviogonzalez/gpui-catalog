@@ -124,7 +124,7 @@ impl RenderContext {
     /// The context TextView would start from: the global [`TextViewDefaults`]
     /// style and code-block highlighter when set, else the theme's style.
     pub fn from_app(cx: &App) -> Self {
-        let theme = crate::ui::headless::theme::Theme::global(cx);
+        let theme = crate::headless::theme::Theme::global(cx);
         let defaults = cx.try_global::<TextViewDefaults>();
         let style = defaults
             .and_then(|defaults| defaults.style().cloned())

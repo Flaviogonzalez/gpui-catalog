@@ -5,7 +5,7 @@ use gpui::{
     prelude::*, px, relative,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         modal_focus::prepare_modal,
         motion::{Transition, transition},

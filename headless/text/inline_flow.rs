@@ -18,7 +18,7 @@ use gpui::{
 
 use super::node::VerticalAlign;
 use super::state::ParagraphRows;
-use crate::ui::headless::text::text_view::{LinkClickHandlerFn, linked_image};
+use crate::headless::text::text_view::{LinkClickHandlerFn, linked_image};
 
 use super::{
     inline::{
@@ -923,7 +923,7 @@ impl Element for InlineFlow {
         window: &mut Window,
         cx: &mut App,
     ) {
-        let view = crate::ui::headless::global_state::GlobalState::global(cx).text_view_state();
+        let view = crate::headless::global_state::GlobalState::global(cx).text_view_state();
         let preserve_selection = view
             .as_ref()
             .is_some_and(|view| view.read(cx).preserve_inline_selection);
@@ -937,10 +937,7 @@ impl Element for InlineFlow {
                 state.selection = None;
             }
         }
-        let radius = crate::ui::headless::theme::Theme::global(cx)
-            .tokens
-            .radius
-            .sm;
+        let radius = crate::headless::theme::Theme::global(cx).tokens.radius.sm;
         for FlowPaintItem {
             element,
             background,

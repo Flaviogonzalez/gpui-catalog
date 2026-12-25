@@ -7,7 +7,7 @@ use gpui::{
     Modifiers, ParentElement as _, Render, Styled as _, Subscription, Window, div,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     input::Copy, root::Root, root::RootPlugin, text_selection::TextSelection,
     text_selection::TextSelectionLayer,
 };

@@ -2,12 +2,12 @@ use std::time::Duration;
 
 use gpui::{App, ElementId, Entity, StyleRefinement, Window, div, prelude::*, px, rems};
 
-use crate::ui::{
+use crate::{
     headless::{grid_layout, motion::Transition, styled::StyledExt as _},
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::grid_layout::{
+pub use crate::headless::grid_layout::{
     GridArea, GridItem, GridLayoutEvent, GridLayoutState, grid_drag_handle,
 };
 

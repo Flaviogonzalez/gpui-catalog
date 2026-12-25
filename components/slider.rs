@@ -3,7 +3,7 @@ use gpui::{
     relative,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         slider::{self, SliderIndicator, SliderThumb, SliderTrack},
         styled::StyledExt as _,
@@ -11,7 +11,7 @@ use crate::ui::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-pub use crate::ui::headless::slider::{SliderEvent, SliderState, SliderValue};
+pub use crate::headless::slider::{SliderEvent, SliderState, SliderValue};
 
 /// Deslizador. El rango, el paso y el valor van en el estado.
 #[derive(IntoElement)]

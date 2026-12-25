@@ -1,10 +1,10 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::a11y_disabled::A11yDisabledExt as _;
+use crate::headless::a11y_disabled::A11yDisabledExt as _;
 use std::rc::Rc;
 
-use crate::ui::headless::{
+use crate::headless::{
     layout_direction::LayoutDirection, layout_direction::LogicalStyledExt as _,
     styled::StyledExt as _, styled::h_flex, styled::v_flex,
 };

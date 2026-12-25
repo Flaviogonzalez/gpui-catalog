@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::{input::blink_cursor::BlinkCursor, styled::StyledExt as _};
+use crate::headless::{input::blink_cursor::BlinkCursor, styled::StyledExt as _};
 use gpui::{
     AnyElement, App, AppContext as _, Context, Empty, Entity, EventEmitter, FocusHandle, Focusable,
     InteractiveElement as _, IntoElement, KeyDownEvent, ParentElement, Render, RenderOnce,

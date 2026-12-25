@@ -9,17 +9,17 @@ use gpui::{
     Stateful, StatefulInteractiveElement as _, StyleRefinement, Styled, Window, div, point, px,
 };
 
-use crate::ui::headless::input::a11y_text::A11yTextRuns;
-use crate::ui::headless::styled::StyledExt;
-use crate::ui::headless::text::TextViewFormat;
-use crate::ui::headless::text::hit_test::PaintedMarker;
-use crate::ui::headless::text::markdown_ext::{MarkdownExtensions, MarkdownNode, MarkdownPlugin};
-use crate::ui::headless::text::node::{CodeBlock, TableData};
-use crate::ui::headless::text::range_highlight::{PendingReveal, RevealProgress};
-use crate::ui::headless::text::selection_adapter::PaintedHitTest;
-use crate::ui::headless::text::state::{LineSpan, SelectionFormat, TextViewState};
-use crate::ui::headless::text::stream_fade::TextViewMotion;
-use crate::ui::headless::{
+use crate::headless::input::a11y_text::A11yTextRuns;
+use crate::headless::styled::StyledExt;
+use crate::headless::text::TextViewFormat;
+use crate::headless::text::hit_test::PaintedMarker;
+use crate::headless::text::markdown_ext::{MarkdownExtensions, MarkdownNode, MarkdownPlugin};
+use crate::headless::text::node::{CodeBlock, TableData};
+use crate::headless::text::range_highlight::{PendingReveal, RevealProgress};
+use crate::headless::text::selection_adapter::PaintedHitTest;
+use crate::headless::text::state::{LineSpan, SelectionFormat, TextViewState};
+use crate::headless::text::stream_fade::TextViewMotion;
+use crate::headless::{
     global_state::GlobalState, text::TextViewStyle, text_selection::TextSelection,
 };
 
@@ -753,7 +753,7 @@ impl TextView {
     where
         F: for<'a> Fn(
                 &markdown::mdast::Node,
-                &crate::ui::headless::text::MarkdownParseContext<'a>,
+                &crate::headless::text::MarkdownParseContext<'a>,
             ) -> Option<MarkdownNode>
             + Send
             + Sync
@@ -798,7 +798,7 @@ pub struct TextViewPrepaintState {
     /// where the container's hidden overflow already applies it.
     clip_bottom: Option<Pixels>,
     /// The touch handles this view owns, with their hitboxes.
-    touch_handles: crate::ui::headless::text_selection::TouchHandleLayout,
+    touch_handles: crate::headless::text_selection::TouchHandleLayout,
     /// The rendered text for the accessibility tree, captured only while an
     /// assistive client is connected.
     a11y_text_runs: Option<Rc<A11yTextRuns>>,
@@ -956,8 +956,7 @@ impl Element for TextView {
         ) {
             (Some(style), _) | (None, Some(style)) => style,
             (None, None) => {
-                theme_style =
-                    TextViewStyle::from_theme(&crate::ui::headless::theme::Theme::global(cx));
+                theme_style = TextViewStyle::from_theme(&crate::headless::theme::Theme::global(cx));
                 &theme_style
             }
         };
@@ -1069,13 +1068,11 @@ impl Element for TextView {
             // Paragraphs start on the start edge; LTR keeps the inherited
             // alignment, and the view's own style still overrides both.
             .when(
-                crate::ui::headless::layout_direction::LayoutDirection::global(cx).is_rtl(),
-                |this| {
-                    crate::ui::headless::layout_direction::LogicalStyledExt::text_start(this, cx)
-                },
+                crate::headless::layout_direction::LayoutDirection::global(cx).is_rtl(),
+                |this| crate::headless::layout_direction::LogicalStyledExt::text_start(this, cx),
             )
             .text_color(foreground)
-            .on_action(move |_: &crate::ui::headless::input::Copy, window, cx| {
+            .on_action(move |_: &crate::headless::input::Copy, window, cx| {
                 let text = TextSelection::selected_text(window, cx).trim().to_string();
                 if text.is_empty() {
                     cx.propagate();
@@ -1086,7 +1083,7 @@ impl Element for TextView {
             .on_action(window.listener_for(&state, TextViewState::on_action_select_all))
             .map(|this| {
                 if self.scrollable {
-                    this.child(crate::ui::headless::scroll_bounce::ScrollBounce::new(
+                    this.child(crate::headless::scroll_bounce::ScrollBounce::new(
                         ("text-view-bounce", state.entity_id()),
                         &list_state,
                         state.clone(),
@@ -1100,7 +1097,7 @@ impl Element for TextView {
             .when(self.scrollable, |this| {
                 this.child(
                     div().absolute().inset_0().child(
-                        crate::ui::headless::scrollbar::Scrollbar::vertical(&list_state)
+                        crate::headless::scrollbar::Scrollbar::vertical(&list_state)
                             .id(("text-view-scrollbar", state.entity_id()))
                             .viewport_from_layout(),
                     ),
@@ -1174,7 +1171,7 @@ impl Element for TextView {
                 .selection_adapter
                 .prepaint_touch_handles(window, cx)
         } else {
-            crate::ui::headless::text_selection::TouchHandleLayout::default()
+            crate::headless::text_selection::TouchHandleLayout::default()
         };
         let a11y_text_runs = window
             .is_a11y_active()

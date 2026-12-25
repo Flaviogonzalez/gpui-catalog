@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use gpui::{App, InteractiveElement, Pixels, Window, px};
 
-use crate::ui::headless::{
+use crate::headless::{
     reveal_focus::{RevealFocus, on_reveal},
     scrollbar::ScrollbarAxis,
     scrollbar::ScrollbarHandle,
@@ -27,7 +27,7 @@ pub(crate) fn scroll_axes(child: &mut gpui::AnyElement) -> Option<ScrollbarAxis>
         };
     }
     if child
-        .downcast_mut::<crate::ui::headless::virtual_list::VirtualList>()
+        .downcast_mut::<crate::headless::virtual_list::VirtualList>()
         .is_some()
     {
         return None;
@@ -43,7 +43,7 @@ pub(crate) fn viewport(window: &mut Window, handle: Rc<dyn ScrollbarHandle>, axi
 
 // A scrollbar decoration is a sibling of the content. Only its parent
 // participates in key dispatch, so Component attaches the handler there.
-impl crate::ui::headless::scrollbar::Scrollbar {
+impl crate::headless::scrollbar::Scrollbar {
     #[doc(hidden)]
     pub fn bind_scroll_parent<E: InteractiveElement>(
         parent: E,

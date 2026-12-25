@@ -15,7 +15,7 @@ use gpui::{
 use super::{
     InlineElement, TextViewMultiClickKind, inline::point_in_text_selection, state::LineSpan,
 };
-use crate::ui::headless::{global_state::GlobalState, touch_selection::caret_line_box};
+use crate::headless::{global_state::GlobalState, touch_selection::caret_line_box};
 
 #[derive(Clone, Copy, Debug)]
 pub(super) struct InlineMetrics {
@@ -387,7 +387,7 @@ impl Element for InlineObject {
                 {
                     return;
                 }
-                crate::ui::headless::text_selection::TextSelection::end(window, cx);
+                crate::headless::text_selection::TextSelection::end(window, cx);
                 cx.stop_propagation();
                 let click = gpui::ClickEvent::Mouse(gpui::MouseClickEvent {
                     down: MouseDownEvent {

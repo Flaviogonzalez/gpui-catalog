@@ -2,7 +2,7 @@ use gpui::{Entity, Focusable, TestAppContext, VisualTestContext, div, point, pre
 use jiff::civil::date;
 
 use super::{Log, center, click, click_at, mark, press, settle, stage};
-use crate::ui::components::{
+use crate::components::{
     calendar::{CalendarState, Date},
     color_picker::{ColorPicker, ColorPickerEvent, ColorPickerState},
     date_picker::DatePicker,

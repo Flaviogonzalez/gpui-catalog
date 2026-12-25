@@ -6,7 +6,7 @@ use gpui::{Bounds, Pixels, TextAlign, TextLayout, WrappedLineLayout, point, size
 use std::{ops::Range, sync::Arc};
 
 #[derive(Debug)]
-pub(in crate::ui::headless::text) struct Rows {
+pub(in crate::headless::text) struct Rows {
     lines: Vec<Arc<WrappedLineLayout>>,
     width: Pixels,
     align: TextAlign,

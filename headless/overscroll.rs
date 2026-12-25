@@ -7,7 +7,7 @@
 //! displacement only to content geometry. Inputs drive it directly, while
 //! `ScrollBounce` can own a list or scroll area's vertical wheel handling.
 
-use crate::ui::headless::scroll_bounce::Physics;
+use crate::headless::scroll_bounce::Physics;
 use gpui::TouchPhase;
 use std::time::Duration;
 pub(crate) use std::time::Instant;
@@ -71,7 +71,7 @@ pub(crate) struct Overscroll {
 impl Overscroll {
     pub(crate) fn set_motion(
         &mut self,
-        motion: crate::ui::headless::scroll_bounce::ScrollBounceMotion,
+        motion: crate::headless::scroll_bounce::ScrollBounceMotion,
     ) {
         self.physics.set_motion(motion);
     }

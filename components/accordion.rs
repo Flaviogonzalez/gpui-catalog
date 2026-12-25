@@ -5,7 +5,7 @@ use gpui::{
 };
 
 use super::icon::{Icon, IconName};
-use crate::ui::{
+use crate::{
     headless::{
         accordion::{self, AccordionHeader, AccordionTrigger},
         motion::{MotionReveal, Transition, transition},

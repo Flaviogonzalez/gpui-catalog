@@ -2,7 +2,7 @@
 use gpui::{TestAppContext, div, prelude::*};
 
 use super::stage;
-use crate::ui::components::{
+use crate::components::{
     accordion::{Accordion, AccordionItem},
     button::Button,
     calendar::CalendarState,

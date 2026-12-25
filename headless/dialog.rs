@@ -14,8 +14,8 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::actions::{Cancel, Confirm};
-use crate::ui::headless::{focus_trap::FocusTrapElement as _, styled::StyledExt as _};
+use crate::headless::actions::{Cancel, Confirm};
+use crate::headless::{focus_trap::FocusTrapElement as _, styled::StyledExt as _};
 
 const CONTEXT: &str = "Dialog";
 type Decision = Rc<dyn Fn(&ClickEvent, &mut Window, &mut App) -> bool>;
@@ -396,10 +396,10 @@ impl DialogClose {
     /// The wrapper does not also handle clicks when a trigger is supplied.
     pub fn trigger<E: IntoElement>(
         mut self,
-        build: impl FnOnce(crate::ui::headless::button::Button) -> E,
+        build: impl FnOnce(crate::headless::button::Button) -> E,
     ) -> Self {
         let anchor = self.anchor.clone();
-        let button = crate::ui::headless::button::Button::new("close")
+        let button = crate::headless::button::Button::new("close")
             .accessibility_label("Close")
             .on_click(move |_, window, cx| Self::activate(&anchor, window, cx));
         self.trigger = Some(build(button).into_any_element());
@@ -629,11 +629,12 @@ impl RenderOnce for Dialog {
         let confirm_change = self.on_open_change.clone();
         let backdrop_change = self.on_open_change.clone();
         let viewport = window.viewport_size();
-        let layer_base = crate::ui::headless::popup::dialog_layer_base(self.layer);
+        let layer_base = crate::headless::popup::dialog_layer_base(self.layer);
 
         deferred(
-            anchored().position(point(px(0.), px(0.))).child(
-                crate::ui::headless::popup::LayerScope {
+            anchored()
+                .position(point(px(0.), px(0.)))
+                .child(crate::headless::popup::LayerScope {
                     base: layer_base,
                     inner: div()
                         .id(("dialog-host", self.layer_id))
@@ -749,8 +750,7 @@ impl RenderOnce for Dialog {
                         .children(self.children)
                         .refine_style(&self.style)
                         .into_any_element(),
-                },
-            ),
+                }),
         )
         // Above every popup of the window content and of the dialogs below
         // it; the popups rendered inside resolve their priority above this.

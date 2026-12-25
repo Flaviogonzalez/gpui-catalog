@@ -14,8 +14,8 @@ use gpui::{
     StyleRefinement, Styled, Window, div, prelude::FluentBuilder as _,
 };
 
-use crate::ui::headless::actions::{Cancel, Confirm, SelectDown, SelectUp};
-use crate::ui::headless::{a11y_disabled::A11yDisabledExt as _, styled::StyledExt as _};
+use crate::headless::actions::{Cancel, Confirm, SelectDown, SelectUp};
+use crate::headless::{a11y_disabled::A11yDisabledExt as _, styled::StyledExt as _};
 
 const CONTEXT: &str = "Select";
 

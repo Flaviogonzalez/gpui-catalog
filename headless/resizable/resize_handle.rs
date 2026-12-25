@@ -8,7 +8,7 @@ use gpui::{
     StatefulInteractiveElement, Styled as _, Window, div, prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     event::InteractiveElementExt, geometry::AxisExt as _, theme::ActiveTheme as _,
 };
 
@@ -535,7 +535,7 @@ impl<T: 'static, E: 'static + Render> Element for ResizeHandle<T, E> {
 /// rest, `ring` for the thing the pointer currently owns. Before this the
 /// unprojected answer was `Hsla::default()`, which is transparent, so a
 /// consumer with no styled façade had no divider at all.
-pub(crate) fn handle_color(theme: &crate::ui::headless::theme::Theme, active: bool) -> gpui::Hsla {
+pub(crate) fn handle_color(theme: &crate::headless::theme::Theme, active: bool) -> gpui::Hsla {
     if active {
         theme
             .resizable

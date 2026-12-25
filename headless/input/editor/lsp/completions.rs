@@ -1,5 +1,5 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::EditorMode;
+use crate::headless::input::EditorMode;
 use anyhow::Result;
 use gpui::{App, Context, EntityInputHandler, Pixels, Task, Window, px};
 use lsp_types::{
@@ -10,7 +10,7 @@ use lsp_types::{
 use ropey::Rope;
 use std::{cell::RefCell, ops::Range, rc::Rc, time::Duration};
 
-use crate::ui::headless::input::{InputBaseState, ShowCompletions};
+use crate::headless::input::{InputBaseState, ShowCompletions};
 
 /// Default debounce duration for inline completions.
 const DEFAULT_INLINE_COMPLETION_DEBOUNCE: Duration = Duration::from_millis(300);
@@ -118,7 +118,7 @@ fn chars_eq_ignore_case(left: char, right: char) -> bool {
 /// configured separately, on [`super::Lsp::completion_highlighter`].
 ///
 /// ```
-/// use crate::ui::headless::input::CompletionMenuOptions;
+/// use crate::headless::input::CompletionMenuOptions;
 /// let options = CompletionMenuOptions {
 ///     max_width: gpui::px(480.),
 /// };
@@ -398,7 +398,7 @@ impl InputBaseState<EditorMode> {
                 }
             }
 
-            crate::ui::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
+            crate::headless::input::update_in_task_window(&editor, cx, |editor, window, cx| {
                 if !editor.focus_handle.is_focused(window)
                     || editor.document_revision != revision
                     || editor.cursor() != new_offset
@@ -438,8 +438,8 @@ impl InputBaseState<EditorMode> {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> bool {
-        let closes_overlay = crate::ui::headless::input::Enter::is_primary(&*action)
-            || action.partial_eq(&crate::ui::headless::input::Escape);
+        let closes_overlay = crate::headless::input::Enter::is_primary(&*action)
+            || action.partial_eq(&crate::headless::input::Escape);
         let kind = if self.extras.context_menu_content.completion.open {
             Some(super::InputOverlayKind::Completion)
         } else if self.extras.context_menu_content.code_action.open {
@@ -480,7 +480,7 @@ impl InputBaseState<EditorMode> {
             background_executor.timer(debounce).await;
 
             // Now fetch the inline completion after the debounce period
-            let task = crate::ui::headless::input::update_in_task_window(
+            let task = crate::headless::input::update_in_task_window(
                 &editor,
                 cx,
                 |editor, window, cx| {
@@ -509,31 +509,25 @@ impl InputBaseState<EditorMode> {
 
             let response = task.await?;
 
-            crate::ui::headless::input::update_in_task_window(
-                &editor,
-                cx,
-                |editor, _window, cx| {
-                    // Only apply if cursor still hasn't moved
-                    if editor.cursor() != offset {
-                        return;
-                    }
+            crate::headless::input::update_in_task_window(&editor, cx, |editor, _window, cx| {
+                // Only apply if cursor still hasn't moved
+                if editor.cursor() != offset {
+                    return;
+                }
 
-                    // Don't show if completion menu opened while we were fetching
-                    if editor.is_context_menu_open(cx) {
-                        return;
-                    }
+                // Don't show if completion menu opened while we were fetching
+                if editor.is_context_menu_open(cx) {
+                    return;
+                }
 
-                    if let Some(item) = match response.clone() {
-                        InlineCompletionResponse::Array(items) => items.into_iter().next(),
-                        InlineCompletionResponse::List(comp_list) => {
-                            comp_list.items.into_iter().next()
-                        }
-                    } {
-                        editor.extras.inline_completion.item = Some(item);
-                        cx.notify();
-                    }
-                },
-            )?;
+                if let Some(item) = match response.clone() {
+                    InlineCompletionResponse::Array(items) => items.into_iter().next(),
+                    InlineCompletionResponse::List(comp_list) => comp_list.items.into_iter().next(),
+                } {
+                    editor.extras.inline_completion.item = Some(item);
+                    cx.notify();
+                }
+            })?;
 
             Ok(response)
         });

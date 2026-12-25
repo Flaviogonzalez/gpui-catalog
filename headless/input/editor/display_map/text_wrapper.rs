@@ -23,7 +23,7 @@ use smallvec::SmallVec;
 use sum_tree::{Bias, Dimensions, SumTree};
 use unicode_segmentation::UnicodeSegmentation as _;
 
-use crate::ui::headless::input::{
+use crate::headless::input::{
     Point as TreeSitterPoint, RopeExt, TabSize,
     layout::{LastLayout, WhitespaceIndicators},
     tab_stops::{expanded_width, tab_stop_width},
@@ -1197,7 +1197,7 @@ impl TextWrapper {
             self.adjust_inline_metrics(&edits[0].0, edits[0].1);
             return;
         }
-        let prefix = crate::ui::headless::input::decorations::prefix_deltas(edits);
+        let prefix = crate::headless::input::decorations::prefix_deltas(edits);
         self.inline_metrics = self
             .inline_metrics
             .iter()
@@ -1281,7 +1281,7 @@ impl TextWrapper {
             .font_spans
             .iter()
             .filter_map(|span| {
-                let range = crate::ui::headless::input::decorations::adjust_range_for_edit(
+                let range = crate::headless::input::decorations::adjust_range_for_edit(
                     &span.range,
                     range,
                     new_len,
@@ -1302,12 +1302,12 @@ impl TextWrapper {
             self.adjust_font_spans(&edits[0].0, edits[0].1);
             return;
         }
-        let prefix = crate::ui::headless::input::decorations::prefix_deltas(edits);
+        let prefix = crate::headless::input::decorations::prefix_deltas(edits);
         self.font_spans = self
             .font_spans
             .iter()
             .filter_map(|span| {
-                let range = crate::ui::headless::input::decorations::adjust_range_for_edits(
+                let range = crate::headless::input::decorations::adjust_range_for_edits(
                     &span.range,
                     edits,
                     &prefix,

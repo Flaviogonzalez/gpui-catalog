@@ -13,7 +13,7 @@ use ropey::Rope;
 use super::fold_map::FoldMap;
 use super::text_wrapper::{FontSpan, LineItem, TextWrapper, WrapDisplayPoint, WrappingIndent};
 use super::{BufferPoint, WrapPoint};
-use crate::ui::headless::input::RopeExt;
+use crate::headless::input::RopeExt;
 
 /// WrapMap manages soft-wrapping and provides buffer ↔ wrap coordinate mapping.
 ///

@@ -1,6 +1,6 @@
 use gpui::{AnyElement, App, ElementId, FontWeight, StyleRefinement, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, table},
     styles::{
         colors::ColorStyled as _,

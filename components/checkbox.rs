@@ -3,7 +3,7 @@ use gpui::{
 };
 
 use super::icon::{Icon, IconName};
-use crate::ui::{
+use crate::{
     headless::{
         checkbox::{self, CheckboxIndicator},
         styled::StyledExt as _,
@@ -15,7 +15,7 @@ use crate::ui::{
     },
 };
 
-pub use crate::ui::headless::checkbox::CheckboxState;
+pub use crate::headless::checkbox::CheckboxState;
 
 /// Casilla. Los hijos son su texto.
 #[derive(IntoElement)]

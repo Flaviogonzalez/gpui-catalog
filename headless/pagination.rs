@@ -8,7 +8,7 @@ use gpui::{
     SharedString, StatefulInteractiveElement, StyleRefinement, Styled, Window, div,
 };
 
-use crate::ui::headless::styled::StyledExt as _;
+use crate::headless::styled::StyledExt as _;
 
 type PageChangeHandler = Rc<dyn Fn(usize, &mut Window, &mut App)>;
 

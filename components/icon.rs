@@ -1,6 +1,6 @@
 use gpui::{App, PathBuilder, Pixels, StyleRefinement, Window, canvas, div, point, prelude::*, px};
 
-use crate::ui::{headless::styled::StyledExt as _, styles::part::styled};
+use crate::{headless::styled::StyledExt as _, styles::part::styled};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum IconName {

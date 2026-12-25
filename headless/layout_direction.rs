@@ -9,7 +9,7 @@
 //! horizontal sense — arrow-key navigation, which side a submenu opens on,
 //! logical paddings and borders — reads it from there.
 //!
-//! `crate::ui::headless::init` derives the direction from the system's preferred
+//! `crate::headless::init` derives the direction from the system's preferred
 //! languages (Arabic, Hebrew, Persian, Urdu, … read right to left). An
 //! application that follows its own language setting overrides it with
 //! [`LayoutDirection::set_global`], which redraws every window.
@@ -86,7 +86,7 @@ impl LayoutDirection {
     }
 }
 
-/// Applies the system direction during `crate::ui::headless::init`, unless the
+/// Applies the system direction during `crate::headless::init`, unless the
 /// application already chose one or GPUI's test scheduler is running.
 pub(crate) fn init(cx: &mut App) {
     if cx.has_global::<GlobalLayoutDirection>() {

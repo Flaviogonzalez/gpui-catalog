@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use std::fmt::Debug;
 
-use crate::ui::headless::input::Selection;
+use crate::headless::input::Selection;
 
 /// One text replacement, in the coordinates of the document as it stood
 /// immediately before the replacement was applied.

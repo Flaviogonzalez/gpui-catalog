@@ -5,7 +5,7 @@ use gpui::{
 };
 
 use super::QuestionnaireState;
-use crate::ui::headless::{checkbox::Checkbox, checkbox::CheckboxState, radio::Radio};
+use crate::headless::{checkbox::Checkbox, checkbox::CheckboxState, radio::Radio};
 
 /// The answer control for one choice, wired to the questionnaire's behavior.
 ///
@@ -113,7 +113,7 @@ impl QuestionnaireChoiceControl {
                     // `on_change` would leave a checked radio inert, but
                     // choosing the selected answer again still confirms it.
                     .when(!disabled, |this| {
-                        this.on_key_down(crate::ui::headless::actions::claim_enter)
+                        this.on_key_down(crate::headless::actions::claim_enter)
                             .on_click(move |_, window, cx| {
                                 let _ = change_state.update(cx, |state, cx| {
                                     state.choose(&item, &value, window, cx)

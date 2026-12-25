@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{layout_direction::LayoutDirection, styled::StyledExt as _};
+use crate::headless::{layout_direction::LayoutDirection, styled::StyledExt as _};
 
 pub(crate) type ChangeHandler = Rc<dyn Fn(bool, &ClickEvent, &mut Window, &mut App)>;
 

@@ -8,7 +8,7 @@ use gpui::SharedString;
 use ropey::Rope;
 use sum_tree::{Bias, SeekTarget, SumTree};
 
-use crate::ui::headless::input::{Position, RopeExt as _};
+use crate::headless::input::{Position, RopeExt as _};
 
 pub type DiagnosticRelatedInformation = lsp_types::DiagnosticRelatedInformation;
 pub(super) type CodeDescription = lsp_types::CodeDescription;

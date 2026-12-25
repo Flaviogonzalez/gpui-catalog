@@ -3,7 +3,7 @@ use std::{ops::Range, rc::Rc};
 
 use gpui::{Bounds, Pixels, ShapedLine, TextAlign, px};
 
-use crate::ui::headless::geometry::Side;
+use crate::headless::geometry::Side;
 
 use super::{WrappingIndent, display_map::LineLayout};
 

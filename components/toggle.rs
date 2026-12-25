@@ -1,6 +1,6 @@
 use gpui::{App, Axis, ElementId, SharedString, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{styled::StyledExt as _, toggle, toggle_group},
     styles::{
         colors::ColorStyled as _,

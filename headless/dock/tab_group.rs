@@ -10,7 +10,7 @@ use gpui::{
     Render, Stateful, Styled as _, WeakEntity, Window, div, prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::geometry::Placement;
+use crate::headless::geometry::Placement;
 
 use super::{
     active::ActiveTracker,

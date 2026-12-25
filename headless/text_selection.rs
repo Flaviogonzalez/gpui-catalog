@@ -22,11 +22,11 @@ use gpui::{
 };
 use unicode_segmentation::UnicodeSegmentation as _;
 
-use crate::ui::headless::text_boundary::{line_range_at, word_range_at};
-use crate::ui::headless::touch_selection::{
+use crate::headless::text_boundary::{line_range_at, word_range_at};
+use crate::headless::touch_selection::{
     EdgeDrag, SelectionEdge, TouchHandle, TouchSelectionSnapshot, caret_in_view, caret_line_box,
 };
-use crate::ui::headless::{auto_scroll::AutoScroll, global_state::GlobalState};
+use crate::headless::{auto_scroll::AutoScroll, global_state::GlobalState};
 
 /// An opaque selection layer identifier.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -1119,7 +1119,7 @@ fn carets_for_multi_click(
     let offset = match run.layout.index_for_position(inside) {
         Ok(offset) if inside == position => offset,
         Ok(offset) | Err(offset) => {
-            crate::ui::headless::text_boundary::offset_beside_text(&run.text, offset)
+            crate::headless::text_boundary::offset_beside_text(&run.text, offset)
         }
     };
     unit_carets(run, offset, click_count)

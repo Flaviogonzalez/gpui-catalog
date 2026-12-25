@@ -1,7 +1,7 @@
 //! Los colores del tema y de la paleta en la cadena de estilos.
 use gpui::{StyleRefinement, Styled, TestAppContext, prelude::*};
 
-use crate::ui::{
+use crate::{
     components::button::Button,
     styles::{
         colors::ColorStyled,

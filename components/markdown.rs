@@ -2,7 +2,7 @@ use gpui::{
     App, ElementId, FontWeight, SharedString, StyleRefinement, Window, div, prelude::*, rems,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         styled::StyledExt as _,
         text::{TextView, TextViewStyle},

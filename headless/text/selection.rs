@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use std::ops::Range;
 
-use crate::ui::headless::text_boundary::is_word_character;
+use crate::headless::text_boundary::is_word_character;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum CharType {

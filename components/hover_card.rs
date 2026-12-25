@@ -2,7 +2,7 @@ use std::rc::Rc;
 
 use gpui::{Anchor, AnyElement, App, ElementId, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{hover_card, styled::StyledExt as _},
     styles::{part::styled, surface::popup, tokens::Theme},
 };

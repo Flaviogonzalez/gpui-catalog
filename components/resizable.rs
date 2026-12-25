@@ -2,12 +2,12 @@ use std::rc::Rc;
 
 use gpui::{Axis, ElementId, div, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::resizable::{self, ResizeHandleRenderer},
     styles::tokens::Theme,
 };
 
-pub use crate::ui::headless::resizable::{
+pub use crate::headless::resizable::{
     ResizablePanel, ResizablePanelGroup, ResizableState, resizable_panel,
 };
 

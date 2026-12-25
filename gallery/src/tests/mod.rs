@@ -16,7 +16,7 @@ use gpui::{
     TestAppContext, VisualTestContext, Window, div, point, prelude::*, px,
 };
 
-use crate::ui::styles::root::Root;
+use crate::styles::root::Root;
 
 type Draw = Box<dyn Fn(&mut Window, &mut App) -> AnyElement>;
 
@@ -51,7 +51,7 @@ pub fn stage<D>(
 where
     D: Fn(&mut Window, &mut App) -> AnyElement + 'static,
 {
-    cx.update(crate::ui::init);
+    cx.update(crate::registry::init);
     let (_, cx) = cx.add_window_view(|window, cx| {
         let draw = build(window, cx);
         let view = cx.new(|_| Stage(Box::new(draw)));

@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use std::{collections::HashSet, time::Duration};
 
-use crate::ui::headless::input::{InputEvent, InputState};
+use crate::headless::input::{InputEvent, InputState};
 use gpui::{
     App, Context, Entity, EventEmitter, FocusHandle, Focusable as _, SharedString, Subscription,
     Task, Window,

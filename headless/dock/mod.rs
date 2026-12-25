@@ -142,7 +142,7 @@
 //! ```ignore
 //! use std::rc::Rc;
 //! use gpui::{px, Context, Window};
-//! use crate::ui::headless::dock::{DockArea, DockLayout, DockPlacement};
+//! use crate::headless::dock::{DockArea, DockLayout, DockPlacement};
 //!
 //! let area = cx.new(|cx| {
 //!     DockArea::new("workspace", Some(1), window, cx).with_renderer(Rc::new(MySkin))

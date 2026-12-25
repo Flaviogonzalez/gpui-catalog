@@ -1,6 +1,6 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use super::*;
-use crate::ui::headless::input::EditorMode;
+use crate::headless::input::EditorMode;
 use std::ops::Range;
 
 use lsp_types::{CompletionItem, Hover};
@@ -111,7 +111,7 @@ impl InputBaseState<EditorMode> {
 
     pub fn present_diagnostic(
         &mut self,
-        diagnostic: crate::ui::headless::input::DiagnosticEntry,
+        diagnostic: crate::headless::input::DiagnosticEntry,
         cx: &mut Context<Self>,
     ) {
         self.diagnostic_popover = Some(Rc::new(diagnostic));

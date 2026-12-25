@@ -97,7 +97,7 @@ pub trait StyledExt: Styled + Sized {
     /// scroll region that has to resolve against the row's height.
     ///
     /// ```
-    /// use crate::ui::headless::StyledExt as _;
+    /// use crate::headless::StyledExt as _;
     /// use gpui::{ParentElement as _, Styled as _, div};
     ///
     /// // A sidebar beside a detail pane, both spanning the full height.

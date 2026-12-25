@@ -7,7 +7,7 @@ use lsp_types::{InlayHint, InlayHintKind, InlayHintLabel};
 use ropey::Rope;
 use std::time::Duration;
 
-use crate::ui::headless::input::{EditorMode, InputBaseState, Lsp, RopeExt};
+use crate::headless::input::{EditorMode, InputBaseState, Lsp, RopeExt};
 
 /// A provider of inlay hints: short labels, such as an inferred type or a
 /// parameter name, drawn between the characters of the text without being
@@ -106,7 +106,7 @@ impl InlayHints {
             self.adjust(&edits[0].0, edits[0].1);
             return;
         }
-        let prefix = crate::ui::headless::input::decorations::prefix_deltas(edits);
+        let prefix = crate::headless::input::decorations::prefix_deltas(edits);
         self.inlays.retain_mut(|inlay| {
             let mut ix = edits.partition_point(|(r, _)| {
                 r.end < inlay.offset || (!r.is_empty() && r.end == inlay.offset)

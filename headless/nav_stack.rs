@@ -9,7 +9,7 @@ use gpui::{
     Window, div, prelude::FluentBuilder as _,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     history::History,
     motion::{MotionStatus, Presence, PresencePhase, Transition},
     styled::StyledExt as _,

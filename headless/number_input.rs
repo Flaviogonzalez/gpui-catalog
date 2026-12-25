@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 #![allow(clippy::all)]
 
-use crate::ui::headless::input::InputState;
+use crate::headless::input::InputState;
 use std::rc::Rc;
 
 use gpui::{
@@ -10,7 +10,7 @@ use gpui::{
     StyleRefinement, Styled, Window, actions, div, prelude::FluentBuilder as _,
 };
 
-use crate::ui::headless::{button::Button, input::InputBase, styled::StyledExt as _};
+use crate::headless::{button::Button, input::InputBase, styled::StyledExt as _};
 
 actions!(number_input, [Increment, Decrement]);
 

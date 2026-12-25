@@ -3,7 +3,7 @@ use gpui::{
     prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{
         dialog::{self, DialogBackdrop, DialogChangeReason, DialogPopup},
         modal_focus::prepare_modal,
@@ -16,7 +16,7 @@ use crate::ui::{
     },
 };
 
-pub use crate::ui::headless::dialog::{DialogHandle, init};
+pub use crate::headless::dialog::{DialogHandle, init};
 
 type OpenChange = Box<dyn Fn(bool, DialogChangeReason, &mut Window, &mut App)>;
 

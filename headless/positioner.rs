@@ -13,7 +13,7 @@ use gpui::{
     Position, Size, Style, Window, point, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     beyond_window::beyond_window_area, geometry::Placement, layout_direction::LayoutDirection,
 };
 use std::{cell::Cell, rc::Rc};
@@ -416,7 +416,7 @@ impl Element for Positioner {
     ) -> (LayoutId, Self::RequestLayoutState) {
         // A popup is never its select root's trigger, even though `deferred`
         // lays it out inside the root.
-        let child_layout_ids = crate::ui::headless::select::outside_triggers(|| {
+        let child_layout_ids = crate::headless::select::outside_triggers(|| {
             self.children
                 .iter_mut()
                 .map(|child| child.request_layout(window, cx))

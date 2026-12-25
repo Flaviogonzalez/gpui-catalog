@@ -8,7 +8,7 @@ use gpui::{App, Axis, Entity, Pixels};
 
 use super::node::{NodeKind, PaneNode, PanelId};
 use super::tree::{PaneTree, RootKind};
-use crate::ui::headless::dock::panel::{Panel, PanelView};
+use crate::headless::dock::panel::{Panel, PanelView};
 
 /// Describes a layout without constructing any entity.
 ///

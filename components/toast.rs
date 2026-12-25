@@ -10,7 +10,7 @@ use super::{
     button::{Button, ButtonSize, ButtonVariant},
     icon::{Icon, IconName},
 };
-use crate::ui::{
+use crate::{
     headless::{
         popup::TOP_PRIORITY,
         root::{Root, RootPlugin},

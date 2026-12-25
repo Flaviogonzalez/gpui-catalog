@@ -9,7 +9,7 @@ use gpui::{
     div,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _,
     actions::{Cancel, Confirm},
     styled::StyledExt as _,

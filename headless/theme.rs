@@ -4,7 +4,7 @@
 use gpui::{App, Global};
 use serde::{Deserialize, Serialize};
 
-use crate::ui::headless::theme_tokens::SemanticThemeTokens;
+use crate::headless::theme_tokens::SemanticThemeTokens;
 
 /// Application-wide defaults for Base behavior modules.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

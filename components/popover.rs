@@ -2,12 +2,12 @@ use std::rc::Rc;
 
 use gpui::{Anchor, AnyElement, App, Context, ElementId, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{popover, styled::StyledExt as _},
     styles::{part::styled, surface::popup, tokens::Theme},
 };
 
-pub use crate::ui::headless::popover::PopoverState;
+pub use crate::headless::popover::PopoverState;
 
 type Trigger = Box<dyn FnOnce(bool, &Window, &App) -> AnyElement>;
 type Content = Rc<dyn Fn(&mut PopoverState, &mut Window, &mut Context<PopoverState>) -> AnyElement>;

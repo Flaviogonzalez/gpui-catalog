@@ -1,9 +1,9 @@
 //! El tema de la aplicación. Los tokens están definidos en `headless`, que también los usa.
 use gpui::{App, Hsla};
 
-use crate::ui::headless::theme;
+use crate::headless::theme;
 
-pub use crate::ui::headless::{
+pub use crate::headless::{
     theme::ThemeAppearance,
     theme_tokens::{
         ColorTokens, RadiusTokens, SemanticThemeTokens as Theme, ShadowTokens, SpacingTokens,

@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use gpui::{Hsla, hsla, rgba};
 
-use crate::ui::styles::tokens::{ColorTokens, Theme};
+use crate::styles::tokens::{ColorTokens, Theme};
 
 /// Paleta clara por defecto.
 pub fn light() -> Theme {

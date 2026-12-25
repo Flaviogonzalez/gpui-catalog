@@ -3,7 +3,7 @@ use gpui::{App, Context, Div, IntoElement, Render, Stateful, Styled as _, Window
 
 use super::{super::headless::root::RootPlugin, tokens::Theme};
 
-pub use crate::ui::headless::root::Root;
+pub use crate::headless::root::Root;
 
 pub fn init(cx: &mut App) {
     Root::register_plugin(cx, |_, _| ThemeRoot);

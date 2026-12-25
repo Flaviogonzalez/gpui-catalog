@@ -9,7 +9,7 @@ use super::{
     icon::{Icon, IconName},
     option_list::{SelectOption, option_list, option_row, step},
 };
-use crate::ui::{
+use crate::{
     headless::{
         actions::{SelectDown, SelectUp},
         element_ext::ElementExt as _,

@@ -61,8 +61,8 @@ fn every_file_belongs_to_one_item() {
 
 /// La galería usa este `init`, así que también prueba que las líneas compilen.
 #[test]
-fn every_init_line_is_in_mod_rs() {
-    let source = fs::read_to_string(root().join("mod.rs")).unwrap();
+fn every_init_line_is_in_the_gallery() {
+    let source = fs::read_to_string(root().join("gallery/src/registry.rs")).unwrap();
     for (name, item) in &table("catalog.toml") {
         for line in item
             .get("init")
@@ -99,7 +99,14 @@ fn headless_needs_only_headless_and_crates() {
         }
         for file in strings(item, "files") {
             let source = fs::read_to_string(root().join(&file)).unwrap();
-            assert!(!source.contains("super::super"), "{file}");
+            for other in [
+                "super::super",
+                "crate::styles",
+                "crate::themes",
+                "crate::components",
+            ] {
+                assert!(!source.contains(other), "{file}: {other}");
+            }
         }
     }
 }

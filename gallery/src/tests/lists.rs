@@ -4,7 +4,7 @@ use gpui::{
 };
 
 use super::{Log, cell, center, click, click_at, click_outside, mark, press, set, stage};
-use crate::ui::components::{
+use crate::components::{
     combobox::Combobox,
     dialog::{Dialog, DialogHandle},
     select::Select,

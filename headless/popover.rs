@@ -10,7 +10,7 @@ use gpui::{
     Subscription, Window, div, prelude::FluentBuilder as _,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     actions::{Cancel, Confirm},
     component_traits::Selectable,
     global_state::DeferredPopover,
@@ -448,7 +448,7 @@ impl RenderOnce for Popover {
             .track_focus(&focus_handle)
             .key_context(CONTENT_CONTEXT)
             // Keep an Enter nothing inside acted on from an outer dialog's confirm.
-            .on_key_down(crate::ui::headless::actions::claim_enter)
+            .on_key_down(crate::headless::actions::claim_enter)
             .on_action(window.listener_for(&state, PopoverState::on_action_cancel))
             .when_some(self.content, |this, content| {
                 this.child(state.update(cx, |state, cx| (content)(state, window, cx)))

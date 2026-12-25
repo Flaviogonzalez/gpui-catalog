@@ -5,7 +5,7 @@ use gpui::{AnyElement, Context, HighlightStyle, Hsla, SharedString, Window};
 use ropey::Rope;
 
 use super::{EditorState, FoldRange, InputEdit};
-use crate::ui::headless::theme_tokens::SemanticThemeTokens;
+use crate::headless::theme_tokens::SemanticThemeTokens;
 
 /// Resolves semantic highlight names into renderable GPUI styles.
 ///

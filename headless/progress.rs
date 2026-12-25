@@ -8,7 +8,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::styled::StyledExt as _;
+use crate::headless::styled::StyledExt as _;
 
 /// An unstyled linear progress root with controlled value accessibility.
 #[derive(IntoElement)]

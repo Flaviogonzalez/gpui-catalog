@@ -3,7 +3,7 @@ use std::{error::Error, fmt, rc::Rc};
 
 use gpui::{Entity, SharedString};
 
-use crate::ui::headless::input::InputState;
+use crate::headless::input::InputState;
 
 /// Validates one questionnaire item against the current questionnaire answers.
 pub type QuestionnaireValidator =

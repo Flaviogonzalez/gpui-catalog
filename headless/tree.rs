@@ -11,7 +11,7 @@ use gpui::{
     UniformListScrollHandle, Window, div, prelude::FluentBuilder as _, uniform_list,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     actions::{
         Confirm, ExtendSelectionDown, ExtendSelectionUp, SelectDown, SelectLeft, SelectRight,
         SelectUp,

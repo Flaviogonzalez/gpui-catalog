@@ -7,7 +7,7 @@ use super::{
     calendar::{Calendar, CalendarEvent, CalendarState, Date},
     icon::{Icon, IconName},
 };
-use crate::ui::{
+use crate::{
     headless::{
         actions::{Cancel, Confirm},
         date_picker,

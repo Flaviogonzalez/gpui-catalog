@@ -194,17 +194,10 @@ impl DockPlacement {
     ///
     /// `Left` and `Right` are the start and end docks: in RTL the left dock
     /// sits against the right edge of the window, and the right dock the left.
-    pub fn physical(
-        self,
-        direction: crate::ui::headless::layout_direction::LayoutDirection,
-    ) -> Self {
+    pub fn physical(self, direction: crate::headless::layout_direction::LayoutDirection) -> Self {
         match (self, direction) {
-            (Self::Left, crate::ui::headless::layout_direction::LayoutDirection::Rtl) => {
-                Self::Right
-            }
-            (Self::Right, crate::ui::headless::layout_direction::LayoutDirection::Rtl) => {
-                Self::Left
-            }
+            (Self::Left, crate::headless::layout_direction::LayoutDirection::Rtl) => Self::Right,
+            (Self::Right, crate::headless::layout_direction::LayoutDirection::Rtl) => Self::Left,
             (placement, _) => placement,
         }
     }

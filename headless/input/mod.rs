@@ -97,10 +97,10 @@ mod undo_manager;
 
 pub(crate) fn init(cx: &mut App) {
     state::init(cx);
-    crate::ui::headless::number_input::init(cx);
+    crate::headless::number_input::init(cx);
 }
 
-pub use crate::ui::headless::number_input::{NumberInputEvent, NumberStep};
+pub use crate::headless::number_input::{NumberInputEvent, NumberStep};
 pub use base::{InputBase, InputContextMenuCapabilities, InputStyles};
 pub use blink_cursor::CursorBlink;
 pub use cursor::Selection;

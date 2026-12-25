@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 use std::{fmt, num::NonZeroU32, rc::Rc, sync::Arc};
 
-use crate::ui::headless::animation::{cubic_bezier, unclamped_cubic_bezier};
+use crate::headless::animation::{cubic_bezier, unclamped_cubic_bezier};
 
 /// The point at which a stepped easing jumps.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

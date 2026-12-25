@@ -17,7 +17,7 @@ use gpui::{
     Window, div, prelude::FluentBuilder as _, px, size,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     element_ext::ElementExt as _, geometry::Placement, layout_direction::LogicalStyledExt as _,
     resizable::PANEL_MIN_SIZE, resizable::ResizablePanelEvent, resizable::ResizableState,
     resizable::ResizeHandleContext, resizable::h_resizable, resizable::resizable_panel,
@@ -1546,9 +1546,9 @@ impl DockArea {
             _ => None,
         };
         // Sizing reads the pointer against the edge the dock physically sits on.
-        let sizing = DockSizing::new(
-            placement.physical(crate::ui::headless::layout_direction::LayoutDirection::global(cx)),
-        )
+        let sizing = DockSizing::new(placement.physical(
+            crate::headless::layout_direction::LayoutDirection::global(cx),
+        ))
         .with_area_bounds(self.bounds)
         .with_opposite_dock_size(opposite.unwrap_or(px(0.)))
         .with_center_min_size(self.center_min_size);

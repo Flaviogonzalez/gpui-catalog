@@ -1,11 +1,11 @@
 use gpui::{App, Entity, Focusable as _, StyleRefinement, Window, prelude::*};
 
-use crate::ui::{
+use crate::{
     headless::{input, styled::StyledExt as _},
     styles::{part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::input::{InputEvent, TextareaState};
+pub use crate::headless::input::{InputEvent, TextareaState};
 
 /// Campo de texto de varias líneas. El estado define cuántas se ven.
 #[derive(IntoElement)]

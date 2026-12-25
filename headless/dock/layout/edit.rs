@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 use gpui::Pixels;
 
-use crate::ui::headless::{geometry::Placement, resizable::PANEL_MIN_SIZE};
+use crate::headless::{geometry::Placement, resizable::PANEL_MIN_SIZE};
 
 use super::node::{NodeId, NodeKind, PaneNode, PanelId};
 use super::tree::PaneTree;

@@ -3,7 +3,7 @@ use std::time::Duration;
 use web_time::Instant;
 
 use super::auto_close::AutoClosedPairs;
-use crate::ui::headless::input::change::Change;
+use crate::headless::input::change::Change;
 
 use super::cursor::CursorSelection;
 

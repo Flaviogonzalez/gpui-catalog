@@ -24,7 +24,7 @@ use gpui::{
     SharedString, Window, point, px,
 };
 
-use crate::ui::headless::{motion::Spring, motion::Transition};
+use crate::headless::{motion::Spring, motion::Transition};
 
 pub use appear::{PlotAppear, PlotAppearScope};
 #[allow(deprecated)]

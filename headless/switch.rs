@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, state_style::StateStyle, styled::StyledExt as _,
 };
 
@@ -120,7 +120,7 @@ impl SwitchTrack {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.checked.then_some(&self.semantic_styles.checked),
@@ -214,7 +214,7 @@ impl SwitchThumb {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.checked.then_some(&self.semantic_styles.checked),
@@ -283,7 +283,7 @@ impl Switch {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.checked.then_some(&self.semantic_styles.checked),
@@ -394,7 +394,7 @@ impl RenderOnce for Switch {
             .when_some(
                 (!disabled).then_some(self.on_change).flatten(),
                 |this, on_change| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| {
                             on_change(!checked, event, window, cx);
                         })

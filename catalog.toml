@@ -224,13 +224,13 @@ requires = ["headless/motion"]
 description = "Selección de un color, sin estilos."
 files = ["headless/color_picker.rs"]
 requires = ["headless/input", "headless/slider", "crates/regex", "crates/smallvec"]
-init = "headless::color_picker::init(cx);"
+init = "crate::headless::color_picker::init(cx);"
 
 ["headless/combobox"]
 description = "Lista con búsqueda, sin estilos."
 files = ["headless/combobox.rs"]
 requires = ["headless/select"]
-init = "headless::combobox::init(cx);"
+init = "crate::headless::combobox::init(cx);"
 
 ["headless/component_traits"]
 description = "Traits de selección, plegado y apertura."
@@ -246,7 +246,7 @@ requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
 description = "Diálogo modal sin estilos: foco, Escape y clic afuera."
 files = ["headless/dialog.rs"]
 requires = ["headless/button", "headless/focus_trap", "headless/popup", "crates/smallvec"]
-init = "headless::dialog::init(cx);"
+init = "crate::headless::dialog::init(cx);"
 
 ["headless/dock"]
 description = "Paneles que se dividen, se agrupan en pestañas y se arrastran, sin estilos."
@@ -292,7 +292,7 @@ requires = ["crates/gpui"]
 description = "Retención del foco."
 files = ["headless/focus_trap.rs"]
 requires = ["crates/gpui"]
-init = "headless::focus_trap::init(cx);"
+init = "crate::headless::focus_trap::init(cx);"
 
 ["headless/geometry"]
 description = "Lados, ejes y ubicaciones."
@@ -303,7 +303,7 @@ requires = ["crates/gpui", "crates/serde"]
 description = "Estado compartido: popups abiertos y toques."
 files = ["headless/global_state.rs"]
 requires = ["crates/gpui"]
-init = "headless::global_state::GlobalState::init(cx);"
+init = "crate::headless::global_state::GlobalState::init(cx);"
 
 ["headless/grid_layout"]
 description = "Grilla con elementos que se mueven y cambian de tamaño, sin estilos."
@@ -317,7 +317,7 @@ requires = [
     "crates/serde",
     "crates/smallvec",
 ]
-init = "headless::grid_layout::init(cx);"
+init = "crate::headless::grid_layout::init(cx);"
 
 ["headless/history"]
 description = "Historial para deshacer y rehacer."
@@ -430,13 +430,13 @@ requires = [
     "crates/unicode-segmentation",
     "crates/web-time",
 ]
-init = "headless::input::init(cx);"
+init = "crate::headless::input::init(cx);"
 
 ["headless/layout_direction"]
 description = "Dirección de lectura."
 files = ["headless/layout_direction.rs"]
 requires = ["crates/gpui", "crates/sys-locale"]
-init = "headless::layout_direction::init(cx);"
+init = "crate::headless::layout_direction::init(cx);"
 
 ["headless/link"]
 description = "Enlace sin estilos."
@@ -542,7 +542,7 @@ requires = ["headless/motion", "headless/theme", "crates/itertools", "crates/num
 description = "Superficie que se abre con un clic, sin estilos."
 files = ["headless/popover.rs"]
 requires = ["headless/component_traits", "headless/global_state", "headless/popup"]
-init = "headless::popover::init(cx);"
+init = "crate::headless::popover::init(cx);"
 
 ["headless/popup"]
 description = "Contenido anclado a otro elemento."
@@ -596,7 +596,7 @@ requires = [
     "crates/objc2-app-kit",
     "crates/windows",
 ]
-init = "headless::reduce_motion::init(cx);"
+init = "crate::headless::reduce_motion::init(cx);"
 
 ["headless/resizable"]
 description = "Paneles con divisores que se arrastran, sin estilos."
@@ -618,7 +618,7 @@ requires = ["crates/gpui"]
 description = "Primera vista de cada ventana: Tab y plugins."
 files = ["headless/root.rs"]
 requires = ["headless/focus_trap", "headless/macos_accessibility", "headless/reveal_focus", "headless/styled"]
-init = "headless::root::init(cx);"
+init = "crate::headless::root::init(cx);"
 
 ["headless/scrollable_mask"]
 description = "Desplazamiento con la rueda sobre un área."
@@ -640,7 +640,7 @@ requires = [
 description = "Lista desplegable, sin estilos."
 files = ["headless/select.rs"]
 requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
-init = "headless::select::init(cx);"
+init = "crate::headless::select::init(cx);"
 
 ["headless/selectable_text"]
 description = "Texto que se puede seleccionar."
@@ -656,7 +656,7 @@ requires = ["crates/gpui", "crates/rustc-hash"]
 description = "Panel lateral modal, sin estilos."
 files = ["headless/sheet.rs"]
 requires = ["headless/actions", "headless/focus_trap", "headless/styled"]
-init = "headless::sheet::init(cx);"
+init = "crate::headless::sheet::init(cx);"
 
 ["headless/slider"]
 description = "Deslizador de un valor o un rango, sin estilos."
@@ -753,7 +753,7 @@ requires = [
     "crates/unicode-linebreak",
     "crates/unicode-segmentation",
 ]
-init = "headless::text::init(cx);"
+init = "crate::headless::text::init(cx);"
 
 ["headless/text_boundary"]
 description = "Límites de palabras."
@@ -764,7 +764,7 @@ requires = ["crates/gpui", "crates/unicode-bidi"]
 description = "Edición de texto de una línea, sin estilos. Más chico que `headless/input`."
 files = ["headless/text_input.rs"]
 requires = ["headless/a11y_disabled", "headless/text_boundary", "headless/undo_history", "crates/unicode-segmentation"]
-init = "headless::text_input::init(cx);"
+init = "crate::headless::text_input::init(cx);"
 
 ["headless/text_selection"]
 description = "Selección de texto entre elementos."
@@ -781,7 +781,7 @@ requires = [
 description = "Selección y copia de texto en toda la ventana."
 files = ["headless/text_selection_root.rs"]
 requires = ["headless/input", "headless/root", "headless/text_selection"]
-init = "headless::text_selection_root::init(cx);"
+init = "crate::headless::text_selection_root::init(cx);"
 
 ["headless/theme"]
 description = "Tema activo."
@@ -797,7 +797,7 @@ requires = ["crates/gpui", "crates/serde"]
 description = "Hora por partes, sin estilos."
 files = ["headless/time_field.rs"]
 requires = ["headless/input", "crates/jiff"]
-init = "headless::time_field::init(cx);"
+init = "crate::headless::time_field::init(cx);"
 
 ["headless/toast"]
 description = "Avisos apilados, sin estilos."
@@ -839,7 +839,7 @@ requires = ["crates/gpui"]
 description = "Árbol con teclado y selección, sin estilos."
 files = ["headless/tree.rs"]
 requires = ["headless/input", "headless/selection"]
-init = "headless::tree::init(cx);"
+init = "crate::headless::tree::init(cx);"
 
 ["headless/undo_history"]
 description = "Pasos para deshacer y rehacer texto."
@@ -870,7 +870,7 @@ requires = ["headless/styled"]
 description = "Primera vista de cada ventana, con el fondo y el texto del tema."
 files = ["styles/root.rs"]
 requires = ["headless/reduce_motion", "headless/root", "themes/light", "crates/gpui_platform"]
-init = "styles::root::init(cx);"
+init = "crate::styles::root::init(cx);"
 
 ["styles/surface"]
 description = "Marco de los campos y superficie de lo que flota."
@@ -891,7 +891,7 @@ requires = ["styles/tokens"]
 description = "Tema claro."
 files = ["themes/light.rs"]
 requires = ["styles/tokens"]
-init = "themes::light::light().set(cx);"
+init = "crate::themes::light::light().set(cx);"
 
 ["components/accordion"]
 description = "Secciones que se abren y se cierran."
@@ -967,7 +967,7 @@ requires = [
     "styles/colors",
     "styles/surface",
 ]
-init = "components::date_picker::init(cx);"
+init = "crate::components::date_picker::init(cx);"
 
 ["components/dialog"]
 description = "Diálogo modal con encabezado, cuerpo y pie."
@@ -1149,7 +1149,7 @@ requires = [
     "headless/toast",
     "styles/colors",
 ]
-init = "components::toast::init(cx);"
+init = "crate::components::toast::init(cx);"
 
 ["components/toggle"]
 description = "Botón que queda apretado, solo o en grupo."

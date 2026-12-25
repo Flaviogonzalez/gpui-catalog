@@ -9,9 +9,7 @@ use gpui::{
     point, prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
-    actions::Cancel, focus_trap::FocusTrapElement as _, styled::StyledExt as _,
-};
+use crate::headless::{actions::Cancel, focus_trap::FocusTrapElement as _, styled::StyledExt as _};
 
 const CONTEXT: &str = "Sheet";
 

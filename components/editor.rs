@@ -1,11 +1,11 @@
 use gpui::{App, Entity, Focusable as _, StyleRefinement, Window, prelude::*, px};
 
-use crate::ui::{
+use crate::{
     headless::{input, styled::StyledExt as _},
     styles::{part::styled, surface::field, tokens::Theme},
 };
 
-pub use crate::ui::headless::input::{EditorState, InputEvent};
+pub use crate::headless::input::{EditorState, InputEvent};
 
 /// Editor de código. El lenguaje, los números de línea y el resaltado van en el estado.
 #[derive(IntoElement)]

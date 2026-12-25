@@ -17,10 +17,10 @@ pub use super::text_wrapper::WrappingIndent;
 use super::text_wrapper::{FontSpan, LineItem, WrapDisplayPoint};
 use super::wrap_map::WrapMap;
 use super::{BufferPoint, DisplayPoint};
-use crate::ui::headless::input::Point as TreeSitterPoint;
-use crate::ui::headless::input::Spacer;
-use crate::ui::headless::input::display_map::WrapPoint;
-use crate::ui::headless::input::rope_ext::RopeExt as _;
+use crate::headless::input::Point as TreeSitterPoint;
+use crate::headless::input::Spacer;
+use crate::headless::input::display_map::WrapPoint;
+use crate::headless::input::rope_ext::RopeExt as _;
 
 /// DisplayMap is the main interface for Editor/Input coordinate mapping.
 ///

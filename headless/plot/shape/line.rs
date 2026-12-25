@@ -6,7 +6,7 @@ use gpui::{
     quad, size,
 };
 
-use crate::ui::headless::plot::{Curve, PathCache, ShapeKey, origin_point};
+use crate::headless::plot::{Curve, PathCache, ShapeKey, origin_point};
 
 #[allow(clippy::type_complexity)]
 pub struct Line<T> {

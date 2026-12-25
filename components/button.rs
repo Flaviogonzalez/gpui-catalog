@@ -3,7 +3,7 @@ use gpui::{
     Window, prelude::*, px,
 };
 
-use crate::ui::{
+use crate::{
     headless::{button, styled::StyledExt as _},
     styles::{
         colors::ColorStyled as _,

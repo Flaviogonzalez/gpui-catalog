@@ -1,6 +1,6 @@
 # gpui-catalog
 
-Componentes, comportamiento sin estilos, tokens y temas para [GPUI](https://github.com/zed-industries/gpui). Se instalan con `gpui-registry`, que copia el código a la aplicación. No depende de `gpui-kit`.
+Componentes, comportamiento sin estilos, tokens y temas para [GPUI](https://github.com/zed-industries/gpui). Se instalan con `gpui-registry`, que copia cada carpeta a `src` de la aplicación. No depende de `gpui-kit`.
 
 Requiere el Rust estable más reciente, porque GPUI lo sigue de cerca.
 
@@ -9,10 +9,27 @@ Requiere el Rust estable más reciente, porque GPUI lo sigue de cerca.
 - `components`: componentes con estilos.
 - `headless`: los módulos de `gpui-base` 1.1.0, con el comportamiento y sin estilos. No puede depender de `styles`, `themes` ni `components`.
 - `styles`: tokens del tema y `Root`, que tiene que ser la primera vista de cada ventana.
-- `themes`: paletas. `ui::init` activa la clara; para usar otra, se la activa después.
+- `themes`: paletas. `registry::init` activa la clara; para usar otra, se la activa después.
 - `gallery`: aplicación que muestra los componentes, con sus tests. No se instala.
 
 `cargo run -p gallery` abre la galería, y su [código](gallery/src/main.rs) sirve de ejemplo.
+
+## En una aplicación existente
+
+La vista de cada ventana va dentro de `Root`, que aplica el fondo y el texto del tema. `registry::init` se llama antes de abrir la primera:
+
+```rust
+use crate::styles::root::Root;
+
+registry::init(cx);
+cx.open_window(WindowOptions::default(), |window, cx| {
+    let view = cx.new(|_| MyView);
+    cx.new(|cx| Root::new(view, window, cx))
+})
+.detach_and_log_err(cx);
+```
+
+`MyView` es la vista que ya tiene la aplicación. En un proyecto nuevo, `gpui-registry init` ya deja esto en `src/main.rs`.
 
 ## Colores
 
@@ -25,7 +42,7 @@ Los métodos vienen de los traits `ColorStyled` y `PaletteStyled`. Cada color es
 
 1. Crear el archivo en la carpeta de su tipo.
 2. Declararlo en el `mod.rs` de su carpeta, que usa la galería. Los archivos de una subcarpeta se declaran en el `mod.rs` de ella, que también va en `files`.
-3. Agregar su entrada en [`catalog.toml`](catalog.toml). Si tiene `init`, sumar esa línea al `init` de [`mod.rs`](mod.rs).
+3. Agregar su entrada en [`catalog.toml`](catalog.toml). Si tiene `init`, esa línea empieza con `crate::` y se suma también a [`registry.rs`](gallery/src/registry.rs), de la galería.
 
 `cargo test` controla que los archivos y `catalog.toml` coincidan, y que `headless` no dependa de los estilos. Si falta el paso 2 no avisa, y la galería no compila ese archivo. Para probarlo en una aplicación antes de subirlo, se indica esta carpeta en su `gpui-registry.toml`.
 

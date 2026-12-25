@@ -11,7 +11,7 @@ use gpui::{
     prelude::FluentBuilder as _, px,
 };
 
-use crate::ui::headless::{
+use crate::headless::{
     element_ext::ElementExt as _,
     motion::{Spring, spring},
     styled::StyledExt as _,

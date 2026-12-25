@@ -11,7 +11,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{
+use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, component_traits::Selectable, state_style::StateStyle,
     styled::RoleOverride, styled::StyledExt as _,
 };
@@ -165,7 +165,7 @@ impl Button {
     }
 
     fn resolved_style(&self) -> StyleRefinement {
-        crate::ui::headless::state_style::resolve_style(
+        crate::headless::state_style::resolve_style(
             &self.style,
             [
                 self.selected.then_some(&self.semantic_styles.selected),
@@ -313,7 +313,7 @@ impl RenderOnce for Button {
             .when_some(
                 (!disabled).then_some(on_click).flatten(),
                 |this, on_click| {
-                    this.on_key_down(crate::ui::headless::actions::claim_enter)
+                    this.on_key_down(crate::headless::actions::claim_enter)
                         .on_click(move |event, window, cx| {
                             on_click(event, window, cx);
                         })

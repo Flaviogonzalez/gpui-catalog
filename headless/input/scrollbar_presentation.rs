@@ -1,7 +1,7 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
 //
 //! Presentation hook for an editor's existing viewport, without a second scroll system.
-use crate::ui::headless::{
+use crate::headless::{
     scrollbar::ScrollbarAxis, scrollbar::ScrollbarHandle, scrollbar::ScrollbarPlacement,
 };
 use gpui::{AnyElement, App, Bounds, Pixels, Point, ScrollHandle, Size, Window};

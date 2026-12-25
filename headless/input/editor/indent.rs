@@ -1,6 +1,6 @@
 // Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
-use crate::ui::headless::input::{EditorLineNumberRenderer, InputModeKind};
-use crate::ui::headless::input::{
+use crate::headless::input::{EditorLineNumberRenderer, InputModeKind};
+use crate::headless::input::{
     Indent, IndentInline, InputBaseState, Outdent, OutdentInline, RopeExt, cursor::CursorSelection,
     element::TextElement, layout::LastLayout, mode::LayoutMode,
 };
@@ -10,8 +10,8 @@ use gpui::{
 };
 use ropey::RopeSlice;
 
-use crate::ui::headless::input::indent_guides::{CONTEXT_SCAN_LINES, row_guides};
-use crate::ui::headless::input::undo_manager::EditIntent;
+use crate::headless::input::indent_guides::{CONTEXT_SCAN_LINES, row_guides};
+use crate::headless::input::undo_manager::EditIntent;
 
 #[derive(Debug, Copy, Clone)]
 pub struct TabSize {
@@ -220,7 +220,7 @@ pub(crate) struct IndentGuidePaths {
 }
 
 /// Indent guides are a code-editor affordance.
-impl InputBaseState<crate::ui::headless::input::EditorMode> {
+impl InputBaseState<crate::headless::input::EditorMode> {
     /// Set whether to show indent guides, default is true.
     #[doc(hidden)]
     pub fn indent_guides(mut self, indent_guides: bool) -> Self {
@@ -523,7 +523,7 @@ enum IndentDirection {
 }
 
 /// Tab size only means something where there is more than one line to indent.
-impl<M: crate::ui::headless::input::MultiLineMode> InputBaseState<M> {
+impl<M: crate::headless::input::MultiLineMode> InputBaseState<M> {
     /// Set the tab size for the input.
     #[doc(hidden)]
     pub fn tab_size(mut self, tab: TabSize) -> Self {

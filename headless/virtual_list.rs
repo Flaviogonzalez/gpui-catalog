@@ -28,7 +28,7 @@ use gpui::{
 };
 use smallvec::SmallVec;
 
-use crate::ui::headless::{event::InteractiveElementExt as _, geometry::AxisExt};
+use crate::headless::{event::InteractiveElementExt as _, geometry::AxisExt};
 
 struct VirtualListScrollHandleState {
     axis: Axis,
@@ -64,12 +64,12 @@ impl AsRef<ScrollHandle> for VirtualListScrollHandle {
 }
 
 impl VirtualListScrollHandle {
-    pub(crate) fn scroll_key(&self) -> crate::ui::headless::scroll_bounce::ScrollKey {
-        crate::ui::headless::scroll_bounce::ScrollKey(Rc::as_ptr(&self.state) as *const ())
+    pub(crate) fn scroll_key(&self) -> crate::headless::scroll_bounce::ScrollKey {
+        crate::headless::scroll_bounce::ScrollKey(Rc::as_ptr(&self.state) as *const ())
     }
 }
 
-impl crate::ui::headless::scrollbar::ScrollbarHandle for VirtualListScrollHandle {
+impl crate::headless::scrollbar::ScrollbarHandle for VirtualListScrollHandle {
     fn viewport_bounds(&self) -> Bounds<Pixels> {
         self.base_handle.bounds()
     }
@@ -807,7 +807,7 @@ impl Element for VirtualList {
     ) {
         if let Some(hitbox) = hitbox.as_ref() {
             self.paint_scroll_claim(hitbox, window);
-            crate::ui::headless::reveal_tab_focus::viewport(
+            crate::headless::reveal_tab_focus::viewport(
                 window,
                 Rc::new(self.scroll_handle.clone()),
                 self.axis.into(),
@@ -845,15 +845,15 @@ impl VirtualList {
         // Registered before the base paints: capture runs before the
         // children claim, and bubble runs after the base's own handler.
         window.on_mouse_event(move |event: &gpui::ScrollEvent, phase, window, cx| {
-            crate::ui::headless::scroll_bounce::observe_scroll(event, phase, window, cx);
+            crate::headless::scroll_bounce::observe_scroll(event, phase, window, cx);
             if !id.should_handle_scroll(window) {
                 return;
             }
             if phase.capture() {
                 // Give up a claim this list still holds from an earlier
                 // event, so a packet it declines is not stopped in bubble.
-                let _ = crate::ui::headless::scroll_bounce::claimed_around(id, window, cx);
-                let delta = crate::ui::headless::event::wheel_pixels(
+                let _ = crate::headless::scroll_bounce::claimed_around(id, window, cx);
+                let delta = crate::headless::event::wheel_pixels(
                     event.delta,
                     window.line_height(),
                     handle.bounds().size,
@@ -875,9 +875,9 @@ impl VirtualList {
                 if along
                     && max > px(0.)
                     && has_room
-                    && !crate::ui::headless::scroll_bounce::owner_scrolls(key, cx)
+                    && !crate::headless::scroll_bounce::owner_scrolls(key, cx)
                 {
-                    crate::ui::headless::scroll_bounce::claim_scroll(
+                    crate::headless::scroll_bounce::claim_scroll(
                         id,
                         Some(key),
                         false,
@@ -886,7 +886,7 @@ impl VirtualList {
                         cx,
                     );
                 }
-            } else if crate::ui::headless::scroll_bounce::take_scroll(id, event, cx).is_some() {
+            } else if crate::headless::scroll_bounce::take_scroll(id, event, cx).is_some() {
                 cx.stop_propagation();
             }
         });
