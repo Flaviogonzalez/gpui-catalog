@@ -20,7 +20,7 @@ pub use crate::headless::dialog::{DialogHandle, init};
 
 type OpenChange = Box<dyn Fn(bool, DialogChangeReason, &mut Window, &mut App)>;
 
-/// Diálogo modal. Hay que dibujarlo siempre, también cerrado, para que pueda devolver el foco.
+/// Modal dialog. It must always be rendered, even when closed, so that it can return the focus.
 #[derive(IntoElement)]
 pub struct Dialog {
     id: ElementId,
@@ -33,7 +33,7 @@ pub struct Dialog {
 }
 
 impl Dialog {
-    /// `label` es el nombre del diálogo para lectores de pantalla.
+    /// `label` is the name of the dialog for screen readers.
     pub fn new(
         id: impl Into<ElementId>,
         label: impl Into<SharedString>,
@@ -50,7 +50,7 @@ impl Dialog {
         }
     }
 
-    /// Con `false`, ni Escape ni un clic afuera lo cierran.
+    /// With `false`, neither Escape nor an outside click closes it.
     pub fn closable(mut self, closable: bool) -> Self {
         self.closable = closable;
         self
@@ -114,7 +114,7 @@ part!(DialogTitle, |base, cx| base
     .font_weight(FontWeight::SEMIBOLD));
 part!(DialogDescription, |base, cx| base.text_muted_foreground(cx));
 part!(
-    /// Única parte del diálogo que scrollea cuando el contenido no entra.
+    /// The only part of the dialog that scrolls when the content does not fit.
     DialogBody,
     |base, _cx| base
         .id("dialog-body")

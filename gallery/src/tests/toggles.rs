@@ -26,7 +26,7 @@ fn a_checkbox_toggles_with_mouse_and_keyboard(cx: &mut TestAppContext) {
                 .child(
                     Checkbox::new("on")
                         .state(*state.read(cx))
-                        .child(mark("on", "Acepto"))
+                        .child(mark("on", "I accept"))
                         .on_change(move |next, _, cx| {
                             log.push(format!("{next:?}"));
                             set(&state, *next, cx);
@@ -58,13 +58,13 @@ fn a_switch_and_a_toggle_change(cx: &mut TestAppContext) {
                 .child(
                     Switch::new("switch")
                         .checked(true)
-                        .child(mark("switch", "Avisos"))
+                        .child(mark("switch", "Notifications"))
                         .on_change(move |on, _, _| a.push(format!("switch {on}"))),
                 )
                 .child(
                     ToggleGroup::new("group").child(
                         Toggle::new("bold")
-                            .child(mark("bold", "Negrita"))
+                            .child(mark("bold", "Bold"))
                             .on_change(move |on, _, _| b.push(format!("bold {on}"))),
                     ),
                 )
@@ -109,9 +109,9 @@ fn tabs_change_with_mouse_and_arrows(cx: &mut TestAppContext) {
         move |_, cx| {
             let (target, log) = (value.clone(), log.clone());
             Tabs::new("tabs", value.read(cx).clone())
-                .tab("one", mark("one", "Uno"))
+                .tab("one", mark("one", "One"))
                 .disabled_tab("off", mark("off", "No"))
-                .tab("two", mark("two", "Dos"))
+                .tab("two", mark("two", "Two"))
                 .on_change(move |next, _, cx| {
                     log.push(next);
                     set(&target, next.to_string(), cx);
@@ -138,17 +138,17 @@ fn accordion_and_collapsible_show_their_content(cx: &mut TestAppContext) {
             div()
                 .child(
                     Accordion::new("accordion").child(
-                        AccordionItem::new("item", mark("title", "Título"))
+                        AccordionItem::new("item", mark("title", "Title"))
                             .open(shown)
                             .on_change(move |open, _, cx| set(&target, *open, cx))
-                            .child(mark("panel", "Contenido")),
+                            .child(mark("panel", "Content")),
                     ),
                 )
                 .child(
                     Collapsible::new("collapsible")
                         .open(shown)
-                        .child("Siempre")
-                        .content(mark("collapsed", "A veces")),
+                        .child("Always")
+                        .content(mark("collapsed", "Sometimes")),
                 )
                 .into_any_element()
         }
@@ -184,7 +184,7 @@ fn pagination_moves_and_stops_at_the_ends(cx: &mut TestAppContext) {
             .into_any_element()
         }
     });
-    // Los botones miden 32 px con 4 px entre ellos.
+    // The buttons are 32 px wide with 4 px between them.
     let start = cx.debug_bounds("pages").unwrap().origin;
     let at = |index: f32| start + gpui::point(gpui::px(16. + 36. * index), gpui::px(16.));
     super::click_at(at(0.), cx);
@@ -212,12 +212,12 @@ fn a_link_activates_and_a_toolbar_moves_with_arrows(cx: &mut TestAppContext) {
             div()
                 .child(
                     Link::new("link")
-                        .child(mark("link", "Ver más"))
+                        .child(mark("link", "See more"))
                         .on_activate(move |_, _, _| link.push("link")),
                 )
                 .child(
                     Toolbar::new("toolbar")
-                        .child(ToolbarGroup::new("edit", "Edición").child(button("cut")))
+                        .child(ToolbarGroup::new("edit", "Editing").child(button("cut")))
                         .child(ToolbarSeparator::new())
                         .child(button("copy")),
                 )

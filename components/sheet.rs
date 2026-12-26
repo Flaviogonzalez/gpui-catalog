@@ -36,7 +36,7 @@ pub enum SheetSide {
 
 type OpenChange = Rc<dyn Fn(&bool, &mut Window, &mut App)>;
 
-/// Panel lateral modal. Hay que dibujarlo siempre, también cerrado, para que pueda devolver el foco.
+/// Modal side panel. It must always be rendered, even when closed, so that it can return the focus.
 #[derive(IntoElement)]
 pub struct Sheet {
     id: ElementId,
@@ -49,7 +49,7 @@ pub struct Sheet {
 }
 
 impl Sheet {
-    /// `label` es el nombre del panel para lectores de pantalla.
+    /// `label` is the name of the panel for screen readers.
     pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>, open: bool) -> Self {
         Self {
             id: id.into(),
@@ -67,7 +67,7 @@ impl Sheet {
         self
     }
 
-    /// Escape y el clic afuera piden cerrarlo. Cambiar `open` queda a cargo de quien lo usa.
+    /// Escape and outside clicks request closing it. The caller changes `open`.
     pub fn on_open_change(
         mut self,
         handler: impl Fn(&bool, &mut Window, &mut App) + 'static,
@@ -119,7 +119,7 @@ impl RenderOnce for Sheet {
             })
             .refine_style(&self.style)
             .children(self.children);
-        // El panel entra desde su borde: una caja del tamaño de la ventana lo lleva consigo.
+        // The panel enters from its edge: a box the size of the window carries it.
         let slide = div()
             .absolute()
             .size_full()

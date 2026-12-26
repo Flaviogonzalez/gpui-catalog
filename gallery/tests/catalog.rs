@@ -1,4 +1,4 @@
-//! Controla que `catalog.toml` y los archivos coincidan.
+//! Checks that `catalog.toml` and the files match.
 use std::{
     collections::BTreeSet,
     fs,
@@ -47,19 +47,19 @@ fn every_file_belongs_to_one_item() {
         .collect();
     let mut present = Vec::new();
     for folder in fs::read_dir(root()).unwrap().map(|entry| entry.unwrap()) {
-        // Las carpetas del catálogo son las que tienen un `mod.rs`.
+        // The folders of the catalog are the ones with a `mod.rs`.
         if folder.path().join("mod.rs").exists() {
             rust_files(&folder.path(), &mut present);
         }
     }
-    // El `mod.rs` de cada carpeta del catálogo lo escribe el CLI.
+    // The CLI writes the `mod.rs` of each folder of the catalog.
     present.retain(|file| file.matches('/').count() > 1 || !file.ends_with("/mod.rs"));
     indexed.sort();
     present.sort();
     assert_eq!(indexed, present);
 }
 
-/// La galería usa este `init`, así que también prueba que las líneas compilen.
+/// The gallery uses this `init`, so it also checks that the lines compile.
 #[test]
 fn every_init_line_is_in_the_gallery() {
     let source = fs::read_to_string(root().join("gallery/src/registry.rs")).unwrap();
@@ -94,7 +94,7 @@ fn headless_needs_only_headless_and_crates() {
         for required in strings(item, "requires") {
             assert!(
                 required.starts_with("headless/") || required.starts_with("crates/"),
-                "{name} necesita {required}"
+                "{name} requires {required}"
             );
         }
         for file in strings(item, "files") {
@@ -111,7 +111,7 @@ fn headless_needs_only_headless_and_crates() {
     }
 }
 
-/// Nombre, versión, features y sistema de cada crate de una tabla de dependencias.
+/// Name, version, features and system of each crate in a table of dependencies.
 fn crates(table: &Table, target: Option<&str>) -> BTreeSet<String> {
     let describe = |(name, crate_): (&String, &toml::Value)| {
         let version = crate_
@@ -122,7 +122,7 @@ fn crates(table: &Table, target: Option<&str>) -> BTreeSet<String> {
             .get("target")
             .and_then(|target| target.as_str())
             .or(target)
-            .unwrap_or("todos");
+            .unwrap_or("all");
         let features = strings(crate_, "features");
         let default = crate_
             .get("default-features")
@@ -132,7 +132,7 @@ fn crates(table: &Table, target: Option<&str>) -> BTreeSet<String> {
     table.iter().map(describe).collect()
 }
 
-/// La galería tiene que probar las mismas dependencias que se instalan.
+/// The gallery must test the same dependencies that are installed.
 #[test]
 fn gallery_uses_the_catalog_crates() {
     let manifest = table("gallery/Cargo.toml");

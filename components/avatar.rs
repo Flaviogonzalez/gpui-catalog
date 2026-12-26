@@ -8,7 +8,7 @@ use crate::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-/// Imagen de una persona, o sus iniciales si no tiene.
+/// Image of a person, or their initials without one.
 #[derive(IntoElement)]
 pub struct Avatar {
     name: SharedString,
@@ -44,7 +44,7 @@ impl RenderOnce for Avatar {
             .fallback(
                 AvatarFallback::new()
                     .size_full()
-                    // `overflow_hidden` recorta en rectángulo, sin las esquinas redondeadas.
+                    // `overflow_hidden` clips to a rectangle, without the rounded corners.
                     .rounded(theme.radius.full)
                     .flex()
                     .items_center()
@@ -67,7 +67,7 @@ impl RenderOnce for Avatar {
     }
 }
 
-/// Las iniciales de la primera y la última palabra.
+/// The initials of the first and last word.
 fn initials(name: &str) -> String {
     let mut words = name.split_whitespace();
     let first = words.next().and_then(|word| word.chars().next());

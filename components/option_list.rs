@@ -1,4 +1,4 @@
-//! Opciones y filas que comparten `select` y `combobox`.
+//! Options and rows shared by `select` and `combobox`.
 use gpui::{
     AnyElement, App, ElementId, Role, ScrollHandle, SharedString, Stateful, div, prelude::*, px,
 };
@@ -12,7 +12,7 @@ pub struct SelectOption {
     pub label: SharedString,
 }
 
-/// El índice de al lado, dando la vuelta en los extremos.
+/// The next index in either direction, wrapping around at the ends.
 pub fn step(active: Option<usize>, count: usize, forward: bool) -> Option<usize> {
     match (active, count) {
         (_, 0) => None,

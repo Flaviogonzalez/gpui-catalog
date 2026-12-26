@@ -1,4 +1,4 @@
-//! El estilo de texto y el fondo del tema, en la raíz de cada ventana.
+//! The text style and background of the theme, at the root of each window.
 use gpui::{App, Context, Div, IntoElement, Render, Stateful, Styled as _, Window, div};
 
 use super::{super::headless::root::RootPlugin, tokens::Theme};

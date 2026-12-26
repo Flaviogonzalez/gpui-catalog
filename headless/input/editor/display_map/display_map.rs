@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 /// DisplayMap: Public facade for Editor/Input display mapping.
 ///
 /// This combines WrapMap, FoldMap and SpacerMap to provide a unified API:

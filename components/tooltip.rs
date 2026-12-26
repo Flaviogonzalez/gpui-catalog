@@ -26,7 +26,7 @@ impl Render for Tooltip {
     }
 }
 
-/// Para `.tooltip(tooltip("Guardar"))`, en cualquier elemento con `id`.
+/// For `.tooltip(tooltip("Save"))`, on any element with an `id`.
 pub fn tooltip(text: impl Into<SharedString>) -> impl Fn(&mut Window, &mut App) -> AnyView {
     let text = text.into();
     move |_, cx| cx.new(|_| Tooltip(text.clone())).into()

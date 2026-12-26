@@ -25,7 +25,7 @@ use crate::{
 const CLOSED: &str = "DatePicker";
 const OPEN: &str = "DatePickerOpen";
 
-/// Abierto, Enter y las flechas son del calendario.
+/// When open, Enter and the arrow keys belong to the calendar.
 pub fn init(cx: &mut App) {
     cx.bind_keys([
         KeyBinding::new("enter", Confirm { secondary: false }, Some(CLOSED)),
@@ -35,7 +35,7 @@ pub fn init(cx: &mut App) {
     ]);
 }
 
-/// Campo que abre un calendario. Los estilos se aplican al campo.
+/// Field that opens a calendar. The styles apply to the field.
 #[derive(IntoElement)]
 pub struct DatePicker {
     id: ElementId,
@@ -55,8 +55,8 @@ impl DatePicker {
             id: id.into(),
             state: state.clone(),
             label: None,
-            placeholder: "Elija una fecha".into(),
-            format: "%d/%m/%Y".into(),
+            placeholder: "Choose a date".into(),
+            format: "%Y-%m-%d".into(),
             months: 1,
             disabled: false,
             invalid: false,
@@ -64,7 +64,7 @@ impl DatePicker {
         }
     }
 
-    /// Nombre para lectores de pantalla. Por defecto, el texto que se ve sin fecha.
+    /// Name for screen readers. By default, the text shown without a date.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
         self
@@ -75,7 +75,7 @@ impl DatePicker {
         self
     }
 
-    /// En la notación de `strftime`.
+    /// In `strftime` notation.
     pub fn format(mut self, format: impl Into<SharedString>) -> Self {
         self.format = format.into();
         self

@@ -15,7 +15,7 @@ use crate::{
 
 type Change = Rc<dyn Fn(&SharedString, &mut Window, &mut App)>;
 
-/// Opciones excluyentes. Las flechas pasan de una a otra.
+/// Exclusive options. The arrow keys move between them.
 #[derive(IntoElement)]
 pub struct RadioGroup {
     id: ElementId,

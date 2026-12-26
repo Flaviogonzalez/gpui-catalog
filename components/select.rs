@@ -27,7 +27,7 @@ use crate::{
 
 type Change = Rc<dyn Fn(&SharedString, &mut Window, &mut App)>;
 
-/// Lista desplegable. Los estilos se aplican al campo.
+/// Dropdown list. The styles apply to the field.
 #[derive(IntoElement)]
 pub struct Select {
     id: ElementId,
@@ -42,12 +42,12 @@ pub struct Select {
 }
 
 impl Select {
-    /// `label` es el nombre del campo para lectores de pantalla.
+    /// `label` is the name of the field for screen readers.
     pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self {
             id: id.into(),
             label: label.into(),
-            placeholder: "Elija una opción".into(),
+            placeholder: "Choose an option".into(),
             value: None,
             disabled: false,
             invalid: false,

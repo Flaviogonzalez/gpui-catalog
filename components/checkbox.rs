@@ -17,7 +17,7 @@ use crate::{
 
 pub use crate::headless::checkbox::CheckboxState;
 
-/// Casilla. Los hijos son su texto.
+/// Checkbox. The children are its text.
 #[derive(IntoElement)]
 pub struct Checkbox {
     base: checkbox::Checkbox,
@@ -58,7 +58,7 @@ impl Checkbox {
         self
     }
 
-    /// Nombre para lectores de pantalla. Por defecto, el texto de los hijos.
+    /// Name for screen readers. By default, the text of the children.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
         self

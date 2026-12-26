@@ -13,8 +13,8 @@ use crate::{
     },
 };
 
-/// Área que scrollea, con su barra. El tamaño se lo da quien la usa. El relleno y la distribución
-/// se aplican al contenido, así que se desplazan con él.
+/// Scrollable area with its scrollbar. The caller sets its size. The padding and layout
+/// apply to the content, so they scroll with it.
 #[derive(IntoElement)]
 pub struct ScrollArea {
     id: ElementId,
@@ -49,7 +49,7 @@ impl ScrollArea {
 styled!(ScrollArea);
 parent!(ScrollArea);
 
-/// Saca de `style` lo que ordena a los hijos.
+/// Takes out of `style` what lays out the children.
 fn take_content_style(style: &mut StyleRefinement) -> StyleRefinement {
     StyleRefinement {
         display: style.display.take(),
@@ -94,7 +94,7 @@ impl RenderOnce for ScrollArea {
     }
 }
 
-/// La barra sola, para listas que manejan su desplazamiento. Va dentro de un elemento `relative`.
+/// Only the scrollbar, for lists that handle their own scrolling. It goes inside a `relative` element.
 pub fn scrollbar<H: ScrollbarHandle + Clone>(
     handle: &H,
     axis: Axis,

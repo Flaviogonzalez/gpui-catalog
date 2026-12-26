@@ -1,5 +1,5 @@
-// Copiado del ejemplo `input.rs` de gpui 0.3.0 (Apache-2.0, https://github.com/zed-industries/gpui).
-// Se le sacó la demo y se le sumaron deshacer, movimiento por palabra, scroll horizontal y eventos.
+// Copied from the `input.rs` example of gpui 0.3.0 (Apache-2.0, https://github.com/zed-industries/gpui).
+// Without the demo, and with undo, movement by word, horizontal scrolling and events added.
 use std::{ops::Range, time::Duration};
 
 use gpui::{
@@ -47,7 +47,7 @@ actions!(
     ]
 );
 
-/// Atajo por palabra: Alt en macOS, Ctrl en el resto.
+/// Shortcut by word: Alt on macOS, Ctrl elsewhere.
 macro_rules! word {
     ($key:literal) => {
         if cfg!(target_os = "macos") {
@@ -58,7 +58,7 @@ macro_rules! word {
     };
 }
 
-/// Atajo principal: Cmd en macOS, Ctrl en el resto.
+/// Main shortcut: Cmd on macOS, Ctrl elsewhere.
 macro_rules! command {
     ($key:literal) => {
         if cfg!(target_os = "macos") {
@@ -104,7 +104,7 @@ pub fn init(cx: &mut App) {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum InputEvent {
-    /// El usuario cambió el texto. `set_value` no lo emite.
+    /// The user changed the text. `set_value` does not emit it.
     Change,
     Enter,
 }
@@ -123,14 +123,14 @@ struct Edit {
     after: Snapshot,
 }
 
-/// Colores que no se pueden heredar. El texto y el cursor usan el color de texto del contenedor.
+/// Colors that cannot be inherited. The text and the cursor use the text color of the container.
 #[derive(Debug, Clone, Copy)]
 pub struct TextInputColors {
     pub placeholder: Hsla,
     pub selection: Hsla,
 }
 
-/// Campo de texto de una línea. Crear con `cx.new(|cx| TextInput::new(cx))` y guardar en la vista.
+/// Single-line text field. Create it with `cx.new(|cx| TextInput::new(cx))` and keep it in the view.
 pub struct TextInput {
     focus_handle: FocusHandle,
     content: SharedString,
@@ -173,12 +173,12 @@ impl TextInput {
         self
     }
 
-    /// No vuelve a dibujar: llamar al dibujar el contenedor.
+    /// Does not redraw: call it when rendering the container.
     pub fn set_placeholder(&mut self, placeholder: impl Into<SharedString>) {
         self.placeholder = placeholder.into();
     }
 
-    /// Nombre del campo para lectores de pantalla.
+    /// Name of the field for screen readers.
     pub fn label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
         self
@@ -194,7 +194,7 @@ impl TextInput {
         self.content.clone()
     }
 
-    /// Reemplaza el texto y descarta el historial de deshacer.
+    /// Replaces the text and discards the undo history.
     pub fn set_value(
         &mut self,
         value: impl Into<SharedString>,
@@ -211,12 +211,12 @@ impl TextInput {
         cx.notify();
     }
 
-    /// No vuelve a dibujar: llamar al dibujar el contenedor.
+    /// Does not redraw: call it when rendering the container.
     pub fn set_disabled(&mut self, disabled: bool) {
         self.disabled = disabled;
     }
 
-    /// No vuelve a dibujar: llamar al dibujar el contenedor.
+    /// Does not redraw: call it when rendering the container.
     pub fn set_colors(&mut self, colors: TextInputColors) {
         self.colors = Some(colors);
     }
@@ -754,7 +754,7 @@ struct PrepaintState {
     cursor: Option<PaintQuad>,
     selection: Option<PaintQuad>,
     scroll: Pixels,
-    /// Dentro de un `deferred`, GPUI no restaura en `paint` el estilo de texto heredado.
+    /// Inside a `deferred`, GPUI does not restore the inherited text style in `paint`.
     line_height: Pixels,
 }
 
@@ -850,7 +850,7 @@ impl Element for TextElement {
             .shape_line(display_text, font_size, &runs, None);
 
         let cursor_pos = line.x_for_index(cursor);
-        // Mantiene el cursor a la vista y no deja hueco a la derecha del texto.
+        // Keeps the cursor visible and leaves no gap to the right of the text.
         let cursor_width = px(1.);
         let visible = (bounds.size.width - cursor_width).max(px(0.));
         let scroll = scroll

@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 use crate::headless::{
     a11y_disabled::A11yDisabledExt as _, state_style::StateStyle, styled::StyledExt as _,
 };

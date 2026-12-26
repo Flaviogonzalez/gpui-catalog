@@ -20,7 +20,7 @@ fn an_alert_dialog_waits_for_an_answer(cx: &mut TestAppContext) {
         let (log, handle) = (log.clone(), handle.clone());
         move |_, _| {
             let (yes, no) = (log.clone(), log.clone());
-            AlertDialog::new("alert", "¿Borrar?", &handle)
+            AlertDialog::new("alert", "Delete?", &handle)
                 .on_confirm(move |_, _| yes.push("yes"))
                 .on_cancel(move |_, _| no.push("no"))
                 .into_any_element()
@@ -36,7 +36,7 @@ fn an_alert_dialog_waits_for_an_answer(cx: &mut TestAppContext) {
     press("escape", cx);
     assert!(!handle.is_open());
     assert_eq!(log.take(), ["no"]);
-    // Enter responde con el botón que tiene el foco.
+    // Enter answers with the focused button.
     open(cx);
     press("tab", cx);
     press("enter", cx);
@@ -59,14 +59,14 @@ fn a_sheet_closes_and_returns_focus(cx: &mut TestAppContext) {
             div()
                 .child(
                     Button::new("open")
-                        .child(mark("open", "Abrir"))
+                        .child(mark("open", "Open"))
                         .on_click(move |_, _, cx| set(&show, true, cx)),
                 )
                 .child(
-                    Sheet::new("sheet", "Filtros", *open.read(cx))
+                    Sheet::new("sheet", "Filters", *open.read(cx))
                         .side(SheetSide::Left)
                         .on_open_change(move |open, _, cx| set(&hide, *open, cx))
-                        .child(mark("content", "Contenido")),
+                        .child(mark("content", "Content")),
                 )
                 .into_any_element()
         }
@@ -81,7 +81,7 @@ fn a_sheet_closes_and_returns_focus(cx: &mut TestAppContext) {
     assert!(cx.debug_bounds("content").is_some());
     press("escape", cx);
     assert!(cx.debug_bounds("content").is_none());
-    // El foco volvió al botón.
+    // The focus returned to the button.
     press("enter", cx);
     assert!(cx.debug_bounds("content").is_some());
     click_outside(cx);
@@ -96,8 +96,8 @@ fn a_popover_opens_and_closes(cx: &mut TestAppContext) {
                 .flex()
                 .child(
                     Popover::new("popover")
-                        .trigger(|_, _, _| mark("trigger", Button::new("trigger").child("Ver")))
-                        .content(|_, _, _| mark("content", "Contenido")),
+                        .trigger(|_, _, _| mark("trigger", Button::new("trigger").child("View")))
+                        .content(|_, _, _| mark("content", "Content")),
                 )
                 .into_any_element()
         }
@@ -129,7 +129,7 @@ fn hover_card_and_tooltip_appear_under_the_mouse(cx: &mut TestAppContext) {
                     div()
                         .id("save")
                         .debug_selector(|| "save".into())
-                        .child("Guardar")
+                        .child("Save")
                         .tooltip(tooltip("Ctrl+S")),
                 )
                 .into_any_element()
@@ -154,14 +154,14 @@ fn a_toast_runs_its_action_and_expires(cx: &mut TestAppContext) {
     let show = |cx: &mut gpui::VisualTestContext| {
         let log = log.clone();
         cx.update(|window, cx| {
-            let toast = Toast::new("Tarea borrada")
-                .description("Se puede recuperar")
-                .action("Deshacer", move |_, _| log.push("undo"));
+            let toast = Toast::new("Task deleted")
+                .description("It can be recovered")
+                .action("Undo", move |_, _| log.push("undo"));
             toast::show(toast, window, cx);
         });
         settle(cx);
     };
-    // El aviso está abajo a la derecha: «Deshacer», y a su derecha el botón de cerrar.
+    // The notification is at the bottom right: "Undo", with the close button to its right.
     let corner = cx.update(|window, _| {
         let size = window.viewport_size();
         gpui::point(size.width, size.height)
@@ -170,7 +170,7 @@ fn a_toast_runs_its_action_and_expires(cx: &mut TestAppContext) {
     show(cx);
     click_at(action, cx);
     assert_eq!(log.take(), ["undo"]);
-    // Sin el mouse encima, se va solo.
+    // Without the mouse over it, it goes away by itself.
     cx.simulate_mouse_move(gpui::point(px(5.), px(5.)), None, Modifiers::default());
     settle(cx);
     show(cx);

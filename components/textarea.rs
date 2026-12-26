@@ -7,7 +7,7 @@ use crate::{
 
 pub use crate::headless::input::{InputEvent, TextareaState};
 
-/// Campo de texto de varias líneas. El estado define cuántas se ven.
+/// Multiline text field. The state sets how many lines are shown.
 #[derive(IntoElement)]
 pub struct Textarea {
     state: Entity<TextareaState>,

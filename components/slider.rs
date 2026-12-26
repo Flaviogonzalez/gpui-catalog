@@ -13,7 +13,7 @@ use crate::{
 
 pub use crate::headless::slider::{SliderEvent, SliderState, SliderValue};
 
-/// Deslizador. El rango, el paso y el valor van en el estado.
+/// Slider. The range, step and value are set in the state.
 #[derive(IntoElement)]
 pub struct Slider {
     state: Entity<SliderState>,
@@ -24,7 +24,7 @@ pub struct Slider {
 }
 
 impl Slider {
-    /// `label` es el nombre del deslizador para lectores de pantalla.
+    /// `label` is the name of the slider for screen readers.
     pub fn new(state: &Entity<SliderState>, label: impl Into<SharedString>) -> Self {
         Self {
             state: state.clone(),

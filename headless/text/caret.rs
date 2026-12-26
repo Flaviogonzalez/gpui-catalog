@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 //
 //! Carets in text laid out by an earlier frame: the caret nearest a window
 //! point, and where a caret is drawn. The editor host's leaf geometry and a

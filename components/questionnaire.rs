@@ -23,7 +23,7 @@ pub use crate::headless::questionnaire::{
     QuestionnaireItemDefinition, QuestionnaireState, QuestionnaireSubmission,
 };
 
-/// Preguntas de a una, con progreso, validación y botones para moverse.
+/// One question at a time, with progress, validation and navigation buttons.
 #[derive(IntoElement)]
 pub struct Questionnaire {
     state: Entity<QuestionnaireState>,
@@ -200,7 +200,7 @@ impl RenderOnce for Questionnaire {
         let description = definition.and_then(|item| item.description().cloned());
         let error = state.error(&item).map(|error| match error {
             QuestionnaireValidationError::Required | QuestionnaireValidationError::Unanswered => {
-                SharedString::from("Esta respuesta es obligatoria")
+                SharedString::from("This answer is required")
             }
             QuestionnaireValidationError::Message(text) => text.clone(),
         });
@@ -221,9 +221,9 @@ impl RenderOnce for Questionnaire {
                     .gap_2()
                     .text_muted_foreground(cx)
                     .text_size(theme.typography.xs.size)
-                    .child(format!("{} de {}", progress.current(), progress.total()))
+                    .child(format!("{} of {}", progress.current(), progress.total()))
                     .child(
-                        Progress::new("progress", "Avance").value(
+                        Progress::new("progress", "Progress").value(
                             100. * progress.current() as f32 / progress.total().max(1) as f32,
                         ),
                     ),
@@ -250,7 +250,7 @@ impl RenderOnce for Questionnaire {
                     .children(navigation.is_previous_visible().then(|| {
                         self.button(
                             "previous",
-                            "Anterior",
+                            "Previous",
                             ButtonVariant::Outline,
                             QuestionnaireState::go_previous,
                         )
@@ -259,7 +259,7 @@ impl RenderOnce for Questionnaire {
                     .children(navigation.is_skip_visible().then(|| {
                         self.button(
                             "skip",
-                            "Omitir",
+                            "Skip",
                             ButtonVariant::Ghost,
                             QuestionnaireState::skip_current,
                         )
@@ -267,7 +267,7 @@ impl RenderOnce for Questionnaire {
                     .children(navigation.is_next_visible().then(|| {
                         self.button(
                             "next",
-                            "Siguiente",
+                            "Next",
                             ButtonVariant::Primary,
                             QuestionnaireState::confirm_current,
                         )
@@ -275,7 +275,7 @@ impl RenderOnce for Questionnaire {
                     .children(navigation.is_submit_visible().then(|| {
                         self.button(
                             "submit",
-                            "Enviar",
+                            "Submit",
                             ButtonVariant::Primary,
                             QuestionnaireState::submit,
                         )

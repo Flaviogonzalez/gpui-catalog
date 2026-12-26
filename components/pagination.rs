@@ -12,7 +12,7 @@ use crate::{
     styles::{part::styled, tokens::Theme},
 };
 
-/// Páginas, desde 1.
+/// Pages, from 1.
 #[derive(IntoElement)]
 pub struct Pagination {
     id: ElementId,
@@ -29,7 +29,7 @@ impl Pagination {
         }
     }
 
-    /// Cuántos números se ven como máximo.
+    /// The maximum number of page numbers shown.
     pub fn visible_pages(mut self, pages: usize) -> Self {
         self.state = self.state.visible_pages(pages);
         self
@@ -72,13 +72,13 @@ impl RenderOnce for Pagination {
         };
         let previous = step(
             "previous",
-            "Página anterior",
+            "Previous page",
             IconName::ChevronLeft,
             state.previous_page(),
         );
         let next = step(
             "next",
-            "Página siguiente",
+            "Next page",
             IconName::ChevronRight,
             state.next_page(),
         );
@@ -94,7 +94,7 @@ impl RenderOnce for Pagination {
                     .h(px(32.))
                     .min_w(px(32.))
                     .px_2()
-                    .accessibility_label(format!("Página {page}"))
+                    .accessibility_label(format!("Page {page}"))
                     .disabled(state.is_disabled())
                     .child(page.to_string())
                     .on_click(move |_, window, cx| request.request_page(page, window, cx))
@@ -112,7 +112,7 @@ impl RenderOnce for Pagination {
             .chain([next.into_any_element()])
             .collect();
         pagination::Pagination::new(self.id, state)
-            .accessibility_label("Páginas")
+            .accessibility_label("Pages")
             .flex()
             .items_center()
             .gap_1()

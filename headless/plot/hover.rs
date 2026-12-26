@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 //
 //! Hover tracking shared by every [`Plot`]: which datum the cursor is on, how
 //! far its hover has faded in, and where a pointer following it has glided to.

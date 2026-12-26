@@ -5,7 +5,7 @@ use crate::{
     styles::{part::styled, tokens::Theme},
 };
 
-/// Texto que se puede seleccionar y copiar.
+/// Text that can be selected and copied.
 #[derive(IntoElement)]
 pub struct SelectableText {
     base: selectable_text::SelectableText,

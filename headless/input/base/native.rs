@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 #[cfg(target_os = "macos")]
 mod macos {
     use std::{cell::RefCell, collections::HashMap, mem, ptr, sync::Once};

@@ -1,6 +1,6 @@
-// Colores copiados de gpui-component 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit).
-//! La paleta de Tailwind, igual en todos los temas: `red_500()` da el color, y
-//! `.bg_red_500()`, `.text_red_500()` y `.border_red_500()` lo aplican.
+// Colors copied from gpui-component 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit).
+//! The Tailwind palette, the same in every theme: `red_500()` returns the color, and
+//! `.bg_red_500()`, `.text_red_500()` and `.border_red_500()` apply it.
 use gpui::{Hsla, Styled, hsla};
 
 macro_rules! palette {
@@ -27,7 +27,7 @@ macro_rules! palette {
 
 impl<E: Styled> PaletteStyled for E {}
 
-// Matiz de 0 a 360, saturación y luminosidad de 0 a 100.
+// Hue from 0 to 360, saturation and lightness from 0 to 100.
 palette! {
     black, bg_black, text_black, border_black: 0., 0., 0.;
     white, bg_white, text_white, border_white: 0., 0., 100.;

@@ -27,7 +27,7 @@ pub use crate::headless::dock::{
 
 type Title = Rc<dyn Fn(&dyn PanelView, &App) -> SharedString>;
 
-/// Área de paneles. `title` da el texto de la pestaña de cada panel.
+/// Area of panels. `title` returns the tab text of each panel.
 pub fn dock_area(
     id: impl Into<SharedString>,
     title: impl Fn(&dyn PanelView, &App) -> SharedString + 'static,
@@ -46,7 +46,7 @@ struct DockSkin {
     title: Title,
 }
 
-/// Lo que se arrastra al cambiar el tamaño de un lateral.
+/// What is dragged when resizing a side dock.
 struct ResizeDock(DockPlacement);
 
 struct NoPreview;
@@ -138,7 +138,7 @@ impl DockAreaRenderer for DockSkin {
     }
 }
 
-/// La pestaña mientras se la arrastra.
+/// The tab while it is dragged.
 struct DragPreview(SharedString);
 
 impl Render for DragPreview {
@@ -238,7 +238,7 @@ impl TabGroupRenderer for DockSkin {
                 .size(ButtonSize::Icon)
                 .w(px(26.))
                 .h(px(26.))
-                .accessibility_label(if zoomed { "Restaurar" } else { "Agrandar" })
+                .accessibility_label(if zoomed { "Restore" } else { "Maximize" })
                 .child(Icon::new(if zoomed {
                     IconName::Minus
                 } else {

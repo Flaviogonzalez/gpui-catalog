@@ -1,4 +1,4 @@
-//! El tema de la aplicación. Los tokens están definidos en `headless`, que también los usa.
+//! The theme of the application. The tokens are defined in `headless`, which also uses them.
 use gpui::{App, Hsla};
 
 use crate::headless::theme;
@@ -12,7 +12,7 @@ pub use crate::headless::{
 };
 
 impl Theme {
-    /// Un tema con esta paleta y las demás escalas por defecto.
+    /// A theme with this palette and the default values for the other scales.
     pub fn new(colors: ColorTokens) -> Self {
         Self {
             colors,
@@ -25,7 +25,7 @@ impl Theme {
         &cx.global::<theme::Theme>().tokens
     }
 
-    /// Pone el tema y vuelve a dibujar las ventanas abiertas.
+    /// Sets the theme and redraws the open windows.
     pub fn set(self, cx: &mut App) {
         let theme = theme::Theme::global_mut(cx);
         theme.appearance = if is_dark(self.colors.background) {

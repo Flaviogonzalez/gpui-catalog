@@ -1,4 +1,4 @@
-//! Los nombres que reciben los lectores de pantalla.
+//! The names that screen readers receive.
 use gpui::{TestAppContext, div, prelude::*};
 
 use super::stage;
@@ -22,26 +22,26 @@ fn text_children_name_their_control(cx: &mut TestAppContext) {
         let calendar = cx.new(|cx| CalendarState::new(window, cx));
         move |_, _| {
             div()
-                .child(Button::new("a").child("botón"))
+                .child(Button::new("a").child("button text"))
                 .child(
                     Button::new("b")
-                        .child("Borrar")
-                        .child(format!("{} filas", 3)),
+                        .child("Delete")
+                        .child(format!("{} rows", 3)),
                 )
-                .child(Button::new("c").child("×").accessibility_label("Cerrar"))
+                .child(Button::new("c").child("×").accessibility_label("Close"))
                 .child(
                     Button::new("d")
                         .child(Icon::new(IconName::Close))
-                        .child("Quitar"),
+                        .child("Remove"),
                 )
-                .child(Checkbox::new("e").child("casilla"))
-                .child(Switch::new("f").child("interruptor"))
-                .child(Toggle::new("g").child("negrita"))
-                .child(Link::new("h").child("enlace"))
-                .child(Tabs::new("i", "x").tab("x", "pestaña"))
-                .child(RadioGroup::new("j").option("x", "opción"))
-                .child(Accordion::new("k").child(AccordionItem::new("x", "sección")))
-                .child(DatePicker::new("l", &calendar).placeholder("Vence"))
+                .child(Checkbox::new("e").child("checkbox text"))
+                .child(Switch::new("f").child("switch text"))
+                .child(Toggle::new("g").child("bold"))
+                .child(Link::new("h").child("link text"))
+                .child(Tabs::new("i", "x").tab("x", "tab text"))
+                .child(RadioGroup::new("j").option("x", "option text"))
+                .child(Accordion::new("k").child(AccordionItem::new("x", "section text")))
+                .child(DatePicker::new("l", &calendar).placeholder("Due date"))
                 .into_any_element()
         }
     });
@@ -51,21 +51,21 @@ fn text_children_name_their_control(cx: &mut TestAppContext) {
         .update(|window, _| window.debug_a11y_tree_json())
         .unwrap();
     let missing: Vec<_> = [
-        "botón",
-        "Borrar 3 filas",
-        "Cerrar",
-        "Quitar",
-        "casilla",
-        "interruptor",
-        "negrita",
-        "enlace",
-        "pestaña",
-        "opción",
-        "sección",
-        "Vence",
+        "button text",
+        "Delete 3 rows",
+        "Close",
+        "Remove",
+        "checkbox text",
+        "switch text",
+        "bold",
+        "link text",
+        "tab text",
+        "option text",
+        "section text",
+        "Due date",
     ]
     .into_iter()
     .filter(|name| !tree.contains(&format!("\"{name}\"")))
     .collect();
-    assert!(missing.is_empty(), "faltan {missing:?} en {tree}");
+    assert!(missing.is_empty(), "missing {missing:?} in {tree}");
 }

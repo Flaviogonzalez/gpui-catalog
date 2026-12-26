@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 //
 //! Pure size arithmetic for resizing one dock (left/right/bottom), and the
 //! dock's runtime state (open/collapsible/size/resizing).

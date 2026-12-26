@@ -21,7 +21,7 @@ use crate::{
 
 pub use crate::headless::color_picker::{ColorPickerEvent, ColorPickerState};
 
-/// Campo para elegir un color: muestras, matiz, saturación, luz, opacidad y hexadecimal.
+/// Field to choose a color: swatches, hue, saturation, lightness, opacity and hexadecimal.
 #[derive(IntoElement)]
 pub struct ColorPicker {
     id: ElementId,
@@ -34,7 +34,7 @@ pub struct ColorPicker {
 }
 
 impl ColorPicker {
-    /// `label` es el nombre del campo para lectores de pantalla.
+    /// `label` is the name of the field for screen readers.
     pub fn new(
         id: impl Into<ElementId>,
         state: &Entity<ColorPickerState>,
@@ -44,7 +44,7 @@ impl ColorPicker {
             id: id.into(),
             state: state.clone(),
             label: label.into(),
-            placeholder: "Elija un color".into(),
+            placeholder: "Choose a color".into(),
             swatches: (0..8)
                 .map(|step| hsla(step as f32 / 8., 0.75, 0.55, 1.))
                 .collect(),
@@ -82,10 +82,10 @@ impl RenderOnce for ColorPicker {
         let hex_input = state.hex_input().clone();
         let sliders = state.sliders();
         let channels = [
-            ("Matiz", sliders.hue().clone()),
-            ("Saturación", sliders.saturation().clone()),
-            ("Luz", sliders.lightness().clone()),
-            ("Opacidad", sliders.alpha().clone()),
+            ("Hue", sliders.hue().clone()),
+            ("Saturation", sliders.saturation().clone()),
+            ("Lightness", sliders.lightness().clone()),
+            ("Opacity", sliders.alpha().clone()),
         ];
         let theme = Theme::read(cx);
         let colors = theme.colors;
@@ -175,7 +175,7 @@ impl RenderOnce for ColorPicker {
     }
 }
 
-/// `#rrggbb`, o `#rrggbbaa` si no es opaco.
+/// `#rrggbb`, or `#rrggbbaa` if it is not opaque.
 fn hex(color: Hsla) -> SharedString {
     let color: Rgba = color.into();
     let byte = |channel: f32| (channel * 255.).round() as u8;

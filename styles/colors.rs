@@ -1,4 +1,4 @@
-//! Los colores del tema como métodos de estilo: `.bg_primary(cx)`, `.text_primary(cx)` y
+//! The colors of the theme as style methods: `.bg_primary(cx)`, `.text_primary(cx)` and
 //! `.border_primary(cx)`.
 use gpui::{App, Styled};
 

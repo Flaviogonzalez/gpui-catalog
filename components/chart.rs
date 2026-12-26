@@ -15,7 +15,7 @@ use crate::{
     styles::{colors::ColorStyled as _, part::styled, surface::popup, tokens::Theme},
 };
 
-/// Alto del renglón de etiquetas, debajo del gráfico.
+/// Height of the row of labels, below the chart.
 const LABELS: f32 = 22.;
 const LINES: usize = 4;
 
@@ -33,7 +33,7 @@ struct Datum {
     value: f64,
 }
 
-/// Gráfico de una serie. Al pasar el mouse muestra el valor. El alto se lo da quien lo usa.
+/// Chart with one series. It shows the value on hover. The caller sets its height.
 #[derive(IntoElement)]
 pub struct Chart {
     id: ElementId,
@@ -45,7 +45,7 @@ pub struct Chart {
 }
 
 impl Chart {
-    /// `label` describe el gráfico para lectores de pantalla.
+    /// `label` describes the chart for screen readers.
     pub fn bar(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self::new(id, label, Kind::Bar)
     }
@@ -58,7 +58,7 @@ impl Chart {
         Self::new(id, label, Kind::Area)
     }
 
-    /// Las porciones van de más a menos intensas, en el orden de los datos.
+    /// The slices go from more to less intense, in the order of the data.
     pub fn pie(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self::new(id, label, Kind::Pie)
     }
@@ -133,14 +133,14 @@ impl ChartPlot {
             .padding_outer(0.15)
     }
 
-    /// Siempre incluye el cero.
+    /// Always includes zero.
     fn values(&self, bounds: Bounds<Pixels>) -> ScaleLinear<f64> {
         let bottom = (f32::from(bounds.size.height) - LABELS).max(0.);
         let values = self.data.iter().map(|datum| datum.value);
         ScaleLinear::new(values.chain([0.]), [bottom, 8.])
     }
 
-    /// El centro de cada banda y la altura de su valor.
+    /// The center of each band and the height of its value.
     fn points(&self, bounds: Bounds<Pixels>) -> Vec<(f32, f32)> {
         let band = self.band(bounds);
         let values = self.values(bounds);

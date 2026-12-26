@@ -13,7 +13,7 @@ use crate::{
 
 pub use crate::headless::nav_stack::{NavMotion, NavOperation, NavStackEvent, NavStackState};
 
-/// Pila de vistas. Las que se agregan entran por la derecha.
+/// Stack of views. New ones enter from the right.
 #[derive(IntoElement)]
 pub struct NavStack {
     state: Entity<NavStackState>,
@@ -47,7 +47,7 @@ impl RenderOnce for NavStack {
                 } else {
                     page.progress()
                 };
-                // La vista de arriba cruza todo el ancho; la de abajo acompaña un cuarto.
+                // The top view crosses the whole width; the one below moves a quarter of it.
                 let left = match (forward, entering) {
                     (true, true) | (false, false) => away,
                     (true, false) | (false, true) => -0.25 * away,

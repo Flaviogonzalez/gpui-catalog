@@ -7,7 +7,7 @@ use crate::{
 
 pub use crate::headless::input::{EditorState, InputEvent};
 
-/// Editor de código. El lenguaje, los números de línea y el resaltado van en el estado.
+/// Code editor. The language, line numbers and highlighting are set in the state.
 #[derive(IntoElement)]
 pub struct Editor {
     state: Entity<EditorState>,

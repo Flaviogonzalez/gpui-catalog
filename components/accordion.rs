@@ -18,7 +18,7 @@ use crate::{
     },
 };
 
-/// Secciones que se abren y se cierran. Los hijos son [`AccordionItem`].
+/// Sections that open and close. The children are [`AccordionItem`].
 #[derive(IntoElement)]
 pub struct Accordion {
     id: ElementId,

@@ -35,11 +35,7 @@ struct Gallery {
 
 impl Gallery {
     fn new(cx: &mut Context<Self>) -> Self {
-        let name = cx.new(|cx| {
-            TextInput::new(cx)
-                .label("Nombre")
-                .placeholder("Escriba un nombre")
-        });
+        let name = cx.new(|cx| TextInput::new(cx).label("Name").placeholder("Enter a name"));
         cx.subscribe(&name, |_, _, _: &InputEvent, cx| cx.notify())
             .detach();
         Self {
@@ -48,8 +44,8 @@ impl Gallery {
             name,
             disabled: cx.new(|cx| {
                 TextInput::new(cx)
-                    .label("Deshabilitado")
-                    .default_value("Deshabilitado")
+                    .label("Disabled")
+                    .default_value("Disabled")
             }),
             dialog: DialogHandle::new(false),
         }
@@ -117,9 +113,9 @@ impl Render for Gallery {
                         Button::new("theme")
                             .variant(ButtonVariant::Outline)
                             .child(if self.dark {
-                                "Tema claro"
+                                "Light theme"
                             } else {
-                                "Tema oscuro"
+                                "Dark theme"
                             })
                             .on_click(cx.listener(|this, _, _, cx| this.toggle_theme(cx))),
                     ),
@@ -133,19 +129,19 @@ impl Render for Gallery {
                     .child(Input::new(&self.disabled).disabled(true))
                     .child(
                         Button::new("open")
-                            .child("Abrir diálogo")
+                            .child("Open dialog")
                             .on_click(move |_, window, cx| open.open(window, cx)),
                     )
-                    .children(self.saved.clone().map(|name| format!("Guardado: {name}"))),
+                    .children(self.saved.clone().map(|name| format!("Saved: {name}"))),
             )
             .child(
-                Dialog::new("edit", "Editar nombre", &self.dialog)
+                Dialog::new("edit", "Edit name", &self.dialog)
                     .child(
                         DialogHeader::new()
-                            .child(DialogTitle::new().child("Editar nombre"))
+                            .child(DialogTitle::new().child("Edit name"))
                             .child(
                                 DialogDescription::new().child(
-                                    "Tab queda adentro; Escape o un clic afuera lo cierran.",
+                                    "Tab stays inside; Escape or an outside click closes it.",
                                 ),
                             ),
                     )
@@ -157,13 +153,13 @@ impl Render for Gallery {
                             .child(
                                 Button::new("cancel")
                                     .variant(ButtonVariant::Outline)
-                                    .child("Cancelar")
+                                    .child("Cancel")
                                     .on_click(move |_, window, cx| cancel.close(window, cx)),
                             )
                             .child(
                                 Button::new("save")
                                     .disabled(value.is_empty())
-                                    .child("Guardar")
+                                    .child("Save")
                                     .on_click(cx.listener(move |this, _, window, cx| {
                                         this.saved = Some(this.name.read(cx).value().to_string());
                                         save.close(window, cx);

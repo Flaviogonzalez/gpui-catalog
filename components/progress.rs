@@ -14,7 +14,7 @@ use crate::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-/// Barra de progreso, de 0 a 100. Sin valor, muestra una espera sin final conocido.
+/// Progress bar, from 0 to 100. Without a value, it shows an indeterminate wait.
 #[derive(IntoElement)]
 pub struct Progress {
     id: ElementId,
@@ -24,7 +24,7 @@ pub struct Progress {
 }
 
 impl Progress {
-    /// `label` es el nombre para lectores de pantalla.
+    /// `label` is the name for screen readers.
     pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self {
             id: id.into(),

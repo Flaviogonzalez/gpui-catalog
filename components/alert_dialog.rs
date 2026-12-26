@@ -20,9 +20,9 @@ pub use crate::headless::dialog::DialogHandle;
 
 type Handler = Rc<dyn Fn(&mut Window, &mut App)>;
 
-/// Diálogo que se cierra respondiendo: confirmar o cancelar. Un clic afuera no lo cierra.
+/// Dialog that closes with an answer: confirm or cancel. An outside click does not close it.
 ///
-/// Igual que `Dialog`, hay que dibujarlo siempre, también cerrado.
+/// Like `Dialog`, it must always be rendered, even when closed.
 #[derive(IntoElement)]
 pub struct AlertDialog {
     id: ElementId,
@@ -48,8 +48,8 @@ impl AlertDialog {
             handle: handle.clone(),
             title: title.into(),
             description: None,
-            confirm: "Aceptar".into(),
-            cancel: "Cancelar".into(),
+            confirm: "OK".into(),
+            cancel: "Cancel".into(),
             destructive: false,
             on_confirm: None,
             on_cancel: None,
@@ -72,7 +72,7 @@ impl AlertDialog {
         self
     }
 
-    /// El botón de confirmar usa el color de las acciones que borran.
+    /// The confirm button uses the color of destructive actions.
     pub fn destructive(mut self, destructive: bool) -> Self {
         self.destructive = destructive;
         self

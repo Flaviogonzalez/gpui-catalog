@@ -1,4 +1,4 @@
-//! Los colores del tema y de la paleta en la cadena de estilos.
+//! The colors of the theme and the palette in the style chain.
 use gpui::{StyleRefinement, Styled, TestAppContext, prelude::*};
 
 use crate::{

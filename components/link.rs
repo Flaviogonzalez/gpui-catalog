@@ -9,7 +9,7 @@ use crate::{
     },
 };
 
-/// Enlace. Con `href`, abre la dirección en el navegador.
+/// Link. With `href`, it opens the address in the browser.
 #[derive(IntoElement)]
 pub struct Link {
     base: link::Link,
@@ -33,7 +33,7 @@ impl Link {
         self
     }
 
-    /// Nombre para lectores de pantalla. Por defecto, el texto de los hijos.
+    /// Name for screen readers. By default, the text of the children.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
         self

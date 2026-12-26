@@ -9,7 +9,7 @@ use crate::{
 
 pub use crate::headless::otp_input::{OtpEvent, OtpState};
 
-/// Código de un solo uso, en casillas.
+/// One-time code, in boxes.
 #[derive(IntoElement)]
 pub struct OtpInput {
     state: Entity<OtpState>,

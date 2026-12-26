@@ -9,7 +9,7 @@ use crate::{
     },
 };
 
-/// Barra de controles. Las flechas pasan de uno a otro.
+/// Toolbar. The arrow keys move between the controls.
 #[derive(IntoElement)]
 pub struct Toolbar {
     id: ElementId,
@@ -65,7 +65,7 @@ pub struct ToolbarGroup {
 }
 
 impl ToolbarGroup {
-    /// `label` es el nombre del grupo para lectores de pantalla.
+    /// `label` is the name of the group for screen readers.
     pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self {
             id: id.into(),

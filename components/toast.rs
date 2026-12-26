@@ -1,4 +1,4 @@
-//! Avisos apilados en la esquina de la ventana. `show` los agrega desde cualquier lugar.
+//! Notifications stacked in the corner of the window. `show` adds them from anywhere.
 use std::{rc::Rc, time::Duration};
 
 use gpui::{
@@ -59,8 +59,8 @@ impl Toast {
         self
     }
 
-    /// Cuánto queda a la vista. Con `None`, hasta que se cierre. El tiempo se detiene con el
-    /// mouse encima.
+    /// How long it stays visible. With `None`, until it is closed. The time stops while the
+    /// mouse is over it.
     pub fn timeout(mut self, timeout: Option<Duration>) -> Self {
         self.timeout = timeout;
         self
@@ -81,14 +81,14 @@ pub fn init(cx: &mut App) {
     });
 }
 
-/// Muestra un aviso en la ventana.
+/// Shows a notification in the window.
 pub fn show(toast: Toast, window: &mut Window, cx: &mut App) {
     if let Some(layer) = layer(window, cx) {
         layer.update(cx, |layer, cx| layer.push(toast, window, cx));
     }
 }
 
-/// Cierra todos los avisos de la ventana.
+/// Closes all the notifications of the window.
 pub fn dismiss_all(window: &mut Window, cx: &mut App) {
     if let Some(layer) = layer(window, cx) {
         layer.update(cx, |layer, cx| {
@@ -196,7 +196,7 @@ impl ToastLayer {
                     .flex()
                     .items_center()
                     .gap_3()
-                    // De los que quedan tapados asoma sólo el borde.
+                    // Only the edge of the covered ones is visible.
                     .when(covered, |this| this.opacity(0.))
                     .child(
                         div()
@@ -221,7 +221,7 @@ impl ToastLayer {
                             .size(ButtonSize::Icon)
                             .w(px(28.))
                             .h(px(28.))
-                            .accessibility_label("Cerrar")
+                            .accessibility_label("Close")
                             .child(Icon::new(IconName::Close))
                             .on_click(cx.listener(move |this, _, _, cx| this.dismiss(id, cx))),
                     ),

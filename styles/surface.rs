@@ -1,9 +1,9 @@
-//! Superficies que comparten varios componentes.
+//! Surfaces shared by several components.
 use gpui::{App, Div, div, prelude::*, px};
 
 use super::{colors::ColorStyled as _, tokens::Theme};
 
-/// El marco de un campo: borde, alto y estados de foco, error y deshabilitado.
+/// The frame of a field: border, height, and focus, error and disabled states.
 pub fn field(cx: &App, focused: bool, invalid: bool, disabled: bool) -> Div {
     div()
         .flex()
@@ -20,7 +20,7 @@ pub fn field(cx: &App, focused: bool, invalid: bool, disabled: bool) -> Div {
         .when(disabled, |this| this.opacity(0.5).cursor_not_allowed())
 }
 
-/// La superficie de lo que flota: listas, tarjetas y selectores.
+/// The surface of floating content: lists, cards and pickers.
 pub fn popup(cx: &App) -> Div {
     let theme = Theme::read(cx);
     div()

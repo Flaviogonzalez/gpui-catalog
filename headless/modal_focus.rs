@@ -1,4 +1,4 @@
-// Copiado de gpuicn 0.17.0 (MIT, https://github.com/karyalabs/gpuicn).
+// Copied from gpuicn 0.17.0 (MIT, https://github.com/karyalabs/gpuicn).
 //
 // MIT License
 //

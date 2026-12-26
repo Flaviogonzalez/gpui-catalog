@@ -12,7 +12,7 @@ pub use crate::headless::popover::PopoverState;
 type Trigger = Box<dyn FnOnce(bool, &Window, &App) -> AnyElement>;
 type Content = Rc<dyn Fn(&mut PopoverState, &mut Window, &mut Context<PopoverState>) -> AnyElement>;
 
-/// Superficie que se abre al hacer clic en `trigger`. Los estilos se aplican a la superficie.
+/// Surface that opens when `trigger` is clicked. The styles apply to the surface.
 #[derive(IntoElement)]
 pub struct Popover {
     base: popover::Popover,
@@ -36,7 +36,7 @@ impl Popover {
         self
     }
 
-    /// Recibe si está abierto.
+    /// Receives whether it is open.
     pub fn trigger<E: IntoElement>(
         mut self,
         trigger: impl FnOnce(bool, &Window, &App) -> E + 'static,

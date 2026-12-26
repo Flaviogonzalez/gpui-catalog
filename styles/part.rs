@@ -1,8 +1,8 @@
-//! Lo que se repite en cada componente: `Styled`, `ParentElement` y el nombre accesible.
+//! What every component repeats: `Styled`, `ParentElement` and the accessible name.
 
 use gpui::{AnyElement, SharedString};
 
-/// El texto que hay entre `children`, que es el nombre del control para lectores de pantalla.
+/// The text in `children`, which is the name of the control for screen readers.
 pub(crate) fn text_of(children: &mut [AnyElement]) -> Option<SharedString> {
     let text: Vec<_> = children
         .iter_mut()
@@ -22,7 +22,7 @@ pub(crate) fn text_of(children: &mut [AnyElement]) -> Option<SharedString> {
     }
 }
 
-/// Implementa `Styled` sobre el campo `style`.
+/// Implements `Styled` over the `style` field.
 macro_rules! styled {
     ($($name:ident),+) => { $(
         impl gpui::Styled for $name {
@@ -33,7 +33,7 @@ macro_rules! styled {
     )+ };
 }
 
-/// Implementa `ParentElement` sobre el campo `children`.
+/// Implements `ParentElement` over the `children` field.
 macro_rules! parent {
     ($($name:ident),+) => { $(
         impl gpui::ParentElement for $name {
@@ -44,7 +44,7 @@ macro_rules! parent {
     )+ };
 }
 
-/// Una parte de un componente: un `div` con estilos del tema, que admite más estilos e hijos.
+/// A part of a component: a `div` with the styles of the theme, which takes more styles and children.
 macro_rules! part {
     ($(#[$meta:meta])* $name:ident, |$base:ident, $cx:ident| $build:expr) => {
         $(#[$meta])*

@@ -9,7 +9,7 @@ use crate::{
     },
 };
 
-/// Botón que queda apretado.
+/// Button that stays pressed.
 #[derive(IntoElement)]
 pub struct Toggle {
     base: toggle::Toggle,
@@ -38,7 +38,7 @@ impl Toggle {
         self
     }
 
-    /// Nombre para lectores de pantalla. Por defecto, el texto de los hijos.
+    /// Name for screen readers. By default, the text of the children.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.label = Some(label.into());
         self
@@ -84,7 +84,7 @@ impl RenderOnce for Toggle {
     }
 }
 
-/// Fila de [`Toggle`].
+/// Row of [`Toggle`].
 #[derive(IntoElement)]
 pub struct ToggleGroup {
     id: ElementId,

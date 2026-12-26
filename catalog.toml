@@ -1,100 +1,100 @@
-# Contenido del catálogo. Cada ítem se llama `tipo/nombre`; el tipo es libre y sólo agrupa.
+# Contents of the catalog. Each item is named `kind/name`.
 #
-# files     rutas dentro del catálogo; en el proyecto quedan igual, dentro de `src/ui`
-# requires  otros ítems que se instalan antes
-# crates    dependencias de Cargo
-# init      línea que se suma a `ui::init`, con la ruta desde `src/ui`
+# files     paths in the catalog; in the project they are the same, inside `src`
+# requires  other items that are installed first
+# crates    Cargo dependencies
+# init      line that is added to `registry::init`, with the path from `crate::`
 
 ["crates/gpui"]
 description = "GPUI."
 crates.gpui = { version = "0.3.0" }
 
 ["crates/gpui_platform"]
-description = "Ventanas y sistema operativo para GPUI."
+description = "Windowing and operating system support for GPUI."
 crates.gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
 
 ["crates/aho-corasick"]
-description = "Búsqueda de varios textos a la vez."
+description = "Search for several texts at once."
 crates.aho-corasick = { version = "1.1.3" }
 
 ["crates/anyhow"]
-description = "Errores con contexto."
+description = "Errors with context."
 crates.anyhow = { version = "1" }
 
 ["crates/ashpd"]
-description = "Preferencias del escritorio en Linux."
+description = "Desktop preferences on Linux."
 crates.ashpd = { version = "0.14", features = ["async-io", "settings"], default-features = false, target = 'cfg(target_os = "linux")' }
 
 ["crates/data-url"]
-description = "Direcciones `data:`."
+description = "`data:` URLs."
 crates.data-url = { version = "0.3" }
 
 ["crates/futures"]
-description = "Canales y tareas asíncronas."
+description = "Channels and asynchronous tasks."
 crates.futures = { version = "0.3" }
 
 ["crates/gpui_sum_tree"]
-description = "Árbol balanceado para textos largos."
+description = "Balanced tree for long texts."
 crates.gpui_sum_tree = { version = "=0.3.0" }
 
 ["crates/html5ever"]
-description = "Lectura de HTML."
+description = "HTML parsing."
 crates.html5ever = { version = "0.27" }
 
 ["crates/itertools"]
-description = "Más operaciones para iteradores."
+description = "More operations for iterators."
 crates.itertools = { version = "0.14.0" }
 
 ["crates/jiff"]
-description = "Fechas y horas."
+description = "Dates and times."
 crates.jiff = { version = "1.0" }
 
 ["crates/lsp-types"]
-description = "Tipos del protocolo de lenguajes."
+description = "Language protocol types."
 crates.lsp-types = { version = "0.97.0", features = ["proposed"] }
 
 ["crates/markdown"]
-description = "Lectura de Markdown."
+description = "Markdown parsing."
 crates.markdown = { version = "1.0.0", features = ["serde"] }
 
 ["crates/markup5ever_rcdom"]
-description = "Árbol de HTML en memoria."
+description = "In-memory HTML tree."
 crates.markup5ever_rcdom = { version = "0.3.0" }
 
 ["crates/num-traits"]
-description = "Operaciones comunes entre números."
+description = "Common operations between numbers."
 crates.num-traits = { version = "0.2" }
 
 ["crates/objc2"]
-description = "Llamadas a macOS."
+description = "macOS API calls."
 crates.objc2 = { version = "0.6", target = 'cfg(target_os = "macos")' }
 
 ["crates/objc2-app-kit"]
-description = "AppKit en macOS."
+description = "AppKit on macOS."
 crates.objc2-app-kit = { version = "0.3", features = ["NSAccessibility", "NSEvent", "NSView", "NSWindow", "NSWorkspace"], target = 'cfg(target_os = "macos")' }
 
 ["crates/objc2-foundation"]
-description = "Foundation en macOS."
+description = "Foundation on macOS."
 crates.objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSString"], target = 'cfg(target_os = "macos")' }
 
 ["crates/raw-window-handle"]
-description = "Ventana nativa."
+description = "Native window."
 crates.raw-window-handle = { version = "0.6.2", target = 'cfg(target_os = "macos")' }
 
 ["crates/regex"]
-description = "Expresiones regulares."
+description = "Regular expressions."
 crates.regex = { version = "1" }
 
 ["crates/ropey"]
-description = "Textos largos editables."
+description = "Long editable texts."
 crates.ropey = { version = "=2.0.0-beta.1", features = ["metric_chars", "metric_lines_lf", "metric_utf16"] }
 
 ["crates/rustc-hash"]
-description = "Hash rápido."
+description = "Fast hashing."
 crates.rustc-hash = { version = "2" }
 
 ["crates/serde"]
-description = "Conversión de datos."
+description = "Data conversion."
 crates.serde = { version = "1.0.219", features = ["derive"] }
 
 ["crates/serde_json"]
@@ -102,93 +102,93 @@ description = "JSON."
 crates.serde_json = { version = "1" }
 
 ["crates/smallvec"]
-description = "Listas cortas sin memoria dinámica."
+description = "Short lists without dynamic memory."
 crates.smallvec = { version = "1" }
 
 ["crates/smol"]
-description = "Canales y tareas asíncronas."
+description = "Channels and asynchronous tasks."
 crates.smol = { version = "2" }
 
 ["crates/sys-locale"]
-description = "Idioma del sistema."
+description = "System language."
 crates.sys-locale = { version = "0.3" }
 
 ["crates/tracing"]
-description = "Registro de eventos."
+description = "Event logging."
 crates.tracing = { version = "0.1.41" }
 
 ["crates/unicode-bidi"]
-description = "Dirección de escritura de cada carácter."
+description = "Writing direction of each character."
 crates.unicode-bidi = { version = "0.3.18" }
 
 ["crates/unicode-linebreak"]
-description = "Cortes de línea."
+description = "Line breaks."
 crates.unicode-linebreak = { version = "0.1.5" }
 
 ["crates/unicode-segmentation"]
-description = "Límites de letras y palabras."
+description = "Letter and word boundaries."
 crates.unicode-segmentation = { version = "1.12.0" }
 
 ["crates/web-time"]
-description = "Reloj."
+description = "Clock."
 crates.web-time = { version = "1" }
 
 ["crates/windows"]
-description = "Llamadas a Windows."
+description = "Windows API calls."
 crates.windows = { version = "0.62", features = ["Wdk", "Wdk_System", "Wdk_System_SystemServices", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"], target = 'cfg(target_os = "windows")' }
 
 ["headless/a11y_cache"]
-description = "Vistas en caché que respetan a los lectores de pantalla."
+description = "Cached views that work with screen readers."
 files = ["headless/a11y_cache.rs"]
 requires = ["crates/gpui"]
 
 ["headless/a11y_disabled"]
-description = "Estado deshabilitado para lectores de pantalla."
+description = "Disabled state for screen readers."
 files = ["headless/a11y_disabled.rs"]
 requires = ["headless/reveal_focus"]
 
 ["headless/accordion"]
-description = "Secciones que se abren y se cierran, sin estilos."
+description = "Sections that open and close, unstyled."
 files = ["headless/accordion.rs"]
 requires = ["headless/a11y_disabled", "headless/actions", "headless/styled", "crates/smallvec"]
 
 ["headless/actions"]
-description = "Acciones comunes: confirmar, cancelar y moverse por una lista."
+description = "Common actions: confirm, cancel and move through a list."
 files = ["headless/actions.rs"]
 requires = ["crates/gpui", "crates/serde"]
 
 ["headless/alert_dialog"]
-description = "Diálogo que pide una respuesta, sin estilos."
+description = "Dialog that asks for an answer, unstyled."
 files = ["headless/alert_dialog.rs"]
 requires = ["headless/dialog", "crates/smallvec"]
 
 ["headless/animation"]
-description = "Curvas de animación."
+description = "Animation curves."
 files = ["headless/animation.rs"]
 requires = ["crates/gpui", "crates/smallvec"]
 
 ["headless/async_util"]
-description = "Canales para tareas en segundo plano."
+description = "Channels for background tasks."
 files = ["headless/async_util.rs"]
 requires = ["crates/gpui", "crates/smol"]
 
 ["headless/auto_scroll"]
-description = "Desplazamiento al arrastrar cerca de un borde."
+description = "Scrolling when dragging near an edge."
 files = ["headless/auto_scroll.rs"]
 requires = ["crates/gpui"]
 
 ["headless/avatar"]
-description = "Imagen con reemplazo, sin estilos."
+description = "Image with a fallback, unstyled."
 files = ["headless/avatar.rs"]
 requires = ["headless/styled", "crates/smallvec"]
 
 ["headless/beyond_window"]
-description = "Superficies que pueden salir de la ventana."
+description = "Surfaces that can extend outside the window."
 files = ["headless/beyond_window.rs"]
 requires = ["crates/gpui"]
 
 ["headless/button"]
-description = "Botón sin estilos: clic, teclado, foco y accesibilidad."
+description = "Unstyled button: click, keyboard, focus and accessibility."
 files = ["headless/button.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -200,12 +200,12 @@ requires = [
 ]
 
 ["headless/calendar"]
-description = "Calendario de fechas y rangos, sin estilos."
+description = "Calendar for dates and ranges, unstyled."
 files = ["headless/calendar.rs"]
 requires = ["headless/a11y_disabled", "headless/layout_direction", "headless/styled", "crates/jiff"]
 
 ["headless/checkbox"]
-description = "Casilla sin estilos, con estado intermedio."
+description = "Unstyled checkbox, with an indeterminate state."
 files = ["headless/checkbox.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -216,40 +216,40 @@ requires = [
 ]
 
 ["headless/collapsible"]
-description = "Contenido que se muestra o se oculta, sin estilos."
+description = "Content that is shown or hidden, unstyled."
 files = ["headless/collapsible.rs"]
 requires = ["headless/motion"]
 
 ["headless/color_picker"]
-description = "Selección de un color, sin estilos."
+description = "Color selection, unstyled."
 files = ["headless/color_picker.rs"]
 requires = ["headless/input", "headless/slider", "crates/regex", "crates/smallvec"]
 init = "crate::headless::color_picker::init(cx);"
 
 ["headless/combobox"]
-description = "Lista con búsqueda, sin estilos."
+description = "List with search, unstyled."
 files = ["headless/combobox.rs"]
 requires = ["headless/select"]
 init = "crate::headless::combobox::init(cx);"
 
 ["headless/component_traits"]
-description = "Traits de selección, plegado y apertura."
+description = "Traits for selecting, collapsing and opening."
 files = ["headless/component_traits.rs"]
 requires = ["crates/gpui"]
 
 ["headless/date_picker"]
-description = "Campo que abre un calendario, sin estilos."
+description = "Field that opens a calendar, unstyled."
 files = ["headless/date_picker.rs"]
 requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
 
 ["headless/dialog"]
-description = "Diálogo modal sin estilos: foco, Escape y clic afuera."
+description = "Unstyled modal dialog: focus, Escape and outside clicks."
 files = ["headless/dialog.rs"]
 requires = ["headless/button", "headless/focus_trap", "headless/popup", "crates/smallvec"]
 init = "crate::headless::dialog::init(cx);"
 
 ["headless/dock"]
-description = "Paneles que se dividen, se agrupan en pestañas y se arrastran, sin estilos."
+description = "Panels that can be split, grouped in tabs and dragged, unstyled."
 files = [
     "headless/dock/active.rs",
     "headless/dock/dock_area.rs",
@@ -279,34 +279,34 @@ requires = [
 ]
 
 ["headless/element_ext"]
-description = "Medidas de un elemento al dibujarse."
+description = "Size of an element when it is drawn."
 files = ["headless/element_ext.rs"]
 requires = ["crates/gpui"]
 
 ["headless/event"]
-description = "Eventos de mouse y desplazamiento."
+description = "Mouse and scroll events."
 files = ["headless/event.rs"]
 requires = ["crates/gpui"]
 
 ["headless/focus_trap"]
-description = "Retención del foco."
+description = "Focus trap."
 files = ["headless/focus_trap.rs"]
 requires = ["crates/gpui"]
 init = "crate::headless::focus_trap::init(cx);"
 
 ["headless/geometry"]
-description = "Lados, ejes y ubicaciones."
+description = "Sides, axes and placements."
 files = ["headless/geometry.rs"]
 requires = ["crates/gpui", "crates/serde"]
 
 ["headless/global_state"]
-description = "Estado compartido: popups abiertos y toques."
+description = "Shared state: open popups and touches."
 files = ["headless/global_state.rs"]
 requires = ["crates/gpui"]
 init = "crate::headless::global_state::GlobalState::init(cx);"
 
 ["headless/grid_layout"]
-description = "Grilla con elementos que se mueven y cambian de tamaño, sin estilos."
+description = "Grid with items that can be moved and resized, unstyled."
 files = ["headless/grid_layout/grid_layout.rs", "headless/grid_layout/layout.rs", "headless/grid_layout/mod.rs", "headless/grid_layout/state.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -320,22 +320,22 @@ requires = [
 init = "crate::headless::grid_layout::init(cx);"
 
 ["headless/history"]
-description = "Historial para deshacer y rehacer."
+description = "Undo and redo history."
 files = ["headless/history.rs"]
 requires = ["crates/gpui"]
 
 ["headless/hover_card"]
-description = "Tarjeta que aparece al pasar el mouse, sin estilos."
+description = "Card that appears on hover, unstyled."
 files = ["headless/hover_card.rs"]
 requires = ["headless/popup"]
 
 ["headless/index_path"]
-description = "Posición en una lista con secciones."
+description = "Position in a list with sections."
 files = ["headless/index_path.rs"]
 requires = ["crates/gpui"]
 
 ["headless/input"]
-description = "Edición de texto completa: una línea, varias, código y números, sin estilos."
+description = "Full text editing: single line, multiline, code and numbers, unstyled."
 files = [
     "headless/input/base/a11y_text.rs",
     "headless/input/base/blink_cursor.rs",
@@ -433,13 +433,13 @@ requires = [
 init = "crate::headless::input::init(cx);"
 
 ["headless/layout_direction"]
-description = "Dirección de lectura."
+description = "Reading direction."
 files = ["headless/layout_direction.rs"]
 requires = ["crates/gpui", "crates/sys-locale"]
 init = "crate::headless::layout_direction::init(cx);"
 
 ["headless/link"]
-description = "Enlace sin estilos."
+description = "Unstyled link."
 files = ["headless/link.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -450,12 +450,12 @@ requires = [
 ]
 
 ["headless/list_settings"]
-description = "Opciones de listas."
+description = "List options."
 files = ["headless/list_settings.rs"]
 requires = ["crates/gpui", "crates/serde"]
 
 ["headless/macos_accessibility"]
-description = "Accesibilidad de la ventana en macOS."
+description = "Window accessibility on macOS."
 files = ["headless/macos_accessibility.rs"]
 requires = [
     "crates/gpui",
@@ -466,17 +466,17 @@ requires = [
 ]
 
 ["headless/measure"]
-description = "Medición de tiempos."
+description = "Time measurement."
 files = ["headless/measure.rs"]
 requires = ["crates/gpui", "crates/tracing", "crates/web-time"]
 
 ["headless/modal_focus"]
-description = "Foco al abrir y al cerrar una superficie modal."
+description = "Focus when a modal surface opens and closes."
 files = ["headless/modal_focus.rs"]
 requires = ["crates/gpui"]
 
 ["headless/motion"]
-description = "Transiciones, resortes, secuencias y presencia."
+description = "Transitions, springs, sequences and presence."
 files = [
     "headless/motion/easing.rs",
     "headless/motion/keyframes.rs",
@@ -490,27 +490,27 @@ files = [
 requires = ["headless/animation"]
 
 ["headless/nav_stack"]
-description = "Pila de vistas con avance y retroceso, sin estilos."
+description = "Stack of views with forward and back, unstyled."
 files = ["headless/nav_stack.rs"]
 requires = ["headless/history", "headless/motion", "headless/styled"]
 
 ["headless/otp_input"]
-description = "Código de un solo uso, sin estilos."
+description = "One-time code, unstyled."
 files = ["headless/otp_input.rs"]
 requires = ["headless/input"]
 
 ["headless/virtual_list"]
-description = "Lista que dibuja sólo lo visible."
+description = "List that only draws what is visible."
 files = ["headless/overscroll.rs", "headless/reveal_tab_focus.rs", "headless/scroll_bounce.rs", "headless/virtual_list.rs"]
 requires = ["headless/event", "headless/reveal_focus", "headless/scrollbar", "crates/smallvec"]
 
 ["headless/pagination"]
-description = "Páginas y saltos, sin estilos."
+description = "Pages and jumps, unstyled."
 files = ["headless/pagination.rs"]
 requires = ["headless/styled"]
 
 ["headless/plot"]
-description = "Escalas, ejes y formas para gráficos."
+description = "Scales, axes and shapes for charts."
 files = [
     "headless/plot/appear.rs",
     "headless/plot/axis.rs",
@@ -539,28 +539,28 @@ files = [
 requires = ["headless/motion", "headless/theme", "crates/itertools", "crates/num-traits"]
 
 ["headless/popover"]
-description = "Superficie que se abre con un clic, sin estilos."
+description = "Surface that opens on click, unstyled."
 files = ["headless/popover.rs"]
 requires = ["headless/component_traits", "headless/global_state", "headless/popup"]
 init = "crate::headless::popover::init(cx);"
 
 ["headless/popup"]
-description = "Contenido anclado a otro elemento."
+description = "Content anchored to another element."
 files = ["headless/popup.rs"]
 requires = ["headless/positioner"]
 
 ["headless/positioner"]
-description = "Ubicación de lo que flota dentro de la ventana."
+description = "Placement of floating content within the window."
 files = ["headless/positioner.rs"]
 requires = ["headless/beyond_window", "headless/geometry", "headless/layout_direction", "headless/select"]
 
 ["headless/progress"]
-description = "Progreso, sin estilos."
+description = "Progress, unstyled."
 files = ["headless/progress.rs"]
 requires = ["headless/styled", "crates/smallvec"]
 
 ["headless/questionnaire"]
-description = "Preguntas con validación y navegación, sin estilos."
+description = "Questions with validation and navigation, unstyled."
 files = [
     "headless/questionnaire/control.rs",
     "headless/questionnaire/keyboard.rs",
@@ -571,7 +571,7 @@ files = [
 requires = ["headless/checkbox", "headless/input", "headless/radio"]
 
 ["headless/radio"]
-description = "Opción excluyente, sin estilos."
+description = "Exclusive option, unstyled."
 files = ["headless/radio.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -582,12 +582,12 @@ requires = [
 ]
 
 ["headless/radio_group"]
-description = "Grupo de opciones con flechas, sin estilos."
+description = "Option group with arrow keys, unstyled."
 files = ["headless/radio_group.rs"]
 requires = ["headless/layout_direction", "headless/styled", "crates/smallvec"]
 
 ["headless/reduce_motion"]
-description = "Preferencia de menos movimiento."
+description = "Reduced motion preference."
 files = ["headless/reduce_motion.rs"]
 requires = [
     "crates/ashpd",
@@ -599,7 +599,7 @@ requires = [
 init = "crate::headless::reduce_motion::init(cx);"
 
 ["headless/resizable"]
-description = "Paneles con divisores que se arrastran, sin estilos."
+description = "Panels with draggable dividers, unstyled."
 files = ["headless/resizable/mod.rs", "headless/resizable/panel.rs", "headless/resizable/resize_handle.rs"]
 requires = [
     "headless/element_ext",
@@ -610,23 +610,23 @@ requires = [
 ]
 
 ["headless/reveal_focus"]
-description = "Aviso del control que toma el foco con el teclado."
+description = "Event for the control that gets keyboard focus."
 files = ["headless/reveal_focus.rs"]
 requires = ["crates/gpui"]
 
 ["headless/root"]
-description = "Primera vista de cada ventana: Tab y plugins."
+description = "First view of each window: Tab and plugins."
 files = ["headless/root.rs"]
 requires = ["headless/focus_trap", "headless/macos_accessibility", "headless/reveal_focus", "headless/styled"]
 init = "crate::headless::root::init(cx);"
 
 ["headless/scrollable_mask"]
-description = "Desplazamiento con la rueda sobre un área."
+description = "Wheel scrolling over an area."
 files = ["headless/scrollable_mask.rs"]
 requires = ["headless/event", "headless/scrollbar", "headless/styled", "crates/web-time"]
 
 ["headless/scrollbar"]
-description = "Barra de desplazamiento."
+description = "Scrollbar."
 files = ["headless/scrollbar.rs"]
 requires = [
     "headless/animation",
@@ -637,29 +637,29 @@ requires = [
 ]
 
 ["headless/select"]
-description = "Lista desplegable, sin estilos."
+description = "Dropdown list, unstyled."
 files = ["headless/select.rs"]
 requires = ["headless/a11y_disabled", "headless/actions", "headless/styled"]
 init = "crate::headless::select::init(cx);"
 
 ["headless/selectable_text"]
-description = "Texto que se puede seleccionar."
+description = "Selectable text."
 files = ["headless/selectable_text.rs"]
 requires = ["headless/text"]
 
 ["headless/selection"]
-description = "Selección de filas: una, varias o por rango."
+description = "Row selection: single, multiple or by range."
 files = ["headless/selection/mod.rs", "headless/selection/range_set.rs"]
 requires = ["crates/gpui", "crates/rustc-hash"]
 
 ["headless/sheet"]
-description = "Panel lateral modal, sin estilos."
+description = "Modal side panel, unstyled."
 files = ["headless/sheet.rs"]
 requires = ["headless/actions", "headless/focus_trap", "headless/styled"]
 init = "crate::headless::sheet::init(cx);"
 
 ["headless/slider"]
-description = "Deslizador de un valor o un rango, sin estilos."
+description = "Slider for a value or a range, unstyled."
 files = ["headless/slider.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -670,17 +670,17 @@ requires = [
 ]
 
 ["headless/state_style"]
-description = "Estilos por estado."
+description = "Styles by state."
 files = ["headless/state_style.rs"]
 requires = ["crates/gpui"]
 
 ["headless/styled"]
-description = "Atajos de estilo y refinamiento."
+description = "Style shortcuts and refinement."
 files = ["headless/styled.rs"]
 requires = ["crates/gpui"]
 
 ["headless/switch"]
-description = "Interruptor, sin estilos."
+description = "Switch, unstyled."
 files = ["headless/switch.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -691,12 +691,12 @@ requires = [
 ]
 
 ["headless/table"]
-description = "Tabla, sin estilos."
+description = "Table, unstyled."
 files = ["headless/table.rs"]
 requires = ["headless/styled"]
 
 ["headless/tabs"]
-description = "Pestañas con flechas, sin estilos."
+description = "Tabs with arrow keys, unstyled."
 files = ["headless/tabs.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -708,7 +708,7 @@ requires = [
 ]
 
 ["headless/text"]
-description = "Markdown y HTML con selección, sin estilos."
+description = "Markdown and HTML with selection, unstyled."
 files = [
     "headless/text/caret.rs",
     "headless/text/document.rs",
@@ -756,18 +756,18 @@ requires = [
 init = "crate::headless::text::init(cx);"
 
 ["headless/text_boundary"]
-description = "Límites de palabras."
+description = "Word boundaries."
 files = ["headless/text_boundary.rs"]
 requires = ["crates/gpui", "crates/unicode-bidi"]
 
 ["headless/text_input"]
-description = "Edición de texto de una línea, sin estilos. Más chico que `headless/input`."
+description = "Single-line text editing, unstyled. Smaller than `headless/input`."
 files = ["headless/text_input.rs"]
 requires = ["headless/a11y_disabled", "headless/text_boundary", "headless/undo_history", "crates/unicode-segmentation"]
 init = "crate::headless::text_input::init(cx);"
 
 ["headless/text_selection"]
-description = "Selección de texto entre elementos."
+description = "Text selection across elements."
 files = ["headless/text_selection.rs"]
 requires = [
     "headless/auto_scroll",
@@ -778,34 +778,34 @@ requires = [
 ]
 
 ["headless/text_selection_root"]
-description = "Selección y copia de texto en toda la ventana."
+description = "Text selection and copying across the window."
 files = ["headless/text_selection_root.rs"]
 requires = ["headless/input", "headless/root", "headless/text_selection"]
 init = "crate::headless::text_selection_root::init(cx);"
 
 ["headless/theme"]
-description = "Tema activo."
+description = "Active theme."
 files = ["headless/theme.rs"]
 requires = ["headless/theme_tokens", "crates/serde"]
 
 ["headless/theme_tokens"]
-description = "Tokens: colores, radios, espacios, tipografía y sombras."
+description = "Tokens: colors, radii, spacing, typography and shadows."
 files = ["headless/theme_tokens.rs"]
 requires = ["crates/gpui", "crates/serde"]
 
 ["headless/time_field"]
-description = "Hora por partes, sin estilos."
+description = "Time by parts, unstyled."
 files = ["headless/time_field.rs"]
 requires = ["headless/input", "crates/jiff"]
 init = "crate::headless::time_field::init(cx);"
 
 ["headless/toast"]
-description = "Avisos apilados, sin estilos."
+description = "Stacked notifications, unstyled."
 files = ["headless/toast.rs"]
 requires = ["headless/element_ext", "headless/motion", "headless/styled"]
 
 ["headless/toggle"]
-description = "Botón que queda apretado, sin estilos."
+description = "Button that stays pressed, unstyled."
 files = ["headless/toggle.rs"]
 requires = [
     "headless/a11y_disabled",
@@ -816,125 +816,125 @@ requires = [
 ]
 
 ["headless/toggle_group"]
-description = "Grupo de botones que quedan apretados, sin estilos."
+description = "Group of buttons that stay pressed, unstyled."
 files = ["headless/toggle_group.rs"]
 requires = ["headless/styled", "crates/smallvec"]
 
 ["headless/toolbar"]
-description = "Barra de controles con flechas, sin estilos."
+description = "Toolbar with arrow keys, unstyled."
 files = ["headless/toolbar.rs"]
 requires = ["headless/layout_direction", "headless/styled", "crates/smallvec"]
 
 ["headless/tooltip"]
-description = "Texto de ayuda, sin estilos."
+description = "Help text, unstyled."
 files = ["headless/tooltip.rs"]
 requires = ["headless/popup"]
 
 ["headless/touch_selection"]
-description = "Selección de texto con el dedo."
+description = "Touch text selection."
 files = ["headless/touch_selection.rs"]
 requires = ["crates/gpui"]
 
 ["headless/tree"]
-description = "Árbol con teclado y selección, sin estilos."
+description = "Tree with keyboard and selection, unstyled."
 files = ["headless/tree.rs"]
 requires = ["headless/input", "headless/selection"]
 init = "crate::headless::tree::init(cx);"
 
 ["headless/undo_history"]
-description = "Pasos para deshacer y rehacer texto."
+description = "Steps to undo and redo text."
 files = ["headless/undo_history.rs"]
 requires = ["crates/gpui", "crates/web-time"]
 
 ["headless/value_mapping"]
-description = "Conversión entre un valor y su posición."
+description = "Conversion between a value and its position."
 files = ["headless/value_mapping.rs"]
 requires = ["crates/gpui"]
 
 ["styles/colors"]
-description = "Colores del tema como métodos de estilo: `.bg_primary(cx)`."
+description = "Theme colors as style methods: `.bg_primary(cx)`."
 files = ["styles/colors.rs"]
 requires = ["styles/tokens"]
 
 ["styles/palette"]
-description = "Paleta de Tailwind: `red_500()` y `.bg_red_500()`."
+description = "Tailwind palette: `red_500()` and `.bg_red_500()`."
 files = ["styles/palette.rs"]
 requires = ["crates/gpui"]
 
 ["styles/part"]
-description = "Macros para partes con estilos e hijos."
+description = "Macros for parts with styles and children."
 files = ["styles/part.rs"]
 requires = ["headless/styled"]
 
 ["styles/root"]
-description = "Primera vista de cada ventana, con el fondo y el texto del tema."
+description = "First view of each window, with the background and text of the theme."
 files = ["styles/root.rs"]
 requires = ["headless/reduce_motion", "headless/root", "themes/light", "crates/gpui_platform"]
 init = "crate::styles::root::init(cx);"
 
 ["styles/surface"]
-description = "Marco de los campos y superficie de lo que flota."
+description = "Frame of the fields and surface of floating content."
 files = ["styles/surface.rs"]
 requires = ["styles/colors", "styles/tokens"]
 
 ["styles/tokens"]
-description = "Tema de la aplicación."
+description = "Application theme."
 files = ["styles/tokens.rs"]
 requires = ["headless/theme"]
 
 ["themes/dark"]
-description = "Tema oscuro. Se activa con `ui::themes::dark::dark().set(cx)`."
+description = "Dark theme. Activated with `crate::themes::dark::dark().set(cx)`."
 files = ["themes/dark.rs"]
 requires = ["styles/tokens"]
 
 ["themes/light"]
-description = "Tema claro."
+description = "Light theme."
 files = ["themes/light.rs"]
 requires = ["styles/tokens"]
 init = "crate::themes::light::light().set(cx);"
 
 ["components/accordion"]
-description = "Secciones que se abren y se cierran."
+description = "Sections that open and close."
 files = ["components/accordion.rs"]
 requires = ["components/icon", "headless/accordion", "headless/motion", "styles/colors"]
 
 ["components/alert_dialog"]
-description = "Diálogo que pide confirmar o cancelar."
+description = "Dialog that asks to confirm or cancel."
 files = ["components/alert_dialog.rs"]
 requires = ["components/button", "components/dialog", "headless/alert_dialog", "styles/colors"]
 
 ["components/avatar"]
-description = "Imagen de una persona o sus iniciales."
+description = "Image of a person or their initials."
 files = ["components/avatar.rs"]
 requires = ["headless/avatar", "styles/colors", "styles/part", "styles/root"]
 
 ["components/button"]
-description = "Botón con variantes y tamaños."
+description = "Button with variants and sizes."
 files = ["components/button.rs"]
 requires = ["headless/button", "styles/colors", "styles/part", "styles/root"]
 
 ["components/calendar"]
-description = "Calendario de fechas y rangos."
+description = "Calendar for dates and ranges."
 files = ["components/calendar.rs"]
 requires = ["components/icon", "headless/calendar", "crates/jiff", "styles/colors"]
 
 ["components/chart"]
-description = "Gráficos de barras, líneas, área y torta."
+description = "Bar, line, area and pie charts."
 files = ["components/chart.rs"]
 requires = ["headless/plot", "styles/colors", "styles/part", "styles/root", "styles/surface"]
 
 ["components/checkbox"]
-description = "Casilla con texto."
+description = "Checkbox with text."
 files = ["components/checkbox.rs"]
 requires = ["components/icon", "headless/checkbox", "styles/colors"]
 
 ["components/collapsible"]
-description = "Contenido que se muestra o se oculta."
+description = "Content that is shown or hidden."
 files = ["components/collapsible.rs"]
 requires = ["headless/collapsible", "styles/part", "styles/root"]
 
 ["components/color_picker"]
-description = "Campo para elegir un color."
+description = "Field to choose a color."
 files = ["components/color_picker.rs"]
 requires = [
     "components/slider",
@@ -945,7 +945,7 @@ requires = [
 ]
 
 ["components/combobox"]
-description = "Lista desplegable con búsqueda."
+description = "Dropdown list with search."
 files = ["components/combobox.rs"]
 requires = [
     "components/option_list",
@@ -958,7 +958,7 @@ requires = [
 ]
 
 ["components/date_picker"]
-description = "Campo para elegir una fecha o un rango."
+description = "Field to choose a date or a range."
 files = ["components/date_picker.rs"]
 requires = [
     "components/calendar",
@@ -970,7 +970,7 @@ requires = [
 init = "crate::components::date_picker::init(cx);"
 
 ["components/dialog"]
-description = "Diálogo modal con encabezado, cuerpo y pie."
+description = "Modal dialog with header, body and footer."
 files = ["components/dialog.rs"]
 requires = [
     "headless/dialog",
@@ -981,7 +981,7 @@ requires = [
 ]
 
 ["components/dock"]
-description = "Paneles que se dividen, se agrupan en pestañas y se arrastran."
+description = "Panels that can be split, grouped in tabs and dragged."
 files = ["components/dock.rs"]
 requires = [
     "components/button",
@@ -992,77 +992,77 @@ requires = [
 ]
 
 ["components/editor"]
-description = "Editor de código con números de línea."
+description = "Code editor with line numbers."
 files = ["components/editor.rs"]
 requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
 
 ["components/grid_layout"]
-description = "Grilla con elementos que se mueven y cambian de tamaño."
+description = "Grid with items that can be moved and resized."
 files = ["components/grid_layout.rs"]
 requires = ["headless/grid_layout", "styles/colors", "styles/part", "styles/root"]
 
 ["components/hover_card"]
-description = "Tarjeta que aparece al pasar el mouse."
+description = "Card that appears on hover."
 files = ["components/hover_card.rs"]
 requires = ["headless/hover_card", "styles/part", "styles/root", "styles/surface"]
 
 ["components/icon"]
-description = "Íconos de trazo, sin archivos."
+description = "Stroke icons, without files."
 files = ["components/icon.rs"]
 requires = ["styles/part", "styles/root"]
 
 ["components/input"]
-description = "Campo de texto con estados de foco, error y deshabilitado."
+description = "Text field with focus, error and disabled states."
 files = ["components/input.rs"]
 requires = ["headless/text_input", "styles/part", "styles/root", "styles/surface"]
 
 ["components/link"]
-description = "Enlace."
+description = "Link."
 files = ["components/link.rs"]
 requires = ["headless/link", "styles/colors", "styles/part", "styles/root"]
 
 ["components/markdown"]
-description = "Texto con formato, desde Markdown o HTML."
+description = "Formatted text, from Markdown or HTML."
 files = ["components/markdown.rs"]
 requires = ["headless/text", "styles/colors", "styles/part", "styles/root"]
 
 ["components/nav_stack"]
-description = "Pila de vistas con transición."
+description = "Stack of views with transitions."
 files = ["components/nav_stack.rs"]
 requires = ["headless/nav_stack", "styles/part", "styles/root"]
 
 ["components/number_input"]
-description = "Campo numérico con botones."
+description = "Number field with buttons."
 files = ["components/number_input.rs"]
 requires = ["components/icon", "headless/input", "styles/surface"]
 
 ["components/option_list"]
-description = "Opciones y filas de las listas desplegables."
+description = "Options and rows of dropdown lists."
 files = ["components/option_list.rs"]
 requires = ["components/icon", "styles/colors"]
 
 ["components/otp_input"]
-description = "Código de un solo uso."
+description = "One-time code."
 files = ["components/otp_input.rs"]
 requires = ["headless/otp_input", "styles/colors", "styles/part", "styles/root"]
 
 ["components/pagination"]
-description = "Páginas con anterior y siguiente."
+description = "Pages with previous and next."
 files = ["components/pagination.rs"]
 requires = ["components/button", "components/icon", "headless/pagination"]
 
 ["components/popover"]
-description = "Superficie que se abre con un clic."
+description = "Surface that opens on click."
 files = ["components/popover.rs"]
 requires = ["headless/popover", "styles/part", "styles/root", "styles/surface"]
 
 ["components/progress"]
-description = "Barra de progreso."
+description = "Progress bar."
 files = ["components/progress.rs"]
 requires = ["headless/motion", "headless/progress", "styles/colors", "styles/part", "styles/root"]
 
 ["components/questionnaire"]
-description = "Preguntas de a una, con progreso y validación."
+description = "One question at a time, with progress and validation."
 files = ["components/questionnaire.rs"]
 requires = [
     "components/button",
@@ -1074,22 +1074,22 @@ requires = [
 ]
 
 ["components/radio_group"]
-description = "Opciones excluyentes."
+description = "Exclusive options."
 files = ["components/radio_group.rs"]
 requires = ["headless/radio", "styles/colors", "styles/part", "styles/root"]
 
 ["components/resizable"]
-description = "Paneles con divisores que se arrastran."
+description = "Panels with draggable dividers."
 files = ["components/resizable.rs"]
 requires = ["headless/resizable", "styles/root"]
 
 ["components/scroll_area"]
-description = "Área con barra de desplazamiento."
+description = "Area with a scrollbar."
 files = ["components/scroll_area.rs"]
 requires = ["headless/scrollbar", "styles/part", "styles/root"]
 
 ["components/select"]
-description = "Lista desplegable."
+description = "Dropdown list."
 files = ["components/select.rs"]
 requires = [
     "components/option_list",
@@ -1100,47 +1100,47 @@ requires = [
 ]
 
 ["components/selectable_text"]
-description = "Texto que se puede seleccionar y copiar."
+description = "Text that can be selected and copied."
 files = ["components/selectable_text.rs"]
 requires = ["headless/selectable_text", "styles/part", "styles/root"]
 
 ["components/sheet"]
-description = "Panel lateral modal."
+description = "Modal side panel."
 files = ["components/sheet.rs"]
 requires = ["components/dialog", "headless/motion", "headless/sheet", "styles/colors"]
 
 ["components/slider"]
-description = "Deslizador de un valor o un rango."
+description = "Slider for a value or a range."
 files = ["components/slider.rs"]
 requires = ["headless/slider", "styles/colors", "styles/part", "styles/root"]
 
 ["components/switch"]
-description = "Interruptor con texto."
+description = "Switch with text."
 files = ["components/switch.rs"]
 requires = ["headless/motion", "headless/switch", "styles/colors", "styles/part", "styles/root"]
 
 ["components/table"]
-description = "Tabla."
+description = "Table."
 files = ["components/table.rs"]
 requires = ["headless/table", "styles/colors", "styles/part", "styles/root"]
 
 ["components/tabs"]
-description = "Pestañas."
+description = "Tabs."
 files = ["components/tabs.rs"]
 requires = ["headless/tabs", "styles/colors", "styles/part", "styles/root"]
 
 ["components/textarea"]
-description = "Campo de texto de varias líneas."
+description = "Multiline text field."
 files = ["components/textarea.rs"]
 requires = ["headless/input", "styles/part", "styles/root", "styles/surface"]
 
 ["components/time_field"]
-description = "Campo de hora."
+description = "Time field."
 files = ["components/time_field.rs"]
 requires = ["headless/time_field", "styles/colors", "styles/part", "styles/root", "styles/surface"]
 
 ["components/toast"]
-description = "Avisos con acción, apilados en una esquina."
+description = "Notifications with an action, stacked in a corner."
 files = ["components/toast.rs"]
 requires = [
     "components/button",
@@ -1152,7 +1152,7 @@ requires = [
 init = "crate::components::toast::init(cx);"
 
 ["components/toggle"]
-description = "Botón que queda apretado, solo o en grupo."
+description = "Button that stays pressed, alone or in a group."
 files = ["components/toggle.rs"]
 requires = [
     "headless/toggle",
@@ -1163,21 +1163,21 @@ requires = [
 ]
 
 ["components/toolbar"]
-description = "Barra de controles."
+description = "Toolbar."
 files = ["components/toolbar.rs"]
 requires = ["headless/toolbar", "styles/colors", "styles/part", "styles/root"]
 
 ["components/tooltip"]
-description = "Texto de ayuda al pasar el mouse."
+description = "Help text on hover."
 files = ["components/tooltip.rs"]
 requires = ["headless/tooltip", "styles/colors", "styles/root", "styles/surface"]
 
 ["components/tree"]
-description = "Árbol con carpetas."
+description = "Tree with folders."
 files = ["components/tree.rs"]
 requires = ["components/icon", "headless/tree", "styles/colors"]
 
 ["components/virtual_list"]
-description = "Lista larga con barra de desplazamiento."
+description = "Long list with a scrollbar."
 files = ["components/virtual_list.rs"]
 requires = ["components/scroll_area", "headless/virtual_list"]

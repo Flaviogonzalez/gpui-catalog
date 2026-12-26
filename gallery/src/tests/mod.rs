@@ -1,4 +1,4 @@
-//! El comportamiento de cada componente, con teclado y mouse simulados.
+//! The behavior of each component, with simulated keyboard and mouse.
 mod colors;
 mod data;
 mod fields;
@@ -20,7 +20,7 @@ use crate::styles::root::Root;
 
 type Draw = Box<dyn Fn(&mut Window, &mut App) -> AnyElement>;
 
-/// Una ventana que dibuja lo que cada test le pasa.
+/// A window that draws what each test gives it.
 pub struct Stage(Draw);
 
 impl Render for Stage {
@@ -29,7 +29,7 @@ impl Render for Stage {
     }
 }
 
-/// Lo que los controles avisan, en orden.
+/// What the controls report, in order.
 #[derive(Clone, Default)]
 pub struct Log(Rc<RefCell<Vec<String>>>);
 
@@ -43,7 +43,7 @@ impl Log {
     }
 }
 
-/// Abre una ventana. `build` crea los estados y devuelve cómo dibujarlos.
+/// Opens a window. `build` creates the states and returns how to draw them.
 pub fn stage<D>(
     cx: &mut TestAppContext,
     build: impl FnOnce(&mut Window, &mut App) -> D,
@@ -62,7 +62,7 @@ where
     cx
 }
 
-/// Deja terminar tareas y animaciones.
+/// Lets tasks and animations finish.
 pub fn settle(cx: &mut VisualTestContext) {
     for _ in 0..4 {
         cx.run_until_parked();
@@ -76,14 +76,14 @@ pub fn settle(cx: &mut VisualTestContext) {
     cx.run_until_parked();
 }
 
-/// Marca un elemento para encontrarlo con [`center`].
+/// Marks an element to find it with [`center`].
 pub fn mark(name: &'static str, element: impl IntoElement) -> impl IntoElement {
     div().debug_selector(move || name.into()).child(element)
 }
 
 pub fn center(name: &'static str, cx: &mut VisualTestContext) -> Point<Pixels> {
     cx.debug_bounds(name)
-        .unwrap_or_else(|| panic!("{name} no está a la vista"))
+        .unwrap_or_else(|| panic!("{name} is not visible"))
         .center()
 }
 
@@ -97,7 +97,7 @@ pub fn click_at(at: Point<Pixels>, cx: &mut VisualTestContext) {
     settle(cx);
 }
 
-/// Un punto vacío, lejos de los controles.
+/// An empty point, away from the controls.
 pub fn click_outside(cx: &mut VisualTestContext) {
     let at = cx.update(|window, _| {
         let size = window.viewport_size();
@@ -106,7 +106,7 @@ pub fn click_outside(cx: &mut VisualTestContext) {
     click_at(at, cx);
 }
 
-/// Aprieta y suelta: los controles se activan al soltar la tecla.
+/// Presses and releases: the controls activate when the key is released.
 pub fn press(keys: &'static str, cx: &mut VisualTestContext) {
     for key in keys.split(' ') {
         cx.simulate_keystrokes(key);
@@ -117,7 +117,7 @@ pub fn press(keys: &'static str, cx: &mut VisualTestContext) {
     settle(cx);
 }
 
-/// Un valor que los controles leen y escriben.
+/// A value that the controls read and write.
 pub fn cell<T: Clone + 'static>(value: T, cx: &mut App) -> Entity<T> {
     cx.new(|_| value)
 }

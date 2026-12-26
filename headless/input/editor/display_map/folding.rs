@@ -1,4 +1,4 @@
-// Copiado de gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) y recortado.
+// Copied from gpui-base 1.1.0 (Apache-2.0, https://github.com/longbridge/gpui-kit) and trimmed.
 /// A foldable line range supplied by an editor highlighter or another source.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct FoldRange {

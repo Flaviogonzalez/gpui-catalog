@@ -9,7 +9,7 @@ use crate::{headless::virtual_list::v_virtual_list, styles::tokens::Theme};
 
 pub use crate::headless::virtual_list::VirtualListScrollHandle;
 
-/// Lista larga con su barra: dibuja sólo las filas a la vista. Cada alto puede ser distinto.
+/// Long list with its scrollbar: it only draws the visible rows. Each height can be different.
 pub fn virtual_list<V: Render, R: IntoElement>(
     id: impl Into<ElementId>,
     view: Entity<V>,

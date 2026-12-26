@@ -1,4 +1,4 @@
-/// Llamar una vez al arrancar, antes de abrir ventanas.
+/// Initializes the installed items. Call it before opening windows.
 pub fn init(cx: &mut gpui::App) {
     crate::headless::focus_trap::init(cx);
     crate::headless::layout_direction::init(cx);

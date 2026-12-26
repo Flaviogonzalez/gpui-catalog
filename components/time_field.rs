@@ -7,7 +7,7 @@ use crate::{
 
 pub use crate::headless::time_field::{HourCycle, TimeFieldEvent, TimeFieldState, TimePrecision};
 
-/// Campo de hora. Las flechas cambian la parte elegida y pasan de una a otra.
+/// Time field. The arrow keys change the selected part and move between parts.
 #[derive(IntoElement)]
 pub struct TimeField {
     id: ElementId,

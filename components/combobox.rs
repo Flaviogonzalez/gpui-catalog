@@ -28,7 +28,7 @@ use crate::{
 
 type Change = Rc<dyn Fn(&SharedString, &mut Window, &mut App)>;
 
-/// Lista desplegable con búsqueda. Los estilos se aplican al campo.
+/// Dropdown list with search. The styles apply to the field.
 #[derive(IntoElement)]
 pub struct Combobox {
     id: ElementId,
@@ -45,14 +45,14 @@ pub struct Combobox {
 }
 
 impl Combobox {
-    /// `label` es el nombre del campo para lectores de pantalla.
+    /// `label` is the name of the field for screen readers.
     pub fn new(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Self {
         Self {
             id: id.into(),
             label: label.into(),
-            placeholder: "Elija una opción".into(),
-            search_placeholder: "Buscar".into(),
-            empty: "Sin resultados".into(),
+            placeholder: "Choose an option".into(),
+            search_placeholder: "Search".into(),
+            empty: "No results".into(),
             value: None,
             disabled: false,
             invalid: false,
@@ -72,7 +72,7 @@ impl Combobox {
         self
     }
 
-    /// El texto cuando la búsqueda no encuentra nada.
+    /// The text when the search finds nothing.
     pub fn empty(mut self, text: impl Into<SharedString>) -> Self {
         self.empty = text.into();
         self
@@ -123,7 +123,7 @@ struct State {
     search: Entity<TextInput>,
     scroll: ScrollHandle,
     width: Rc<Cell<Pixels>>,
-    /// Las opciones que se ven, en orden. Se actualizan al dibujar.
+    /// The options shown, in order. They are updated on render.
     shown: Vec<SharedString>,
     on_change: Option<Change>,
     _search: Subscription,

@@ -45,7 +45,7 @@ fn a_slider_moves_with_arrows_and_the_mouse(cx: &mut TestAppContext) {
         move |_, _| {
             div()
                 .w(px(300.))
-                .child(mark("slider", Slider::new(&slider, "Volumen")))
+                .child(mark("slider", Slider::new(&slider, "Volume")))
                 .into_any_element()
         }
     });
@@ -77,7 +77,7 @@ fn a_number_input_steps_inside_its_bounds(cx: &mut TestAppContext) {
         move |_, _| {
             div()
                 .w(px(200.))
-                .child(mark("number", NumberInput::new(&number, "Cantidad")))
+                .child(mark("number", NumberInput::new(&number, "Quantity")))
                 .into_any_element()
         }
     });
@@ -172,14 +172,14 @@ fn a_date_picker_closes_when_the_date_is_complete(cx: &mut TestAppContext) {
     day.read_with(cx, |state, _| {
         assert_eq!(state.date(), Date::Single(Some(date(2026, 3, 11))));
     });
-    // Cerrado: la flecha ya no llega al calendario.
+    // Closed: the arrow key no longer reaches the calendar.
     press("right enter escape", cx);
     day.read_with(cx, |state, _| {
         assert_eq!(state.date(), Date::Single(Some(date(2026, 3, 11))));
     });
 
     click("range", cx);
-    // Segunda semana, martes y jueves: 42 px de encabezado, 32 de días y 32 por semana.
+    // Second week, Tuesday and Thursday: 42 px of header, 32 of weekdays and 32 per week.
     let field = cx.debug_bounds("range").unwrap();
     let cell = |week: f32, day: f32| {
         point(
@@ -254,10 +254,10 @@ fn textarea_and_editor_take_several_lines(cx: &mut TestAppContext) {
     });
     let (text, code) = states.unwrap();
     focus(&text, cx);
-    cx.simulate_input("uno");
+    cx.simulate_input("one");
     press("enter", cx);
-    cx.simulate_input("dos");
-    text.read_with(cx, |state, _| assert_eq!(state.value(), "uno\ndos"));
+    cx.simulate_input("two");
+    text.read_with(cx, |state, _| assert_eq!(state.value(), "one\ntwo"));
     focus(&code, cx);
     cx.simulate_input("fn main() {}");
     press("enter", cx);

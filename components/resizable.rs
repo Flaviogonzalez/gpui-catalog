@@ -11,17 +11,17 @@ pub use crate::headless::resizable::{
     ResizablePanel, ResizablePanelGroup, ResizableState, resizable_panel,
 };
 
-/// Paneles uno al lado del otro.
+/// Panels side by side.
 pub fn h_resizable(id: impl Into<ElementId>) -> ResizablePanelGroup {
     resizable::h_resizable(id).with_handle_appearance(handle())
 }
 
-/// Paneles uno debajo del otro.
+/// Panels stacked vertically.
 pub fn v_resizable(id: impl Into<ElementId>) -> ResizablePanelGroup {
     resizable::v_resizable(id).with_handle_appearance(handle())
 }
 
-/// La línea entre dos paneles, más gruesa mientras se la usa.
+/// The line between two panels, thicker while in use.
 pub fn handle() -> ResizeHandleRenderer {
     Rc::new(|handle, _, cx| {
         let colors = Theme::read(cx).colors;

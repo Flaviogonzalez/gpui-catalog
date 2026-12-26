@@ -13,23 +13,23 @@ use crate::{
 pub use crate::headless::calendar::{CalendarEvent, CalendarState, Date, Matcher};
 
 const MONTHS: [&str; 12] = [
-    "Enero",
-    "Febrero",
-    "Marzo",
-    "Abril",
-    "Mayo",
-    "Junio",
-    "Julio",
-    "Agosto",
-    "Septiembre",
-    "Octubre",
-    "Noviembre",
-    "Diciembre",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 ];
-/// Desde el domingo.
-const WEEKDAYS: [&str; 7] = ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+/// From Sunday.
+const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-/// Calendario. Un rango se elige con `Date::Range(None, None)` como fecha inicial del estado.
+/// Calendar. With `Date::Range(None, None)` as the initial date of the state, it selects a range.
 #[derive(IntoElement)]
 pub struct Calendar {
     id: ElementId,
@@ -48,7 +48,7 @@ impl Calendar {
         }
     }
 
-    /// Cuántos meses seguidos se ven.
+    /// How many consecutive months are shown.
     pub fn months(mut self, months: usize) -> Self {
         self.months = months;
         self
@@ -133,8 +133,8 @@ impl RenderOnce for Calendar {
 fn label(kind: CalendarItemKind, value: i32) -> SharedString {
     let index = usize::try_from(value).unwrap_or_default();
     match kind {
-        CalendarItemKind::Previous => "Anterior".into(),
-        CalendarItemKind::Next => "Siguiente".into(),
+        CalendarItemKind::Previous => "Previous".into(),
+        CalendarItemKind::Next => "Next".into(),
         CalendarItemKind::Weekday => WEEKDAYS[index % 7].into(),
         CalendarItemKind::Month | CalendarItemKind::MonthToggle => {
             MONTHS[index.saturating_sub(1) % 12].into()
@@ -151,9 +151,9 @@ mod tests {
 
     #[test]
     fn names_months_and_weekdays() {
-        assert_eq!(label(CalendarItemKind::Month, 1), "Enero");
-        assert_eq!(label(CalendarItemKind::MonthToggle, 12), "Diciembre");
-        assert_eq!(label(CalendarItemKind::Weekday, 0), "Do");
+        assert_eq!(label(CalendarItemKind::Month, 1), "January");
+        assert_eq!(label(CalendarItemKind::MonthToggle, 12), "December");
+        assert_eq!(label(CalendarItemKind::Weekday, 0), "Su");
         assert_eq!(label(CalendarItemKind::Year, 2026), "2026");
     }
 }

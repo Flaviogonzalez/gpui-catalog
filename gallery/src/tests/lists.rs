@@ -11,12 +11,12 @@ use crate::components::{
     tree::{Tree, TreeEvent, TreeItem, TreeState},
 };
 
-const FRUITS: [(&str, &str); 3] = [("p", "Pera"), ("m", "Manzana"), ("u", "Uva")];
+const FRUITS: [(&str, &str); 3] = [("p", "Pear"), ("m", "Mango"), ("u", "Plum")];
 
 fn select(value: &Entity<String>, log: &Log, cx: &gpui::App) -> Select {
     let (target, log) = (value.clone(), log.clone());
-    let select = Select::new("fruit", "Fruta")
-        .placeholder("Elija una fruta")
+    let select = Select::new("fruit", "Fruit")
+        .placeholder("Choose a fruit")
         .value(value.read(cx).clone())
         .on_change(move |next, _, cx| {
             log.push(next);
@@ -27,7 +27,7 @@ fn select(value: &Entity<String>, log: &Log, cx: &gpui::App) -> Select {
         .fold(select, |select, (value, label)| select.option(value, label))
 }
 
-/// La fila `index` de la lista abierta debajo de un campo.
+/// The row `index` of the list open below a field.
 fn row(field: &'static str, index: f32, cx: &mut VisualTestContext) -> Point<Pixels> {
     let field = cx.debug_bounds(field).unwrap();
     point(
@@ -49,7 +49,7 @@ fn a_select_chooses_with_the_keyboard(cx: &mut TestAppContext) {
     press("down", cx);
     press("enter", cx);
     assert_eq!(log.take(), ["m"]);
-    // Abre sobre lo elegido, y Escape cierra sin cambiarlo.
+    // It opens on the chosen option, and Escape closes it without changing it.
     press("enter", cx);
     press("down", cx);
     press("escape", cx);
@@ -70,7 +70,7 @@ fn a_select_chooses_with_the_mouse(cx: &mut TestAppContext) {
     let last = row("field", 2., cx);
     click_at(last, cx);
     assert_eq!(log.take(), ["u"]);
-    // Un segundo clic en el campo la cierra, igual que un clic afuera.
+    // A second click on the field closes it, like an outside click.
     click("field", cx);
     click("field", cx);
     click_at(last, cx);
@@ -96,7 +96,7 @@ fn a_select_without_room_below_opens_above(cx: &mut TestAppContext) {
     });
     click("field", cx);
     let field = cx.debug_bounds("field").unwrap();
-    // La última fila queda pegada al campo, del lado de arriba.
+    // The last row is next to the field, on its upper side.
     click_at(field.origin + point(px(30.), px(-4. - 5. - 16.)), cx);
     assert_eq!(log.take(), ["u"]);
 }
@@ -107,7 +107,7 @@ fn escape_closes_the_list_before_the_dialog(cx: &mut TestAppContext) {
     let cx = stage(cx, |_, cx| {
         let (value, log, handle) = (cell(String::new(), cx), log.clone(), handle.clone());
         move |_, cx| {
-            Dialog::new("dialog", "Prueba", &handle)
+            Dialog::new("dialog", "Test", &handle)
                 .child(mark("field", select(&value, &log, cx)))
                 .into_any_element()
         }
@@ -117,7 +117,7 @@ fn escape_closes_the_list_before_the_dialog(cx: &mut TestAppContext) {
     click("field", cx);
     press("escape", cx);
     assert!(handle.is_open());
-    // La lista se dibuja encima del diálogo.
+    // The list is drawn above the dialog.
     click("field", cx);
     let first = row("field", 0., cx);
     click_at(first, cx);
@@ -134,7 +134,7 @@ fn a_combobox_filters_and_returns_focus(cx: &mut TestAppContext) {
         let (value, log) = (cell(String::new(), cx), log.clone());
         move |_, cx| {
             let (target, log) = (value.clone(), log.clone());
-            let combobox = Combobox::new("fruit", "Fruta")
+            let combobox = Combobox::new("fruit", "Fruit")
                 .value(value.read(cx).clone())
                 .on_change(move |next, _, cx| {
                     log.push(next);
@@ -151,10 +151,10 @@ fn a_combobox_filters_and_returns_focus(cx: &mut TestAppContext) {
     });
     press("tab", cx);
     press("enter", cx);
-    cx.simulate_input("uv");
+    cx.simulate_input("lu");
     press("enter", cx);
     assert_eq!(log.take(), ["u"]);
-    // El foco volvió al campo: Enter lo abre otra vez, con la búsqueda vacía.
+    // The focus returned to the field: Enter opens it again, with an empty search.
     press("enter", cx);
     press("down", cx);
     press("down", cx);

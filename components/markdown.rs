@@ -10,7 +10,7 @@ use crate::{
     styles::{colors::ColorStyled as _, part::styled, tokens::Theme},
 };
 
-/// Texto con formato, que se puede seleccionar y copiar.
+/// Formatted text that can be selected and copied.
 #[derive(IntoElement)]
 pub struct Markdown {
     view: TextView,
@@ -32,7 +32,7 @@ impl Markdown {
         }
     }
 
-    /// Cambia el `TextView` de adentro: enlaces, extensiones, bloques de código.
+    /// Changes the inner `TextView`: links, extensions, code blocks.
     pub fn with_view(mut self, change: impl FnOnce(TextView) -> TextView) -> Self {
         self.view = change(self.view);
         self

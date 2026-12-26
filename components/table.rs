@@ -9,7 +9,7 @@ use crate::{
     },
 };
 
-/// Una parte de la tabla sobre su primitivo, con estilos del tema.
+/// A part of the table over its primitive, with the styles of the theme.
 macro_rules! table_part {
     ($(#[$meta:meta])* $name:ident($($arg:ident: $type:ty),*), |$base:ident, $cx:ident| $build:expr) => {
         $(#[$meta])*
@@ -44,7 +44,7 @@ macro_rules! table_part {
 }
 
 table_part!(
-    /// Tabla. Las columnas reparten el ancho en partes iguales, salvo que la celda diga otra cosa.
+    /// Table. The columns share the width equally, unless the cell sets another one.
     Table(),
     |base, cx| base
         .flex()
@@ -58,7 +58,7 @@ table_part!(TableHeader(), |base, cx| base
     .text_muted_foreground(cx));
 table_part!(TableBody(), |base, _cx| base.flex().flex_col());
 table_part!(
-    /// `row` es su posición, desde 0, contando el encabezado.
+    /// `row` is its position, from 0, counting the header.
     TableRow(row: usize),
     |base, cx| base
         .flex()
@@ -67,7 +67,7 @@ table_part!(
         .border_border(cx)
 );
 table_part!(
-    /// `column` es su posición, desde 0.
+    /// `column` is its position, from 0.
     TableHead(column: usize),
     |base, _cx| base
         .flex_1()
@@ -77,7 +77,7 @@ table_part!(
         .font_weight(FontWeight::MEDIUM)
 );
 table_part!(
-    /// `column` es su posición, desde 0.
+    /// `column` is its position, from 0.
     TableCell(column: usize),
     |base, _cx| base.flex_1().min_w_0().px_3().py_2()
 );

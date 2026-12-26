@@ -19,7 +19,7 @@ pub enum IconName {
 }
 
 impl IconName {
-    /// Trazos sobre una grilla de 24 × 24.
+    /// Strokes on a 24 × 24 grid.
     fn strokes(self) -> &'static [&'static [(f32, f32)]] {
         match self {
             Self::Calendar => &[
@@ -64,7 +64,7 @@ impl IconName {
     }
 }
 
-/// Ícono de trazo, del color del texto. No necesita archivos.
+/// Stroke icon, in the color of the text. It needs no files.
 #[derive(IntoElement)]
 pub struct Icon {
     name: IconName,

@@ -12,7 +12,7 @@ use crate::{
     themes::{dark::dark, light::light},
 };
 
-/// Los que sólo se dibujan, en los dos temas.
+/// The ones that are only drawn, in both themes.
 #[gpui::test]
 fn static_components_draw_in_both_themes(cx: &mut TestAppContext) {
     let cx = stage(cx, |window, cx| {
@@ -21,21 +21,21 @@ fn static_components_draw_in_both_themes(cx: &mut TestAppContext) {
             div()
                 .child(Avatar::new("Ana Pérez"))
                 .child(Icon::new(IconName::Search))
-                .child(Progress::new("known", "Carga").value(40.))
-                .child(Progress::new("unknown", "Carga"))
+                .child(Progress::new("known", "Loading").value(40.))
+                .child(Progress::new("unknown", "Loading"))
                 .child(Calendar::new("calendar", &calendar).months(2))
                 .child(
                     Table::new("table")
                         .child(
                             TableHeader::new("header").child(
                                 TableRow::new("titles", 0)
-                                    .child(TableHead::new("name", 0).child("Nombre")),
+                                    .child(TableHead::new("name", 0).child("Name")),
                             ),
                         )
                         .child(TableBody::new("body").child(
                             TableRow::new("row", 1).child(TableCell::new("name", 0).child("Ana")),
                         ))
-                        .child(TableCaption::new("caption").child("Personas")),
+                        .child(TableCaption::new("caption").child("People")),
                 )
                 .into_any_element()
         }

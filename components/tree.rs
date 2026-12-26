@@ -8,7 +8,7 @@ use crate::{
 
 pub use crate::headless::tree::{TreeEvent, TreeItem, TreeState};
 
-/// Árbol con carpetas. Se recorre con las flechas.
+/// Tree with folders. The arrow keys move through it.
 #[derive(IntoElement)]
 pub struct Tree {
     state: Entity<TreeState>,
@@ -57,7 +57,7 @@ impl RenderOnce for Tree {
                     .child(div().min_w_0().truncate().child(entry.item().label.clone()))
                     .into_any_element()
             })
-            // La lista mide las filas visibles: sin una altura no dibuja ninguna.
+            // The list measures the visible rows: without a height it draws none.
             .list_style(StyleRefinement::default().size_full())
             .size_full()
             .refine_style(&self.style)

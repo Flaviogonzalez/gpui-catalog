@@ -37,7 +37,7 @@ impl Render for Harness {
             .child(button("trigger").track_focus(&self.trigger))
             .child(button("off").disabled(true))
             .child(
-                Dialog::new("dialog", "Prueba", &self.dialog)
+                Dialog::new("dialog", "Test", &self.dialog)
                     .child(Input::new(&self.inner))
                     .child(button("accept")),
             )
@@ -86,7 +86,7 @@ fn word(key: &str) -> String {
     format!("{modifier}-{key}")
 }
 
-/// Aprieta y suelta: un botón se activa al soltar la tecla.
+/// Presses and releases: a button activates when the key is released.
 fn press(key: &'static str, cx: &mut VisualTestContext) {
     cx.simulate_keystrokes(key);
     cx.simulate_event(KeyUpEvent {
@@ -94,7 +94,7 @@ fn press(key: &'static str, cx: &mut VisualTestContext) {
     });
 }
 
-/// Reemplaza `secondary` por Cmd o Ctrl.
+/// Replaces `secondary` with Cmd or Ctrl.
 fn command(keys: &str) -> String {
     let modifier = if cfg!(target_os = "macos") {
         "cmd"
@@ -124,13 +124,13 @@ fn types_and_deletes_by_word(cx: &mut TestAppContext) {
 fn moves_and_selects_by_word(cx: &mut TestAppContext) {
     let (view, cx) = mount(cx);
     focus_input(&view, cx);
-    cx.simulate_input("uno dos tres");
+    cx.simulate_input("one two three");
     cx.simulate_keystrokes(&format!("home {} {}", word("right"), word("shift-right")));
     cx.simulate_input("X");
-    assert_eq!(value(&view, cx), "unoX tres");
+    assert_eq!(value(&view, cx), "oneX three");
     cx.simulate_keystrokes(&word("left"));
     cx.simulate_input("Y");
-    assert_eq!(value(&view, cx), "YunoX tres");
+    assert_eq!(value(&view, cx), "YoneX three");
     cx.simulate_keystrokes("shift-end backspace");
     assert_eq!(value(&view, cx), "Y");
 }
@@ -139,11 +139,11 @@ fn moves_and_selects_by_word(cx: &mut TestAppContext) {
 fn undoes_and_redoes(cx: &mut TestAppContext) {
     let (view, cx) = mount(cx);
     focus_input(&view, cx);
-    cx.simulate_input("hola");
+    cx.simulate_input("hello");
     cx.simulate_keystrokes(&command("secondary-z"));
     assert_eq!(value(&view, cx), "");
     cx.simulate_keystrokes(&command("secondary-shift-z"));
-    assert_eq!(value(&view, cx), "hola");
+    assert_eq!(value(&view, cx), "hello");
     cx.simulate_keystrokes(&command("secondary-z secondary-z"));
     assert_eq!(value(&view, cx), "");
 }
@@ -197,13 +197,13 @@ fn double_click_selects_a_word_and_scrolled_text_maps_to_the_pointer(cx: &mut Te
         );
     };
     click(20., 1, cx);
-    cx.simulate_input("uno dos");
+    cx.simulate_input("one two");
     click(20., 2, cx);
     cx.simulate_input("X");
-    assert_eq!(value(&view, cx), "X dos");
+    assert_eq!(value(&view, cx), "X two");
 
-    // Más ancho que el campo: el final queda a la vista, así que un clic a la
-    // derecha cae cerca del final y uno a la izquierda, lejos del principio.
+    // Wider than the field: the end is visible, so a click on the right lands
+    // near the end, and one on the left lands far from the start.
     cx.simulate_keystrokes(&command("secondary-a"));
     cx.simulate_input(&"a".repeat(200));
     click(185., 1, cx);
@@ -251,7 +251,7 @@ fn a_dialog_traps_tab_and_returns_focus(cx: &mut TestAppContext) {
 
     cx.simulate_keystrokes("tab");
     cx.update(|window, _| assert!(inner.is_focused(window)));
-    // Enter en el campo no cierra el diálogo.
+    // Enter in the field does not close the dialog.
     cx.simulate_keystrokes("enter");
     assert!(handle.is_open());
     cx.simulate_keystrokes("tab");

@@ -48,11 +48,8 @@ fn text_is_selected_and_copied(cx: &mut TestAppContext) {
         |_, _| {
             div()
                 .w(px(400.))
-                .child(mark("plain", SelectableText::new("plain", "Texto simple")))
-                .child(mark(
-                    "rich",
-                    Markdown::new("rich", "Una **palabra** fuerte"),
-                ))
+                .child(mark("plain", SelectableText::new("plain", "Plain text")))
+                .child(mark("rich", Markdown::new("rich", "A **strong** word")))
                 .into_any_element()
         }
     });
@@ -72,8 +69,8 @@ fn text_is_selected_and_copied(cx: &mut TestAppContext) {
         cx.simulate_keystrokes(copy);
         cx.read_from_clipboard().and_then(|item| item.text())
     };
-    assert_eq!(copied("plain", cx).as_deref(), Some("Texto simple"));
-    assert_eq!(copied("rich", cx).as_deref(), Some("Una palabra fuerte"));
+    assert_eq!(copied("plain", cx).as_deref(), Some("Plain text"));
+    assert_eq!(copied("rich", cx).as_deref(), Some("A strong word"));
 }
 
 struct Rows {
@@ -127,7 +124,7 @@ fn a_scroll_area_moves_its_content(cx: &mut TestAppContext) {
                 .w(px(200.))
                 .h(px(100.))
                 .children((0..20).map(|row| div().h(px(20.)).child(row.to_string())))
-                .child(mark("last", "Final"))
+                .child(mark("last", "End"))
                 .into_any_element()
         }
     });
@@ -151,7 +148,7 @@ fn a_scroll_area_scrolls_its_padding_and_keeps_gaps(cx: &mut TestAppContext) {
                     .flex_none()
                     .h(px(80.))
                     .debug_selector(move || name)
-                    .child("Fila")
+                    .child("Row")
             };
             ScrollArea::new("area")
                 .w(px(200.))
@@ -214,14 +211,14 @@ fn a_resizable_panel_follows_its_handle(cx: &mut TestAppContext) {
 fn charts_draw_and_answer_the_mouse(cx: &mut TestAppContext) {
     let cx = stage(cx, |_, _| {
         |_, _| {
-            let data = [("Lun", 3.), ("Mar", -2.), ("Mié", 7.)];
+            let data = [("Mon", 3.), ("Tue", -2.), ("Wed", 7.)];
             div()
                 .children([
-                    mark("bar", Chart::bar("bar", "Barras").data(data).h(px(120.))),
-                    mark("line", Chart::line("line", "Línea").data(data).h(px(120.))),
-                    mark("area", Chart::area("area", "Área").data(data).h(px(120.))),
-                    mark("pie", Chart::pie("pie", "Torta").data(data).h(px(120.))),
-                    mark("empty", Chart::bar("empty", "Vacío").h(px(20.))),
+                    mark("bar", Chart::bar("bar", "Bars").data(data).h(px(120.))),
+                    mark("line", Chart::line("line", "Line").data(data).h(px(120.))),
+                    mark("area", Chart::area("area", "Area").data(data).h(px(120.))),
+                    mark("pie", Chart::pie("pie", "Pie").data(data).h(px(120.))),
+                    mark("empty", Chart::bar("empty", "Empty").h(px(20.))),
                 ])
                 .into_any_element()
         }
@@ -286,10 +283,10 @@ fn a_questionnaire_validates_and_submits(cx: &mut TestAppContext) {
         let choice =
             |value: &str| QuestionnaireChoiceDefinition::new(value.to_owned(), value.to_owned());
         let items = vec![
-            QuestionnaireItemDefinition::new("one", "¿Una?")
+            QuestionnaireItemDefinition::new("one", "One?")
                 .with_required(true)
                 .with_choices([choice("a"), choice("b")]),
-            QuestionnaireItemDefinition::new("many", "¿Varias?")
+            QuestionnaireItemDefinition::new("many", "Several?")
                 .with_multiple(true)
                 .with_choices([choice("c"), choice("d")]),
         ];
@@ -428,13 +425,13 @@ fn a_dock_changes_tabs_and_moves_panels(cx: &mut TestAppContext) {
     }
     assert!(cx.debug_bounds("two").is_none());
     let one = cx.debug_bounds("one").unwrap().origin;
-    // La segunda pestaña, sobre el contenido del grupo.
+    // The second tab, above the content of the group.
     let second = one + point(px(95.), px(-17.));
     click_at(second, cx);
     assert!(cx.debug_bounds("two").is_some());
     assert!(cx.debug_bounds("one").is_none());
 
-    // Al arrastrarla al centro del otro grupo, pasa a ser una de sus pestañas.
+    // Dragged to the center of the other group, it becomes one of its tabs.
     let three = cx.debug_bounds("three").unwrap();
     let target = point(three.center().x, three.top() + px(500.));
     drag(second, target, cx);
@@ -442,7 +439,7 @@ fn a_dock_changes_tabs_and_moves_panels(cx: &mut TestAppContext) {
     assert!(cx.debug_bounds("one").is_some());
     assert!(cx.debug_bounds("three").is_none());
 
-    // El lateral cambia de ancho con su borde.
+    // The side dock is resized by its edge.
     let width = |cx: &mut VisualTestContext| {
         area.read_with(cx, |area, _| area.dock_size(DockPlacement::Left).unwrap())
     };

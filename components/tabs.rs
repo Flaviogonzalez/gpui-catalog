@@ -13,7 +13,7 @@ use crate::{
 
 type Change = Rc<dyn Fn(&SharedString, &mut Window, &mut App)>;
 
-/// Pestañas. Las flechas pasan de una a otra. El contenido lo dibuja quien las usa.
+/// Tabs. The arrow keys move between them. The caller renders the content.
 #[derive(IntoElement)]
 pub struct Tabs {
     id: ElementId,

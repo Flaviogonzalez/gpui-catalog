@@ -8,7 +8,7 @@ use crate::{
 
 pub use crate::headless::{input::InputState, number_input::NumberStep};
 
-/// Campo numérico. El mínimo, el máximo y el paso van en el estado.
+/// Number field. The minimum, maximum and step are set in the state.
 #[derive(IntoElement)]
 pub struct NumberInput {
     state: Entity<InputState>,
@@ -19,7 +19,7 @@ pub struct NumberInput {
 }
 
 impl NumberInput {
-    /// `label` es el nombre del campo para lectores de pantalla.
+    /// `label` is the name of the field for screen readers.
     pub fn new(state: &Entity<InputState>, label: impl Into<SharedString>) -> Self {
         Self {
             state: state.clone(),

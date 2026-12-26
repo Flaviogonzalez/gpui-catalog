@@ -11,7 +11,7 @@ use crate::{
     styles::part::{parent, styled},
 };
 
-/// Los hijos se ven siempre; `content`, sólo si está abierto.
+/// The children are always shown; `content`, only when open.
 #[derive(IntoElement)]
 pub struct Collapsible {
     id: ElementId,

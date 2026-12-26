@@ -9,7 +9,7 @@ use crate::{
 
 type Content = Rc<dyn Fn(&mut Window, &mut App) -> AnyElement>;
 
-/// Tarjeta que aparece al pasar el mouse. Los estilos se aplican a la tarjeta.
+/// Card that appears on hover. The styles apply to the card.
 #[derive(IntoElement)]
 pub struct HoverCard {
     base: hover_card::HoverCard,

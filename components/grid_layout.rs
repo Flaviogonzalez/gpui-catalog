@@ -11,7 +11,7 @@ pub use crate::headless::grid_layout::{
     GridArea, GridItem, GridLayoutEvent, GridLayoutState, grid_drag_handle,
 };
 
-/// Grilla con elementos que se arrastran y cambian de tamaño. Las posiciones van en el estado.
+/// Grid with items that can be dragged and resized. The positions are set in the state.
 #[derive(IntoElement)]
 pub struct GridLayout {
     id: ElementId,
@@ -32,13 +32,13 @@ impl GridLayout {
         }
     }
 
-    /// El `id` del elemento es el de su [`GridArea`].
+    /// The `id` of the item is the one of its [`GridArea`].
     pub fn item(mut self, item: GridItem) -> Self {
         self.items.push(item);
         self
     }
 
-    /// En `rem`.
+    /// In `rem`.
     pub fn row_height(mut self, height: f32) -> Self {
         self.row_height = height;
         self
