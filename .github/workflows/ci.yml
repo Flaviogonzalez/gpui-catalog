@@ -23,3 +23,21 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+
+  # Installs every item in an application with the CLI published in crates.io.
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: catalog
+      - run: sudo apt-get update && sudo apt-get install -y libfontconfig-dev libwayland-dev libxkbcommon-x11-dev libx11-xcb-dev
+      - run: rustup update stable && rustup default stable
+      - run: cargo install --locked gpui-registry
+      - run: cargo new app
+      - run: |
+          gpui-registry init ../catalog
+          items=$(gpui-registry list | awk '/^  / { print $1 }')
+          gpui-registry add $items
+          gpui-registry diff
+        working-directory: app
